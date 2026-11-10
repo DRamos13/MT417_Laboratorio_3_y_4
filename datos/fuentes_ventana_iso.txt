@@ -1,0 +1,32 @@
+MT417 - Procedencia de las tablas de ventana del banco polifasico
+Extraccion: parte1_mp3/herramientas/extraer_ventana_iso.py
+(lectura automatica del codigo fuente; ningun valor se copio a mano).
+Actualizado el 2026-10-20: la fuente principal paso de PDMP3 al software de
+referencia ISO dist10. Diferencias con la version anterior: a lo sumo 1 en
+el 9.o decimal (1e-9) en 18 valores de C y 2 de D.
+
+FUENTE PRINCIPAL - software de referencia ISO "dist10"
+  Archivo original dist10.tar.xz incluido en el repositorio
+  https://github.com/joncampbell123/iso-dist10
+  commit ea3c5ee5fada34e7a53ed1e3fdd447fe11267dca (2018-02-07)
+  Se uso el contenido del tar ORIGINAL (no la version reescrita del repo);
+  se verifico que tables/enwindow, tables/psy_data y l3psy.c del tar son
+  identicos byte a byte a los de la carpeta dist10/lsf/encoder del repo.
+
+  mpeg_C512.txt : ventana de ANALISIS C[i], i = 0..511, 9 decimales
+                  dist10/lsf/encoder/tables/enwindow
+  mpeg_D512.txt : ventana de SINTESIS D[i], i = 0..511, 9 decimales
+                  dist10/lsf/encoder/tables/dewindow
+
+FUENTES INDEPENDIENTES (solo cotejo, pruebas T6 y T8 de p1c0)
+  mpeg_C512_shine.txt : shine (codificador MP3, LGPL)
+                  https://github.com/toots/shine
+                  commit ab5e3526b64af1a2eaa43aa6f441a7312e013519
+                  src/lib/tables.c, tabla shine_enwindow[] (6 decimales)
+  mpeg_D512_pdmp3.txt : PDMP3 (decodificador MP3, dominio publico)
+                  https://github.com/technosaurus/PDMP3
+                  commit 2a206a3ada78ec4d13434847f05f50097c60c36a
+                  pdmp3.c, tabla g_synth_dtbl[512] (9 decimales)
+
+Validacion: parte1_mp3/p1c0_validar_ventana_iso.m (pruebas T1 a T8).
+Limitacion: no se cotejo contra el texto impreso de ISO/IEC 11172-3.
