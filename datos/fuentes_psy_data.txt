@@ -1,0 +1,54 @@
+MT417 - Procedencia de las tablas del modelo psicoacustico II (Layer III, 44.1 kHz)
+Extraccion: parte1_mp3/herramientas/extraer_psy_data.py
+(lectura automatica del archivo fuente; ningun valor se copio a mano;
+los numeros se copian como texto, con los mismos decimales del original).
+Fecha: 2026-10-23.
+
+FUENTE - software de referencia ISO "dist10"
+  Archivo original dist10.tar.xz incluido en el repositorio
+  https://github.com/joncampbell123/iso-dist10
+  commit ea3c5ee5fada34e7a53ed1e3fdd447fe11267dca (2018-02-07)
+  Archivo: dist10/lsf/encoder/tables/psy_data (837 lineas), leido por
+  L3para_read() en dist10/lsf/encoder/l3psy.c. Es identico byte a byte al
+  del repositorio y al de dist10/mc/encoder/tables/psy_data.
+
+  psy_data_44k_largo.txt     encabezado "freq = 44100.0 partition = 62"
+                             63 particiones (FFT de 1024)
+                             columnas: b numlines minval qthr norm bval
+  psy_data_44k_corto.txt     encabezado "freq = 44100.0 partition = 38"
+                             39 particiones (FFT de 256)
+                             columnas: b numlines qthr norm SNR bval
+  psy_data_44k_sfb_largo.txt encabezado "freq=44100.0 sb=20", 21 bandas
+                             columnas: sb cbw bu bo w1 w2
+  psy_data_44k_sfb_corto.txt encabezado "freq=44100.0 sb=11", 12 bandas
+                             columnas: sb cbw bu bo w1 w2
+  Indices b, sb, bu, bo en base 0 (como en dist10). La funcion
+  parte1_mp3/mt417_cargar_psy_data.m los pasa a base 1.
+
+Validacion: parte1_mp3/p2b0_validar_tablas_psy.m (pruebas V1 a V5).
+  V5 es una prueba cruzada: la columna norm se reproduce como
+  1/sum_k s3(b,k), con s3 calculada desde bval con la formula de
+  L3para_read, dentro de 0.35 % (larga, b = 0..60) y 0.25 % (corta,
+  b = 0..37). Las particiones del borde superior (larga 61 y 62, corta 38)
+  no cumplen esa relacion; no se averiguo por que.
+Limitacion: no se cotejo contra el texto impreso de ISO/IEC 11172-3.
+
+PECULIARIDADES DE dist10 ENCONTRADAS AL LEER l3psy.c (para P2-1 a P2-4)
+  1) Lineas no cubiertas: las tablas cubren 465 de 513 lineas largas
+     (hasta ~20 kHz) y 109 de 129 cortas (hasta ~18.6 kHz). partition_l y
+     partition_s son "static", asi que valen 0 donde la tabla no escribe y
+     esas lineas se suman a la particion 0, aunque el codigo comprueba
+     "if (tp >= 0)". Decision MT417: excluirlas (particion 0 en MATLAB).
+  2) numlines compartido: L3para_read escribe en el MISMO vector numlines
+     las lineas de las particiones largas y luego las de las cortas; en la
+     PE de bloque largo, las particiones 0..38 usan por error el numero
+     de lineas de la tabla CORTA. Decision MT417: usar numlines largo (lo
+     que dice la ec. (5) del PDF) y documentar la diferencia.
+  3) Bloques cortos: el umbral corto usa s3_l y norm_l (tablas LARGAS)
+     en lugar de s3_s y norm_s, y la tabla guarda SNR con signo negativo
+     (el codigo hace exp(+SNR*LN_TO_LOG10)). Decision pendiente para P2-3.
+  4) sfb cortas: la banda 0 termina en la particion 2 (w2 = 0.167) y la
+     banda 1 empieza en la 3, de modo que la particion 2 no se reparte
+     entera. Igual en las tablas de 48/44.1/32 kHz; en las de 24/22.05/
+     16 kHz la frontera si es compartida. Posible errata; se respeta.
+  5) La columna cbw de las sfb no la usa l3psy.c.
