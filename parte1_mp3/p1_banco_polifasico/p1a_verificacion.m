@@ -9,8 +9,11 @@ clc; clear; close all;
 
 rutaScript = fileparts(mfilename('fullpath'));
 if isempty(rutaScript), rutaScript = pwd; end
-[padre, nombre] = fileparts(rutaScript);
-if strcmpi(nombre,'parte1_mp3'), raiz = padre; else, raiz = rutaScript; end
+raiz = rutaScript;                      % sube hasta la carpeta que contiene datos/
+while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
+    raiz = fileparts(raiz);
+end
+addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
 
 rng(417);

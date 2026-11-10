@@ -7,8 +7,11 @@ clc; clear; close all;
 %% 1. Rutas y datos
 rutaScript = fileparts(mfilename('fullpath'));
 if isempty(rutaScript), rutaScript = pwd; end
-[padre, nombre] = fileparts(rutaScript);
-if strcmpi(nombre,'parte1_mp3'), raiz = padre; else, raiz = rutaScript; end
+raiz = rutaScript;                      % sube hasta la carpeta que contiene datos/
+while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
+    raiz = fileparts(raiz);
+end
+addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
 
 for f = {'tono_1k.wav','mpeg_C512.txt','mpeg_C512_validacion.mat'}
