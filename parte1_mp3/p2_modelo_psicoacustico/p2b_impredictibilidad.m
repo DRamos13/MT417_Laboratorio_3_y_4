@@ -15,6 +15,11 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P2_modelo_psicoacustico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
 
 fs = 44100;
 escala = 32768;                          % dist10 trabaja con enteros de 16 bits
@@ -97,9 +102,9 @@ grid on; xlim([300 3000]); ylim([-0.05 1.1]);
 xlabel('Frecuencia del tono (Hz)'); ylabel('c en la linea del pico');
 title('Estacionario: c depende de la frecuencia con dist10 y es ~0 en orden temporal');
 legend({'dist10','|sin(3\pi f \cdot 128/f_s)|','temporal'}, 'Location','northeast');
-saveas(fig1, fullfile(rutaDatos,'p2b_impredictibilidad.png'));
+saveas(fig1, fullfile(rutaRes,'p2b_impredictibilidad.png'));
 
-save(fullfile(rutaDatos,'p2b_resultados.mat'), 'fBarrido','cBarrido','teoria', ...
+save(fullfile(rutaRes,'p2b_resultados.mat'), 'fBarrido','cBarrido','teoria', ...
      'cTono','cRuido','f0','lineaPico','fs');
 fprintf('\nP2(b) COMPLETADO\n');
 

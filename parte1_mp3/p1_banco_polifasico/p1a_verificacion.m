@@ -15,6 +15,11 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
 
 rng(417);
 C = randn(512,1);                 % ventana de prueba, C[0..511]
@@ -58,8 +63,8 @@ semilogy(1:nBloques, max(abs(S_dir-S_pol),[],2) + eps, 'o-b'); grid on;
 xlabel('Bloque de 32 muestras'); ylabel('Error maximo |directa - polifasica|');
 title('P1(a): equivalencia de la forma polifasica con el filtrado directo');
 if exist(rutaDatos,'dir')
-    saveas(gcf, fullfile(rutaDatos,'p1a_error_equivalencia.png'));
-    save(fullfile(rutaDatos,'p1a_resultados.mat'), ...
+    saveas(gcf, fullfile(rutaRes,'p1a_error_equivalencia.png'));
+    save(fullfile(rutaRes,'p1a_resultados.mat'), ...
          'errorMax','errorRel','multDirecto','multPoly','reduccion');
 end
 fprintf('\nP1(a) COMPLETADO\n');

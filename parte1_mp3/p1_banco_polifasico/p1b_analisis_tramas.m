@@ -13,16 +13,23 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
 
-for f = {'tono_1k.wav','mpeg_C512.txt','mpeg_C512_validacion.mat'}
-    if ~exist(fullfile(rutaDatos,f{1}),'file')
-        error('Falta datos/%s. Ejecute antes p0_preparacion y p1b0_validar_ventana_iso.', f{1});
+
+req = {fullfile(rutaAudio,'tono_1k.wav'), fullfile(rutaRef,'mpeg_C512.txt'), ...
+       fullfile(rutaRes,'mpeg_C512_validacion.mat')};
+for k = 1:numel(req)
+    if ~exist(req{k},'file')
+        error('Falta %s. Ejecute antes p0_preparacion y p1b0_validar_ventana_iso.', req{k});
     end
 end
 fs = 44100;
-[x, fsLeido] = audioread(fullfile(rutaDatos,'tono_1k.wav'));
+[x, fsLeido] = audioread(fullfile(rutaAudio,'tono_1k.wav'));
 assert(fsLeido == fs && size(x,2) == 1, 'Se requiere WAV mono a 44100 Hz.');
-C = load(fullfile(rutaDatos,'mpeg_C512.txt')); C = C(:);
+C = load(fullfile(rutaRef,'mpeg_C512.txt')); C = C(:);
 
 %% 2. Entramado y relleno
 Noriginal = numel(x);
@@ -64,13 +71,13 @@ assert(isequal(size(S_poly),[18,32,2,Ntramas]));
 assert(errorMax < 1e-9*max(1,max(abs(S_poly(:)))), 'No coincide con el filtrado directo.');
 
 %% 5. Guardar y graficar
-save(fullfile(rutaDatos,'p1b_salidas.mat'), 'S_poly','fs','Noriginal','Ntramas','Nrelleno');
+save(fullfile(rutaRes,'p1b_salidas.mat'), 'S_poly','fs','Noriginal','Ntramas','Nrelleno');
 fig = figure('Name','P1(b) - Salida del banco');
 imagesc(0:31, 1:18, S_poly(:,:,1,1));
 axis xy; cb = colorbar; ylabel(cb,'S[m] (escala completa = 1)');
 xlabel('Indice de subbanda m'); ylabel('Bloque de 32 muestras del granulo 1');
 title('Salida del banco de analisis (18 x 32), ventana ISO validada');
-saveas(fig, fullfile(rutaDatos,'p1b_salida_18x32.png'));
+saveas(fig, fullfile(rutaRes,'p1b_salida_18x32.png'));
 
 %% 6. Reporte
 fprintf('\n=========== PROBLEMA 1(b) ===========\n');

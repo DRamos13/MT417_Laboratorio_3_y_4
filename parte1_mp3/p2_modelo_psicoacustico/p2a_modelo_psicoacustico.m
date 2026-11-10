@@ -137,15 +137,19 @@ end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P2_modelo_psicoacustico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
 
 if ~exist(rutaDatos,'dir')
     mkdir(rutaDatos);
 end
 
-saveas(gcf,fullfile(rutaDatos, ...
-    'p2a_modelo_psicoacustico.png'));
+saveas(gcf,fullfile(rutaRes,'p2a_modelo_psicoacustico.png'));
 
-save(fullfile(rutaDatos,'p2a_resultados.mat'), ...
+save(fullfile(rutaRes,'p2a_resultados.mat'), ...
     'f','z','Tq','deltaF_Bark','deltaF_MPEG');
 
 fprintf('\nPROBLEMA 2(a) COMPLETADO\n');

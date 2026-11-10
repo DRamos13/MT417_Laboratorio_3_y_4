@@ -32,9 +32,14 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
-archivoVal = fullfile(rutaDatos,'mpeg_C512_validacion.mat');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
+archivoVal = fullfile(rutaRes,'mpeg_C512_validacion.mat');
 if ~exist(archivoVal,'file')
-    error('Falta datos/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
+    error('Falta datos/resultados/P1_banco_polifasico/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
 end
 V = load(archivoVal,'C');
 C = V.C(:);
@@ -169,12 +174,12 @@ title({'Complementariedad de potencia de las 32 subbandas', ...
     rizoPotencia, 1000*rizoPotencia)});
 legend({'\Sigma_m |H_m(f)|^2','0 dB (suma ideal)'}, 'Location','southwest');
 
-saveas(fig1, fullfile(rutaDatos,'p1c_32subbandas.png'));
-saveas(fig2, fullfile(rutaDatos,'p1c_solapamiento.png'));
-saveas(fig3, fullfile(rutaDatos,'p1c_prototipo_transicion.png'));
-saveas(fig4, fullfile(rutaDatos,'p1c_suma_potencias.png'));
+saveas(fig1, fullfile(rutaRes,'p1c_32subbandas.png'));
+saveas(fig2, fullfile(rutaRes,'p1c_solapamiento.png'));
+saveas(fig3, fullfile(rutaRes,'p1c_prototipo_transicion.png'));
+saveas(fig4, fullfile(rutaRes,'p1c_suma_potencias.png'));
 
-save(fullfile(rutaDatos,'p1c_resultados.mat'), 'f','HpdB','HmdB','PdB', ...
+save(fullfile(rutaRes,'p1c_resultados.mat'), 'f','HpdB','HmdB','PdB', ...
     'picodB','rechazodB','fPaso','f3dB','fRechazo','anchoTransicion', ...
     'cruce','anchoSolape','peorNoAdy','rizoPotencia', ...
     'umbralPaso','umbralRechazo');

@@ -9,7 +9,7 @@
 %           -> mt417_polyphase_synthesis (D ISO) -> y
 %
 % Senales de prueba:
-%   tono_1k.wav, tonos_3.wav  (de datos/, generadas por p0_preparacion.m)
+%   tono_1k.wav, tonos_3.wav  (de datos/audio/, generadas por p0_preparacion.m)
 %   ruido blanco y barrido logaritmico 20 Hz - 20 kHz, generados EN MEMORIA
 %   (no se escriben WAV) para excitar todas las frecuencias.
 %
@@ -28,9 +28,14 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
-archivoVal = fullfile(rutaDatos,'mpeg_C512_validacion.mat');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
+archivoVal = fullfile(rutaRes,'mpeg_C512_validacion.mat');
 if ~exist(archivoVal,'file')
-    error('Falta datos/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
+    error('Falta datos/resultados/P1_banco_polifasico/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
 end
 V = load(archivoVal,'C','D');
 C = V.C(:);
@@ -41,9 +46,9 @@ fs = 44100;
 %% 2. Senales de prueba
 senales = struct('nombre',{},'x',{});
 for nombreWav = {'tono_1k.wav','tonos_3.wav'}
-    ruta = fullfile(rutaDatos, nombreWav{1});
+    ruta = fullfile(rutaAudio,nombreWav{1});
     if ~exist(ruta,'file')
-        error('Falta datos/%s. Ejecute p0_preparacion.m.', nombreWav{1});
+        error('Falta datos/audio/%s. Ejecute p0_preparacion.m.', nombreWav{1});
     end
     [x, fsx] = audioread(ruta);
     assert(fsx == fs && size(x,2) == 1, 'Se requiere WAV mono a 44.1 kHz.');
@@ -160,12 +165,12 @@ ylabel('DEP (dB/Hz)');
 title(sprintf('Ruido blanco: senal y error de reconstruccion (SNR = %.2f dB)', snrdB(iR)));
 legend('Senal x[n]','Error y[n+d]-x[n]','Location','east');
 
-saveas(fig1, fullfile(rutaDatos,'p1e_correlacion_retardo.png'));
-saveas(fig2, fullfile(rutaDatos,'p1e_reconstruccion_barrido.png'));
-saveas(fig3, fullfile(rutaDatos,'p1e_espectro_error.png'));
+saveas(fig1, fullfile(rutaRes,'p1e_correlacion_retardo.png'));
+saveas(fig2, fullfile(rutaRes,'p1e_reconstruccion_barrido.png'));
+saveas(fig3, fullfile(rutaRes,'p1e_espectro_error.png'));
 
 nombres = {senales.nombre};
-save(fullfile(rutaDatos,'p1e_resultados.mat'), 'nombres','retardo','snrdB', ...
+save(fullfile(rutaRes,'p1e_resultados.mat'), 'nombres','retardo','snrdB', ...
     'ganancia','errMaxLSB','fs');
 
 %% 6. Reporte

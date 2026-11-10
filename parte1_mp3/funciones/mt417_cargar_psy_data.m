@@ -1,11 +1,11 @@
-function P = mt417_cargar_psy_data(rutaDatos)
+function P = mt417_cargar_psy_data(rutaRef)
 %MT417_CARGAR_PSY_DATA Carga las tablas del modelo psicoacustico II
 %   (Layer III, fs = 44.1 kHz) extraidas del software de referencia ISO
 %   dist10 y calcula la funcion de dispersion s3 como lo hace dist10.
 %   Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
-%   P = mt417_cargar_psy_data(rutaDatos)
-%     rutaDatos : carpeta datos/ del proyecto
+%   P = mt417_cargar_psy_data(rutaRef)
+%     rutaRef : carpeta datos/referencias/ (donde estan psy_data_44k_*.txt)
 %
 %   Archivos que lee (creados por herramientas/extraer_psy_data.py, sin
 %   copiar nada a mano; ver datos/fuentes_psy_data.txt):
@@ -44,14 +44,14 @@ function P = mt417_cargar_psy_data(rutaDatos)
 %   lo que sugiere que la intencion era excluirlas. Aqui se marcan con 0
 %   y los scripts del Problema 2 las EXCLUYEN (decision documentada).
 
-if nargin < 1 || isempty(rutaDatos)
-    error('Uso: P = mt417_cargar_psy_data(rutaDatos)');
+if nargin < 1 || isempty(rutaRef)
+    error('Uso: P = mt417_cargar_psy_data(rutaRef)');
 end
 
 P.fs = 44100;
 
 %% Particiones de bloque largo (FFT de 1024 -> 513 lineas)
-M = leer_tabla(fullfile(rutaDatos,'psy_data_44k_largo.txt'), 6);
+M = leer_tabla(fullfile(rutaRef,'psy_data_44k_largo.txt'), 6);
 comprobar_indices(M(:,1), 'psy_data_44k_largo.txt');
 P.largo.numlines = M(:,2);
 P.largo.minval   = M(:,3);
@@ -61,7 +61,7 @@ P.largo.bval     = M(:,6);
 [P.largo.ini, P.largo.fin, P.largo.particion] = mapa_lineas(P.largo.numlines, 513);
 
 %% Particiones de bloque corto (FFT de 256 -> 129 lineas)
-M = leer_tabla(fullfile(rutaDatos,'psy_data_44k_corto.txt'), 6);
+M = leer_tabla(fullfile(rutaRef,'psy_data_44k_corto.txt'), 6);
 comprobar_indices(M(:,1), 'psy_data_44k_corto.txt');
 P.corto.numlines = M(:,2);
 P.corto.qthr     = M(:,3);
@@ -71,10 +71,10 @@ P.corto.bval     = M(:,6);
 [P.corto.ini, P.corto.fin, P.corto.particion] = mapa_lineas(P.corto.numlines, 129);
 
 %% Bandas de factores de escala
-M = leer_tabla(fullfile(rutaDatos,'psy_data_44k_sfb_largo.txt'), 6);
+M = leer_tabla(fullfile(rutaRef,'psy_data_44k_sfb_largo.txt'), 6);
 comprobar_indices(M(:,1), 'psy_data_44k_sfb_largo.txt');
 P.sfb_l = sfb_struct(M);
-M = leer_tabla(fullfile(rutaDatos,'psy_data_44k_sfb_corto.txt'), 6);
+M = leer_tabla(fullfile(rutaRef,'psy_data_44k_sfb_corto.txt'), 6);
 comprobar_indices(M(:,1), 'psy_data_44k_sfb_corto.txt');
 P.sfb_s = sfb_struct(M);
 

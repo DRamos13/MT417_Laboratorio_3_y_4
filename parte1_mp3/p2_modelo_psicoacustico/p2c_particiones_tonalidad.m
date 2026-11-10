@@ -2,7 +2,7 @@
 % Autor: Daniel Ramos
 % Agrupa energia e impredictibilidad en las 63 particiones, las convoluciona con
 % la funcion de dispersion, calcula el indice de tonalidad tb y la SNR exigida.
-% Senales: tono de 1 kHz (datos/tono_1k.wav, con ruido bajo) y ruido blanco.
+% Senales: tono de 1 kHz (datos/audio/tono_1k.wav, con ruido bajo) y ruido blanco.
 % Se comparan las dos variantes de impredictibilidad del 2(b).
 clc; clear; close all;
 
@@ -14,13 +14,18 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P2_modelo_psicoacustico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
 
-P = mt417_cargar_psy_data(rutaDatos);
+
+P = mt417_cargar_psy_data(rutaRef);
 fs = 44100;  escala = 32768;  nGr = 16;
 variantes = {'dist10','temporal'};
 
 %% Senales (escala de enteros de 16 bits)
-[x1k, fsx] = audioread(fullfile(rutaDatos,'tono_1k.wav'));
+[x1k, fsx] = audioread(fullfile(rutaAudio,'tono_1k.wav'));
 assert(fsx == fs && size(x1k,2) == 1);
 x1k = x1k(1:nGr*576+768) * escala;
 rng(417);
@@ -80,6 +85,6 @@ grid on; xlim([40 20000]);
 xlabel('Frecuencia central de la particion (Hz)'); ylabel('SNR requerida (dB)');
 title('SNR requerida por particion (tono de 1 kHz)');
 legend({'dist10','temporal','minval'}, 'Location','northwest');
-saveas(fig, fullfile(rutaDatos,'p2c_tonalidad.png'));
-save(fullfile(rutaDatos,'p2c_resultados.mat'), 'tbb','SNR','cbbV','fPart','bTono','etiq');
+saveas(fig, fullfile(rutaRes,'p2c_tonalidad.png'));
+save(fullfile(rutaRes,'p2c_resultados.mat'), 'tbb','SNR','cbbV','fPart','bTono','etiq');
 fprintf('\nP2(c) COMPLETADO\n');

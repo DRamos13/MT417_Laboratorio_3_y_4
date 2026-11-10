@@ -12,7 +12,7 @@
 %     |H_m(f0)|^2 (el diezmado no cambia la potencia media de una
 %     sinusoide). |H_m(f0)| se calcula con la DTFT exacta en f0.
 %
-% Senales: datos/tono_1k.wav, tono_5k.wav, tono_10500.wav, tonos_3.wav
+% Senales: datos/audio/tono_1k.wav, tono_5k.wav, tono_10500.wav, tonos_3.wav
 % (generadas por p0_preparacion.m; tono_1k incluye ruido de fondo bajo).
 
 clc; clear; close all;
@@ -26,9 +26,14 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
-archivoVal = fullfile(rutaDatos,'mpeg_C512_validacion.mat');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
+archivoVal = fullfile(rutaRes,'mpeg_C512_validacion.mat');
 if ~exist(archivoVal,'file')
-    error('Falta datos/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
+    error('Falta datos/resultados/P1_banco_polifasico/mpeg_C512_validacion.mat. Ejecute p1b0_validar_ventana_iso.m.');
 end
 V = load(archivoVal,'C');
 C = V.C(:);
@@ -48,9 +53,9 @@ nS = numel(senales);
 Emed  = zeros(32,nS);   % energia medida por subbanda (dB rel. al total)
 Epred = zeros(32,nS);   % energia predicha |H_m(f0)|^2 (dB rel. al total)
 for s = 1:nS
-    ruta = fullfile(rutaDatos, senales(s).archivo);
+    ruta = fullfile(rutaAudio,senales(s).archivo);
     if ~exist(ruta,'file')
-        error('Falta datos/%s. Ejecute p0_preparacion.m.', senales(s).archivo);
+        error('Falta datos/audio/%s. Ejecute p0_preparacion.m.', senales(s).archivo);
     end
     [x, fsx] = audioread(ruta);
     assert(fsx == fs && size(x,2) == 1, 'Se requiere WAV mono a 44.1 kHz.');
@@ -149,8 +154,8 @@ for s = 1:nS
         'Location', 'northeast');
 end
 
-saveas(fig, fullfile(rutaDatos,'p1d_energia_subbandas.png'));
-save(fullfile(rutaDatos,'p1d_resultados.mat'), 'Emed','Epred','resumen', ...
+saveas(fig, fullfile(rutaRes,'p1d_energia_subbandas.png'));
+save(fullfile(rutaRes,'p1d_resultados.mat'), 'Emed','Epred','resumen', ...
     'difMax4','B','fs');
 
 fprintf('\nInterpretacion: la fuga crece cuanto mas cerca esta el tono de una\n');

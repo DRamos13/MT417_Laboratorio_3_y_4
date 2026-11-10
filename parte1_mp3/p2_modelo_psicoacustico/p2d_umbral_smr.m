@@ -2,7 +2,7 @@
 % Autor: Daniel Ramos
 % Calcula nb, el umbral thr con control de pre-eco y la SMR de las 21 bandas de
 % factores de escala. Dos pruebas:
-%   (1) tono de 1 kHz (datos/tono_1k.wav): umbral y SMR por banda, dos variantes
+%   (1) tono de 1 kHz (datos/audio/tono_1k.wav): umbral y SMR por banda, dos variantes
 %   (2) ataque sintetico (ruido tenue -> ruido fuerte): el pre-eco limita el umbral
 % Escala interna de dist10: qthr y thr son energias, no dB SPL. Para comparar con
 % Tq(f) en dB SPL se necesitaria una calibracion de nivel que el codigo no define.
@@ -16,14 +16,19 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P2_modelo_psicoacustico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
 
-P = mt417_cargar_psy_data(rutaDatos);
+
+P = mt417_cargar_psy_data(rutaRef);
 fs = 44100;  escala = 32768;  nGr = 16;
 nB = numel(P.largo.numlines);  nS = numel(P.sfb_l.bu);
 fPart = ((P.largo.ini + P.largo.fin)/2 - 1) * fs/1024;
 
 %% (1) Tono de 1 kHz: umbral y SMR, variantes dist10 y temporal
-[x1k, fsx] = audioread(fullfile(rutaDatos,'tono_1k.wav'));
+[x1k, fsx] = audioread(fullfile(rutaAudio,'tono_1k.wav'));
 assert(fsx == fs && size(x1k,2) == 1);
 x1k = x1k(1:nGr*576+768) * escala;
 variantes = {'dist10','temporal'};
@@ -94,6 +99,6 @@ grid on; xlim([0.3 nS+0.7]);
 xlabel('Banda de factores de escala (1 a 21)'); ylabel('SMR (dB)');
 title('Relacion senal a mascara por banda (tono de 1 kHz)');
 legend({'dist10','temporal'}, 'Location','northeast');
-saveas(fig, fullfile(rutaDatos,'p2d_umbral_smr.png'));
-save(fullfile(rutaDatos,'p2d_resultados.mat'), 'U1','limitadas','maxdB','fPart','bTono','sbTono');
+saveas(fig, fullfile(rutaRes,'p2d_umbral_smr.png'));
+save(fullfile(rutaRes,'p2d_resultados.mat'), 'U1','limitadas','maxdB','fPart','bTono','sbTono');
 fprintf('\nP2(d) COMPLETADO (xmin pendiente de xr, Problema 3)\n');

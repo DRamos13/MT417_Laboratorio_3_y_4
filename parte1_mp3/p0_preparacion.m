@@ -34,6 +34,11 @@ for k = 1:numel(carpetas)
     if ~exist(ruta,'dir'), mkdir(ruta); end
 end
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');          % senales WAV de prueba
+rutaRef   = fullfile(rutaDatos,'referencias');    % tablas/ventanas ISO y sus fuentes
+for c = {rutaAudio, rutaRef}
+    if ~exist(c{1},'dir'), mkdir(c{1}); end
+end
 fprintf('Raiz del proyecto: %s\n', raiz);
 
 %% 2. Parametros de MPEG-1 Layer III a 44.1 kHz
@@ -66,11 +71,11 @@ nombres = {'tono_1k.wav','tono_5k.wav','tono_10500.wav','tonos_3.wav'};
 senales = {x1k, x5k, x10k, xmix};
 for k = 1:numel(nombres)
     assert(max(abs(senales{k})) < 1, 'La senal %s satura.', nombres{k});
-    audiowrite(fullfile(rutaDatos,nombres{k}), senales{k}, fs, 'BitsPerSample',16);
+    audiowrite(fullfile(rutaAudio,nombres{k}), senales{k}, fs, 'BitsPerSample',16);
 end
 
 %% 4. Comprobar lectura y entramado
-archivo = fullfile(rutaDatos,'tono_1k.wav');
+archivo = fullfile(rutaAudio,'tono_1k.wav');
 [x, fsLeido] = audioread(archivo);
 info = audioinfo(archivo);
 assert(fsLeido == fs);

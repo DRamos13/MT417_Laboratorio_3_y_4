@@ -10,9 +10,9 @@
 % validacion". Este script es esa validacion.
 %
 % Archivos (extraidos AUTOMATICAMENTE con extraer_psy_data.py (proyecto de referencia)
-% desde dist10/lsf/encoder/tables/psy_data; ver datos/fuentes_psy_data.txt):
-%   datos/psy_data_44k_largo.txt, psy_data_44k_corto.txt,
-%   datos/psy_data_44k_sfb_largo.txt, psy_data_44k_sfb_corto.txt
+% desde dist10/lsf/encoder/tables/psy_data; ver datos/referencias/fuentes_psy_data.txt):
+%   datos/referencias/psy_data_44k_largo.txt, psy_data_44k_corto.txt,
+%   datos/referencias/psy_data_44k_sfb_largo.txt, psy_data_44k_sfb_corto.txt
 %
 % Pruebas:
 %   V1  Tamanos: 63 particiones largas, 39 cortas, 21 bandas sfb largas,
@@ -40,11 +40,16 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P2_modelo_psicoacustico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
 
 txtOK = {'FALLA','OK'};
 ok = @(c) txtOK{double(c)+1};
 
-P = mt417_cargar_psy_data(rutaDatos);
+P = mt417_cargar_psy_data(rutaRef);
 fs = P.fs;
 fprintf('Tablas del modelo psicoacustico II (dist10), fs = %d Hz\n\n', fs);
 
@@ -152,13 +157,13 @@ title('V5: norm \cdot \Sigma s3 - 1 (bordes fuera de escala)');
 legend('Larga', 'Corta', 'Tolerancia', 'Location', 'northwest');
 
 sgtitle('P2-0: tablas del modelo psicoacustico II, fs = 44.1 kHz (ISO dist10)');
-saveas(fig, fullfile(rutaDatos, 'p2b0_tablas_psy.png'));
+saveas(fig, fullfile(rutaRes,'p2b0_tablas_psy.png'));
 
 %% Guardar
 validacion.rL = rL;  validacion.rS = rS;  validacion.tol = tol;
 validacion.lineasNoCubiertas = [513-sumL, 129-sumS];
-validacion.fuente = 'ISO dist10, lsf/encoder/tables/psy_data (ver datos/fuentes_psy_data.txt)';
-save(fullfile(rutaDatos, 'psy_tablas_44k.mat'), 'P', 'validacion');
-fprintf('\nLas 5 pruebas pasaron. Guardado: datos/psy_tablas_44k.mat y p2b0_tablas_psy.png\n');
+validacion.fuente = 'ISO dist10, lsf/encoder/tables/psy_data (ver datos/referencias/fuentes_psy_data.txt)';
+save(fullfile(rutaRes,'psy_tablas_44k.mat'), 'P', 'validacion');
+fprintf('\nLas 5 pruebas pasaron. Guardado en datos/resultados/P2_modelo_psicoacustico/\n');
 
 % ======================================================================

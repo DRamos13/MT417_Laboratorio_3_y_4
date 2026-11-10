@@ -8,14 +8,14 @@
 % validacion". Este script es esa validacion.
 %
 % Archivos (extraidos AUTOMATICAMENTE, sin copiar a mano, con
-% extraer_ventana_iso.py del proyecto de referencia; ver datos/fuentes_ventana_iso.txt):
-%   datos/mpeg_C512.txt        ventana de ANALISIS C[i], software de
+% extraer_ventana_iso.py del proyecto de referencia; ver datos/referencias/fuentes_ventana_iso.txt):
+%   datos/referencias/mpeg_C512.txt        ventana de ANALISIS C[i], software de
 %                              referencia ISO dist10 (tables/enwindow)
-%   datos/mpeg_D512.txt        ventana de SINTESIS D[i], ISO dist10
+%   datos/referencias/mpeg_D512.txt        ventana de SINTESIS D[i], ISO dist10
 %                              (tables/dewindow)
-%   datos/mpeg_C512_shine.txt  C[i] de un codificador independiente
+%   datos/referencias/mpeg_C512_shine.txt  C[i] de un codificador independiente
 %                              (shine, 6 decimales), solo para cotejo
-%   datos/mpeg_D512_pdmp3.txt  D[i] de un decodificador independiente
+%   datos/referencias/mpeg_D512_pdmp3.txt  D[i] de un decodificador independiente
 %                              (PDMP3, 9 decimales), solo para cotejo
 % [2026-10-20] Fuente principal cambiada de PDMP3 a ISO dist10.
 %
@@ -45,19 +45,24 @@ while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
 end
 addpath(fullfile(raiz,'parte1_mp3','funciones'));
 rutaDatos = fullfile(raiz,'datos');
+rutaAudio = fullfile(rutaDatos,'audio');
+rutaRef   = fullfile(rutaDatos,'referencias');
+rutaRes   = fullfile(rutaDatos,'resultados','P1_banco_polifasico');
+if ~exist(rutaRes,'dir'), mkdir(rutaRes); end
+
 
 archivos = {'mpeg_D512.txt','mpeg_C512.txt','mpeg_C512_shine.txt', ...
     'mpeg_D512_pdmp3.txt'};
 for k = 1:numel(archivos)
-    if ~exist(fullfile(rutaDatos,archivos{k}),'file')
-        error('Falta datos/%s',archivos{k});
+    if ~exist(fullfile(rutaRef,archivos{k}),'file')
+        error('Falta datos/referencias/%s',archivos{k});
     end
 end
 
-D  = load(fullfile(rutaDatos,'mpeg_D512.txt'));       D  = D(:);
-C  = load(fullfile(rutaDatos,'mpeg_C512.txt'));       C  = C(:);
-Cs = load(fullfile(rutaDatos,'mpeg_C512_shine.txt')); Cs = Cs(:);
-Dp = load(fullfile(rutaDatos,'mpeg_D512_pdmp3.txt')); Dp = Dp(:);
+D  = load(fullfile(rutaRef,'mpeg_D512.txt'));       D  = D(:);
+C  = load(fullfile(rutaRef,'mpeg_C512.txt'));       C  = C(:);
+Cs = load(fullfile(rutaRef,'mpeg_C512_shine.txt')); Cs = Cs(:);
+Dp = load(fullfile(rutaRef,'mpeg_D512_pdmp3.txt')); Dp = Dp(:);
 
 fprintf('===== P1: VALIDACION DE LA VENTANA ISO C[i] =====\n');
 
@@ -156,8 +161,8 @@ legend('|H(f)|', sprintf('f_s/128 = %.1f Hz (%.2f dB)', fs/128, atBorde), ...
     sprintf('f_s/64 = %.1f Hz (inicio del rechazo)', fs/64), ...
     'Location','southwest');
 
-saveas(fig1, fullfile(rutaDatos,'p1c0_ventana_C_y_h.png'));
-saveas(fig2, fullfile(rutaDatos,'p1c0_respuesta_prototipo.png'));
+saveas(fig1, fullfile(rutaRes,'p1c0_ventana_C_y_h.png'));
+saveas(fig2, fullfile(rutaRes,'p1c0_respuesta_prototipo.png'));
 
 %% Guardar resultado de la validacion
 % p1b_analisis_tramas.m (siguiente paso) comprobara que exista este archivo antes de
@@ -165,10 +170,10 @@ saveas(fig2, fullfile(rutaDatos,'p1c0_respuesta_prototipo.png'));
 fuente = ['C[i], D[i]: ISO dist10 (tables/enwindow, tables/dewindow); ' ...
     'cotejo: shine commit ab5e352 y PDMP3 commit 2a206a3'];
 fechaValidacion = datestr(now, 'yyyy-mm-dd HH:MM');
-save(fullfile(rutaDatos,'mpeg_C512_validacion.mat'), ...
+save(fullfile(rutaRes,'mpeg_C512_validacion.mat'), ...
     'C','D','h','errT2','errT3','errT5','errT6','errT8','atBorde','rechazo', ...
     'fuente','fechaValidacion');
 
 fprintf('\nVENTANA ISO C[i]: 8 PRUEBAS APROBADAS\n');
-fprintf('Guardado: datos/mpeg_C512_validacion.mat\n');
+fprintf('Guardado: datos/resultados/P1_banco_polifasico/mpeg_C512_validacion.mat\n');
 fprintf('Siguiente: p1b_analisis_tramas (usara la ventana ISO validada).\n');

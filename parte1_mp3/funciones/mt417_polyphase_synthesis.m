@@ -4,7 +4,7 @@ function [pcm576, state] = mt417_polyphase_synthesis(S, D, state)
 %   [pcm576, state] = mt417_polyphase_synthesis(S, D, state)
 %   S:     18 x 32, filas = instantes de subbanda, columnas = subbandas
 %          (mismo formato que entrega mt417_polyphase_analysis).
-%   D:     512 coeficientes de la ventana de SINTESIS D[i] (datos/mpeg_D512.txt).
+%   D:     512 coeficientes de la ventana de SINTESIS D[i] (datos/referencias/mpeg_D512.txt).
 %   state.V: memoria de 1024 valores; pasar el estado al siguiente granulo.
 %   pcm576: 576 muestras reconstruidas (columna).
 %
