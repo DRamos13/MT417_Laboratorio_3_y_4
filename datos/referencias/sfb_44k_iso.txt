@@ -1,0 +1,7 @@
+# MT417: limites de las bandas de factores de escala, Layer III, 44.1 kHz
+# Fuente: ISO dist10 lsf/encoder/loop.c sfBandIndex "Table B.8.b: 44.1 kHz"; dist10.tar.xz sha256 79f8321b383c701c39ed843c76ac560f8e957ab342c8abe3d4b0e44b2ff8f369
+# Extraido por parte1_mp3/herramientas/extraer_sfb_iso.py (no editar a mano)
+# Linea "largo": 23 limites (21 bandas + limite final 576), en lineas MDCT
+# Linea "corto": 14 limites (12 bandas + limite final 192), por ventana corta
+largo 0 4 8 12 16 20 24 30 36 44 52 62 74 90 110 134 162 196 238 288 342 418 576
+corto 0 4 8 12 16 22 30 40 52 66 84 106 136 192

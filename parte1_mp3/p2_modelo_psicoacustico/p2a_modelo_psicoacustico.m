@@ -134,7 +134,7 @@ raiz = rutaScript;                      % sube hasta la carpeta que contiene dat
 while ~exist(fullfile(raiz,'datos'),'dir') && ~strcmp(raiz, fileparts(raiz))
     raiz = fileparts(raiz);
 end
-addpath(fullfile(raiz,'parte1_mp3','funciones'));
+addpath(genpath(fullfile(raiz,'parte1_mp3','funciones')));   % incluye las subcarpetas por problema
 
 rutaDatos = fullfile(raiz,'datos');
 rutaAudio = fullfile(rutaDatos,'audio');

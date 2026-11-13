@@ -1,0 +1,55 @@
+FUENTE DE mdct_ref_dist10.txt  (autor del archivo: Daniel Ramos)
+Valores de referencia generados con el codigo del software de referencia ISO (dist10):
+  dist10/lsf/encoder/mdct.c  -> funcion mdct() copiada SIN cambios (ventanas de los 4 tipos,
+  matrices cos_s y cos_l con el factor 1/(N/4)) y el bucle de "aliasing reduction" de mdct_sub()
+  con la tabla B.9 (c[] = -0.6, -0.535, -0.33, -0.185, -0.095, -0.041, -0.0142, -0.0037).
+Se compilo con gcc y un main() propio (listado abajo) que genera entradas pseudoaleatorias
+(rand(), srand(417)), aplica mdct() para block_type 0,1,2,3 (3 vectores por tipo) y las mariposas.
+Formato del archivo:
+  lineas 2-13 : 36 valores de entrada | tipo (0..3) | 18 coeficientes de salida (55 numeros)
+  linea 15    : 576 entradas (32 bandas x 18 lineas, banda-mayor) | 576 salidas tras las mariposas
+Uso en MATLAB: p3c_mdct_hibrida.m y p3d_reduccion_alias.m comparan contra estos valores.
+Nota: el archivo lo generaron Claude y el usuario con el codigo fuente de dist10; no se tomo de la
+norma impresa.
+
+---- main() usado (el resto es mdct() de dist10, sin modificar) ----
+static double mdct_enc[32][18], cs[8], ca[8];
+static void mariposas(void){
+    /* copia literal del bucle de aliasing reduction de mdct_sub() (dist10) */
+    int band, k; double bu, bd;
+    for ( band = 0; band < 31; band++ )
+        for ( k = 0; k < 8; k++ ) {
+            bu = mdct_enc[band][17-k] * cs[k] + mdct_enc[band+1][k] * ca[k];
+            bd = mdct_enc[band+1][k] * cs[k] - mdct_enc[band][17-k] * ca[k];
+            mdct_enc[band][17-k] = bu;
+            mdct_enc[band+1][k]  = bd;
+        }
+}
+int main(void){
+    double in[36], out[18];
+    double c[8] = { -0.6,-0.535,-0.33,-0.185,-0.095,-0.041,-0.0142,-0.0037 };
+    int bt, i;
+    srand(417);
+    printf("# entrada(36) | tipo | salida(18) por MDCT de dist10\n");
+    for (bt = 0; bt < 4; bt++) {
+        for (int rep = 0; rep < 3; rep++) {
+            for (i = 0; i < 36; i++) in[i] = ((double)rand()/RAND_MAX)*2.0-1.0;
+            mdct(in, out, bt);
+            for (i = 0; i < 36; i++) printf("%.17g ", in[i]);
+            printf("%d ", bt);
+            for (i = 0; i < 18; i++) printf("%.17g ", out[i]);
+            printf("\n");
+        }
+    }
+    {   double cc[8] = { -0.6,-0.535,-0.33,-0.185,-0.095,-0.041,-0.0142,-0.0037 };
+        double ent[32][18]; int b,k;
+        for (k = 0; k < 8; k++) { double sq = sqrt(1.0+cc[k]*cc[k]); ca[k] = cc[k]/sq; cs[k] = 1.0/sq; }
+        for (b = 0; b < 32; b++) for (k = 0; k < 18; k++) { ent[b][k] = ((double)rand()/RAND_MAX)*2.0-1.0; mdct_enc[b][k] = ent[b][k]; }
+        mariposas();
+        printf("# MARIPOSAS: entrada 32x18 (banda-mayor) | salida 32x18\n");
+        for (b = 0; b < 32; b++) for (k = 0; k < 18; k++) printf("%.17g ", ent[b][k]);
+        for (b = 0; b < 32; b++) for (k = 0; k < 18; k++) printf("%.17g ", mdct_enc[b][k]);
+        printf("\n");
+    }
+    return 0;
+}
