@@ -7,7 +7,8 @@ function [cw, info, st] = mt417_impredictibilidad(savebuf, st, variante)
 %              [] en el primer granulo
 %   variante : 'dist10' (por defecto) o 'temporal' (ver nota abajo)
 %   cw       : 513 x 1, impredictibilidad de las lineas 0..512 de la FFT de 1024
-%   info     : energia y fase de la FFT larga (513 x 1) para pasos posteriores
+%   info     : energia y fase de la FFT larga (513 x 1) para pasos posteriores;
+%              energia_s y fase_s de las 3 FFT cortas (129 x 3), para mt417_umbral_corto
 %
 % Esquema de Layer III (software de referencia ISO dist10, l3psy.c):
 %   lineas   0..5   : FFT larga de 1024; prediccion con los 2 granulos previos
@@ -62,6 +63,7 @@ end
 % Lineas 206..512
 cw(207:513) = 0.4;
 info.energia = E;  info.fase = P;
+info.energia_s = Es;  info.fase_s = Ps;   % FFT cortas (129 x 3): umbral de bloque corto (3(f), P5)
 end
 
 function c = cfun(r, p, rp, pp)
