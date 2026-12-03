@@ -1,0 +1,15 @@
+>> p9e_caracterizacion_adc
+PROBLEMA 9(e): caracterizacion del ADC1 (atenuacion 12 dB), GPIO34
+Archivo: C:\MT417\MT417_Laboratorio_3\parte2_firmware\matlab\..\..\datos\P09\p09e_adc_caracterizacion.txt
+
+ Pos | V real (mV) | n  | raw medio | sigma raw | mV calibr. | sigma mV | error (mV) | pendiente (cuentas/mV)
+   1 |           0 | 20 |       1.1 |       3.5 |      142.9 |      2.9 |     +142.9 |      NaN
+   2 |         100 | 20 |      10.5 |       4.1 |      150.3 |      3.2 |      +50.3 |    0.093
+   3 |         800 | 20 |     866.7 |      18.6 |      831.5 |     14.8 |      +31.5 |    1.223
+   4 |        1650 | 20 |    1933.5 |      22.0 |     1680.0 |     17.5 |      +30.0 |    1.255
+   5 |        2500 | 20 |    3002.3 |      35.7 |     2516.4 |     25.5 |      +16.4 |    1.257
+   6 |        3000 | 20 |    3849.0 |      22.5 |     3015.4 |     10.3 |      +15.4 |    1.693
+   7 |        3320 | 20 |    4095.0 |       0.0 |     3124.0 |      0.0 |     -196.0 |    0.769
+
+Recta ajustada en 0,5-2,6 V: raw = 1.2562 * mV -138.6
+Rango util del firmware: 150-2950 mV (fuera de el, zona muerta inferior y saturacion en raw 4095)

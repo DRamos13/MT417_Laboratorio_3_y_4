@@ -1,0 +1,11 @@
+Coeficiente a = 0.997154535
+Coeficiente g = 0.998577268
+    <strong>Frecuencia_Hz</strong>    <strong>Teoria_dB</strong>    <strong>Simulacion_dB</strong>
+    <strong>_____________</strong>    <strong>_________</strong>    <strong>_____________</strong>
+
+           5           -12.304        -12.304  
+          20           -3.0103        -3.0103  
+         100          -0.17033       -0.17033  
+        1000         -0.001731      -0.001731  
+
+Validacion numerica guardada en datos.

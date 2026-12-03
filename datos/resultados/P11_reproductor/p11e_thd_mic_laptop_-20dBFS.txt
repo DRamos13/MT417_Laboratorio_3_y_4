@@ -1,0 +1,3 @@
+P11(e) prueba cruzada: tono 1 kHz a -20 dBFS por el MAX98357A grabado con el microfono de la LAPTOP | 29/11/2026
+Sin tono (fondo): fundamental -88.2 dBFS | H2..H10 [dBc] -29.4 -29.1 -31.2 -34.0 -30.5 -32.9 -31.4 -31.2 -15.5 | THD 18.66 % (-14.6 dB)
+Tono 1 kHz a -20 dBFS: fundamental -50.0 dBFS | H2..H10 [dBc] -72.7 -13.8 -70.3 -27.8 -70.3 -33.8 -72.6 -38.5 -73.7 | THD 20.87 % (-13.6 dB)

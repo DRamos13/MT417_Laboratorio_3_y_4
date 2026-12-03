@@ -1,0 +1,7 @@
+> bench adpcm
+#BENCH_ADPCM 64 bloques x 505 = 32320 muestras | CPU 240 MHz
+  codificacion: min 83.7, media 83.9 ciclos/muestra -> CPU a 16 kHz 0.56 %, a 44.1 kHz 1.54 %
+  decodificacion: min 43.5, media 43.5 ciclos/muestra -> CPU a 16 kHz 0.29 %, a 44.1 kHz 0.80 %
+  SNR codificar->decodificar 30.93 dB (PC 30.93) | Adler-32 0xFB661277 (PC 0xFB661277) -> IDENTICO A LA PC
+  WAV PCM 16: 0 ciclos (copia) y 2 B/muestra | IMA: 0.5069 B/muestra (3.9453:1)
+#FIN_BENCH

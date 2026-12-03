@@ -1,0 +1,8 @@
+  100 Hz: 14 bloques, RMS -73.3 dBFS
+  200 Hz: 14 bloques, RMS -63.2 dBFS
+  500 Hz: 14 bloques, RMS -54.3 dBFS
+ 1000 Hz: 14 bloques, RMS -58.8 dBFS
+ 2000 Hz: 14 bloques, RMS -46.7 dBFS
+ 4000 Hz: 14 bloques, RMS -47.7 dBFS
+ 8000 Hz: 14 bloques, RMS -66.3 dBFS
+Barrido terminado. Ahora: R = p7c_respuesta_relativa;

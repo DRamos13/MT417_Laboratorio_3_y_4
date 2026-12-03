@@ -1,0 +1,3 @@
+nota Prueba de comunicacion del script con el ESP32
+> estado
+espera 2

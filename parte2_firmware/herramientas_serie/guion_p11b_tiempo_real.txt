@@ -1,0 +1,31 @@
+nota P11(b) Cambios de filtro y EQ en tiempo real durante la reproduccion de CANC128.mp3 | 29/11/2026
+> eq off
+> filtro ninguno
+> reproducir CANC128.mp3
+espera 6
+nota --- filtro pasabajo 4 kHz ---
+> filtro pasabajo
+espera 7
+nota --- filtro pasaalto 100 Hz ---
+> filtro pasaalto
+espera 7
+nota --- filtro pasabanda 1 kHz ---
+> filtro pasabanda
+espera 7
+> filtro ninguno
+nota --- EQ graves +12 ---
+> eq 12 0 0
+espera 7
+nota --- EQ agudos +12 ---
+> eq 0 0 12
+espera 7
+nota --- EQ medios -12 ---
+> eq 0 -12 0
+espera 7
+> eq off
+espera 4
+> recursos 3
+espera 4
+> parar
+espera 3
+espera 2

@@ -1,0 +1,20 @@
+P10: grabaciones del ESP32 (C:\MT417\MT417_Laboratorio_3\parte2_firmware\matlab\..\..\datos\P10\microsd)
+
+Archivo       Formato      fs  Dur(s)   RMS dBFS  Pico dBFS  Saturadas    Sat. %
+ADPC0001.WAV  IMA       44100   10.00     -52.43     -33.61          0    0.0000
+ADPC0002.WAV  IMA       44100   10.00     -34.83     -14.16          0    0.0000
+ADPC0003.WAV  IMA       44100   20.00     -43.71     -19.24          0    0.0000
+GRAB0001.WAV  PCM16     44100   10.00     -47.98     -33.20          0    0.0000
+GRAB0002.WAV  PCM16     44100   10.00     -70.33     -50.85          0    0.0000
+GRAB0003.WAV  PCM16     44100    5.00     -58.96     -35.79          0    0.0000
+GRAB0004.WAV  PCM16     44100    5.00     -36.56     -18.66          0    0.0000
+GRAB0005.WAV  PCM16     44100   60.00     -31.89      -3.37          0    0.0000
+GRAB0006.WAV  PCM16     44100   10.00     -35.35     -18.82          0    0.0000
+
+P10(d) IMA ADPCM sobre GRAB0006 (tu voz, 16.5 cm, +20 dB):
+  muestras 441000 | bytes PCM 882000 | bytes IMA 223744 (874 bloques) | razon 3.9420:1
+  SNR global 27.16 dB | SNR segmentada 29.51 dB (227 tramas de 20 ms con voz, limitadas a [-10, 35] dB)
+  Las muestras saturadas de la grabacion no afectan este calculo: se comparan x y su version ADPCM.
+
+P10(b) tu voz (GRAB0006): rho1 = 0.9273 -> Gp = 1/(1-rho1^2) = 8.54 dB
+                  GRAB0003 (sin ganancia): rho1 = 0.9919 -> Gp = 17.92 dB

@@ -1,0 +1,40 @@
+Reproducción desde RAM (ADPCM 16 kHz, 5 s): 1) sin EQ  2) EQ [+12 0 -12] dB | 18/11/2026
+
+> eq off
+Ecualizador desactivado
+> ram reproducir
+#REP_FIN RAM | RAM IMA ADPCM 16000 Hz 1 canal(es) | 64 kbit/s | 5.00 s sonados
+  por trama de 505 muestras (31.56 ms): lectura+decodificacion media 91 us, peor 135 us (0.4 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.3 % en promedio | tramas 159, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 101.9, peor 278.8 ciclos/muestra = 0.7 % de CPU (peor bloque 1.9 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.2)
+> eq 12 0 -12
+EQ: graves +12.0 dB | medios +0.0 dB | agudos -12.0 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+> ram reproducir
+#REP_FIN RAM | RAM IMA ADPCM 16000 Hz 1 canal(es) | 64 kbit/s | 5.00 s sonados
+  por trama de 505 muestras (31.56 ms): lectura+decodificacion media 91 us, peor 107 us (0.3 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.3 % en promedio | tramas 159, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 160.4, peor 287.2 ciclos/muestra = 1.1 % de CPU (peor bloque 1.9 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.6 ciclos/muestra (codificacion: 84.2)
+
+Observación auditiva: con EQ la voz sonó más grave, más apagada y más baja
+
+
+> ram liberar
+RAM liberada
+> ram
+RAM: sin grabacion
+> eq off
+Ecualizador desactivado
+> fs 44100
+Cambiando fs a 44100 Hz...
+EQ: graves +12.0 dB | medios +0.0 dB | agudos -12.0 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB (EQ apagado: 'eq on')
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+> estado
+fs = 44100 Hz | modo = monitorear | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ off [+12.0 +0.0 -12.0] dB, g_comp -12.0 dB | pots off | limitador on (0) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99644 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 0/16384 B
+microSD montada | DAC off | wavelet off

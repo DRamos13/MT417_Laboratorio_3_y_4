@@ -1,0 +1,8 @@
+nota P12(d) Prueba de estres de 30 min, REPETIDA con la correccion ram_liberar() en la etapa de reproduccion (main.c linea 1111) | 29/11/2026
+> ls
+espera 2
+> estado
+espera 1
+> estres 30
+hasta heap minima 1980
+espera 2

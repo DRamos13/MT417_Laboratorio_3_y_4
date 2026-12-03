@@ -1,0 +1,22 @@
+PROBLEMA 13(b): DWT por lifting, J = 5, tramas de 1024 muestras, extension periodica
+
+  haar  h = [0.707107 0.707107]
+        sum h = 1.414213562373 (sqrt2), sum h^2 = 1.000000000000, max |sum h(m)h(m+2k)| = 0.0e+00, sum g = 0.0e+00, g.h = 0.0e+00
+  db2   h = [0.482963 0.836516 0.224144 -0.12941]
+        sum h = 1.414213562373 (sqrt2), sum h^2 = 1.000000000000, max |sum h(m)h(m+2k)| = 5.6e-17, sum g = 1.1e-16, g.h = 0.0e+00
+V1  sum h = sqrt2, ||h|| = 1, h ortogonal a sus desplazamientos pares y g espejo en cuadratura: OK
+
+  haar  344 tramas: |lifting - conv| = 3.1e-15, error de reconstruccion = 3.3e-16, |Parseval| relativo = 8.2e-16
+        rampa 0..1023, un nivel: 512 de 512 detalles distintos de 0 (|d| entre 0.707 y 0.707)
+  db2   344 tramas: |lifting - conv| = 4.0e-15, error de reconstruccion = 6.7e-16, |Parseval| relativo = 4.8e-15
+        rampa 0..1023, un nivel: 1 de 512 detalles distintos de 0 (|d| entre 0 y 362)
+V2  lifting == convolucion y reconstruccion perfecta en todas las tramas: OK
+V3  Parseval OK; db2 anula la rampa salvo 1 coeficiente (el borde periodico); Haar no la anula
+
+  Operaciones por trama de 1024 (J = 5, 992 pares): 
+           lifting   convolucion    razon   (por par: lifting / convolucion)
+  haar        4960          5952     1.20   (5 / 6)
+  db2         8928         13888     1.56   (9 / 14)
+  A 44.1 kHz llegan 43.1 tramas/s: db2 por lifting = 0.77 Mflop/s ida y vuelta (el ESP32 hace ~240 M instr/s).
+
+Guardado: datos/p13b_wavelets.png, p13b_resultados.mat

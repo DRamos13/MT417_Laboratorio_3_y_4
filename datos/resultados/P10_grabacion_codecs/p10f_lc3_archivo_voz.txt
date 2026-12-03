@@ -1,0 +1,38 @@
+P10(f) LC3 con un archivo real: GRAB0006.WAV (voz propia, 10 s, 44.1 kHz) a 128, 96 y 64 kbit/s | 29/11/2026
+> lc3 GRAB0006.WAV 128
+#LC3 /sd/GRAB0006.WAV (44100 Hz, mono, 10.00 s) -> 174 B por trama de 480 muestras -> /sd/LC3_0001.WAV
+#LC3_FIN 919 tramas, 159906 B de LC3 = 127.9 kbit/s | codificar media 4227.6 (peor 4988.3) ciclos/muestra = 77.7 % de CPU | decodificar media 1575.6 (peor 1905.3) = 29.0 %
+  Para MATLAB: copiar /sd/LC3_0001.WAV a datos/p10f/ como <senal>_lc3esp_128.wav (p. ej. musica_densa_lc3esp_128.wav) y correr p10f_lc3_opus
+  pila de la tarea LC3: 16384 B reservados, 13068 B sin usar nunca
+#FIN_LC3
+> lc3 GRAB0006.WAV 96
+#LC3 /sd/GRAB0006.WAV (44100 Hz, mono, 10.00 s) -> 131 B por trama de 480 muestras -> /sd/LC3_0002.WAV
+#LC3_FIN 919 tramas, 120389 B de LC3 = 96.3 kbit/s | codificar media 4152.2 (peor 4908.1) ciclos/muestra = 76.3 % de CPU | decodificar media 1546.7 (peor 1867.6) = 28.4 %
+  Para MATLAB: copiar /sd/LC3_0002.WAV a datos/p10f/ como <senal>_lc3esp_96.wav (p. ej. musica_densa_lc3esp_96.wav) y correr p10f_lc3_opus
+  pila de la tarea LC3: 16384 B reservados, 13068 B sin usar nunca
+#FIN_LC3
+> lc3 GRAB0006.WAV 64
+#LC3 /sd/GRAB0006.WAV (44100 Hz, mono, 10.00 s) -> 87 B por trama de 480 muestras -> /sd/LC3_0003.WAV
+#LC3_FIN 919 tramas, 79953 B de LC3 = 63.9 kbit/s | codificar media 3962.8 (peor 4591.3) ciclos/muestra = 72.8 % de CPU | decodificar media 1667.1 (peor 2550.0) = 30.6 %
+  Para MATLAB: copiar /sd/LC3_0003.WAV a datos/p10f/ como <senal>_lc3esp_64.wav (p. ej. musica_densa_lc3esp_64.wav) y correr p10f_lc3_opus
+  pila de la tarea LC3: 16384 B reservados, 13068 B sin usar nunca
+#FIN_LC3
+> ls
+#LISTA 17 archivos de audio en /sd
+   0  ADPC0001.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   1  ADPC0002.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   2  ADPC0003.WAV                                447744 B  WAV IMA ADPCM 44100 Hz mono 20.0 s
+   3  CANC128.mp3                                3850691 B  MP3
+   4  CANC320.mp3                                9626678 B  MP3
+   5  ESTRES.WAV                                  146688 B  WAV IMA ADPCM 16000 Hz mono 18.0 s
+   6  GRAB0001.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   7  GRAB0002.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   8  GRAB0003.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   9  GRAB0004.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+  10  GRAB0005.WAV                               5292512 B  WAV PCM 16 44100 Hz mono 60.0 s
+  11  GRAB0006.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+  12  GRAB0007.WAV                                160512 B  WAV PCM 16 16000 Hz mono 5.0 s
+  13  GRAB0008.WAV                                160512 B  WAV PCM 16 16000 Hz mono 5.0 s
+  14  LC3_0001.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s
+  15  LC3_0002.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s
+  16  LC3_0003.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s

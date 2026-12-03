@@ -1,0 +1,9 @@
+p10_grab_adpcm_10s.txt
+> grabar 10 adpcm mic
+#GRABAR ADPC0002.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 17.3 ms | anillo max 1536 B | perdidas 0
+#GRAB_FIN ADPC0002.WAV | 10.00 s, 441000 muestras, 223744 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 55, media 7.55 ms, peor 17.29 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 0 | [4,8) 48 | [8,16) 6 | [16,32) 1 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 1536 B = 17.4 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 17.3 ms -> llegan 1525 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s

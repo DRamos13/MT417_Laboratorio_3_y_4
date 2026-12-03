@@ -1,0 +1,10 @@
+# Generados por ESP-IDF al compilar
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+# dependencies.lock SI se versiona: fija la version exacta de esp-dsp (reproducibilidad)
+# Prueba en la PC
+test_eq3
+test_eq3.exe
+test/salida_test_eq3.txt

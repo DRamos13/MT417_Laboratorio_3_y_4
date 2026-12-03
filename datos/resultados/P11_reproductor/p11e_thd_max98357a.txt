@@ -1,0 +1,41 @@
+P11(e) THD y THD+N del tono de 1 kHz por el MAX98357A, medido con el INMP441 a 10 cm del parlante (eje del parlante, ambiente en silencio) | 29/11/2026
+> eq off
+Ecualizador desactivado
+> filtro ninguno
+Filtro: ninguno (sin filtro)
+> tono 1000 -20
+Salida: tono de 1000.0 Hz a -20.0 dBFS de pico
+> thd 1000
+Midiendo THD de 1000 Hz con el microfono (0.37 s). Fuente actual: tono
+#THD f0 = 1000.0 Hz (pico en 1001.3 Hz), fs = 44100 Hz, N = 16384 (0.37 s), Hann
+  fundamental -56.4 dBFS de pico | armonicos (dB respecto de la fundamental): H2 -45.3 H3 -17.2 H4 -49.5 H5 -19.5 H6 -58.3 H7 -25.8 H8 -54.4 H9 -11.2 H10 -35.3
+  THD = 33.141 % (-9.6 dB) | THD+N = 40.711 % (-7.8 dB) -> SINAD 7.8 dB
+#FIN_THD
+> thd 1000
+Midiendo THD de 1000 Hz con el microfono (0.37 s). Fuente actual: tono
+#THD f0 = 1000.0 Hz (pico en 1001.3 Hz), fs = 44100 Hz, N = 16384 (0.37 s), Hann
+  fundamental -56.3 dBFS de pico | armonicos (dB respecto de la fundamental): H2 -39.9 H3 -18.7 H4 -50.5 H5 -18.2 H6 -60.7 H7 -25.0 H8 -55.3 H9 -12.1 H10 -35.1
+  THD = 30.706 % (-10.3 dB) | THD+N = 36.849 % (-8.7 dB) -> SINAD 8.7 dB
+#FIN_THD
+> thd 1000
+Midiendo THD de 1000 Hz con el microfono (0.37 s). Fuente actual: tono
+#THD f0 = 1000.0 Hz (pico en 1001.3 Hz), fs = 44100 Hz, N = 16384 (0.37 s), Hann
+  fundamental -56.6 dBFS de pico | armonicos (dB respecto de la fundamental): H2 -41.5 H3 -16.4 H4 -52.6 H5 -17.3 H6 -54.3 H7 -25.3 H8 -55.9 H9 -11.3 H10 -35.1
+  THD = 34.359 % (-9.3 dB) | THD+N = 40.382 % (-7.9 dB) -> SINAD 7.9 dB
+#FIN_THD
+> tono 1000 -10
+Salida: tono de 1000.0 Hz a -10.0 dBFS de pico
+> thd 1000
+Midiendo THD de 1000 Hz con el microfono (0.37 s). Fuente actual: tono
+#THD f0 = 1000.0 Hz (pico en 1001.3 Hz), fs = 44100 Hz, N = 16384 (0.37 s), Hann
+  fundamental -51.4 dBFS de pico | armonicos (dB respecto de la fundamental): H2 -38.0 H3 -21.7 H4 -54.3 H5 -23.1 H6 -58.6 H7 -28.5 H8 -59.3 H9 -14.8 H10 -38.0
+  THD = 21.573 % (-13.3 dB) | THD+N = 23.591 % (-12.5 dB) -> SINAD 12.5 dB
+#FIN_THD
+> thd 1000
+Midiendo THD de 1000 Hz con el microfono (0.37 s). Fuente actual: tono
+#THD f0 = 1000.0 Hz (pico en 1001.3 Hz), fs = 44100 Hz, N = 16384 (0.37 s), Hann
+  fundamental -52.1 dBFS de pico | armonicos (dB respecto de la fundamental): H2 -39.2 H3 -21.2 H4 -55.9 H5 -19.3 H6 -61.8 H7 -29.1 H8 -60.2 H9 -12.9 H10 -37.8
+  THD = 26.822 % (-11.4 dB) | THD+N = 29.722 % (-10.5 dB) -> SINAD 10.5 dB
+#FIN_THD
+> silencio
+Salida: silencio

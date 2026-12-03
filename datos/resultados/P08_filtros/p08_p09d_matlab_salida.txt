@@ -1,0 +1,38 @@
+>> p8d_fir_vs_biquad
+PROBLEMA 8(d): paso-bajo fc = 4000 Hz, fs = 16000 Hz
+Biquad Butterworth: b = [0.292893219 0.585786438 0.292893219]  a = [1 -0.000000000 0.171572875]
+FIR: 65 coeficientes, h[32] = 0.500386783, simetrico
+
+                                   FIR N=64       Biquad
+|H| en 2 kHz [dB]                     -0.00        -0.13
+|H| en fc = 4 kHz [dB]                -6.01        -3.01
+|H| en 5 kHz [dB]                    -57.50        -7.79
+|H| en 6 kHz [dB]                    -59.75       -15.44
+Peor atenuacion 5-8 kHz [dB]         -57.50        -7.79
+Frecuencia de -3 dB [Hz]               3900         3998
+Retardo de grupo en DC [ms]            2.00         0.04
+Retardo de grupo en 3 kHz [ms]         2.00         0.08
+Fase                                 lineal    no lineal
+Multiplicaciones por muestra             65            5
+Memoria de estado (floats)               64            2
+
+Cabecera C: datos/p8d_coef_filtros.h (65 coef. FIR + 5 del biquad)
+Guardado: datos/p8d_fir_vs_biquad.png, p8d_fir_impulso.png, p8d_fir_biquad.mat
+>> p8e_p9d_pruebas_digitales
+ESP32: fs = 44100 Hz | modo = monitorear | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ off [+0.0 +0.0 +0.0] dB, g_comp +0.0 dB | pots off | limitador on (0) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99964 B
+#BENCH n=256 repeticiones=50 cpu_mhz=240 fs=44100
+bench: FIR 65 coef. esp-dsp ae32 (ensamblador)  | ciclos/muestra min  289.04 prom  289.61 | CPU a 44100 Hz:  5.31 %
+bench: FIR 65 coef. esp-dsp ansi (C generico)   | ciclos/muestra min  366.04 prom  366.70 | CPU a 44100 Hz:  6.73 %
+bench: Biquad esp-dsp ae32 (ensamblador)        | ciclos/muestra min   17.14 prom   17.44 | CPU a 44100 Hz:  0.32 %
+bench: Biquad esp-dsp ansi (C generico)         | ciclos/muestra min   29.11 prom   29.35 | CPU a 44100 Hz:  0.53 %
+bench: Biquad TDF-II en C propio                | ciclos/muestra min   30.04 prom   30.27 | CPU a 44100 Hz:  0.55 %
+bench: EQ 3 biquads ae32 + g_comp               | ciclos/muestra min   58.39 prom   58.47 | CPU a 44100 Hz:  1.07 %
+bench: max |ae32 - ansi|: FIR 0, biquad 0
+bench: ultimo bloque de la tarea de audio: 8082 ciclos (31.6 ciclos/muestra)
+P8(e) fir   : error max |H| medido vs diseno (donde |H| > -50 dB) = 0.088 dB
+P8(e) biquad: error max |H| medido vs diseno (donde |H| > -50 dB) = 0.025 dB
+P9(d) EQ [+9 +0 +0] dB: error max 20 Hz-20 kHz = 0.063 dB
+P9(d) EQ [+0 -9 +0] dB: error max 20 Hz-20 kHz = 0.018 dB
+P9(d) EQ [+0 +0 +9] dB: error max 20 Hz-20 kHz = 0.004 dB
+Guardado en datos/: p8e_bench.txt, p8e_p9d_resultados.mat, p8e_prueba_filtros.png, p9d_eq_medido.png
+>> 

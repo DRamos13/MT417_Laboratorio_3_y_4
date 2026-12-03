@@ -1,0 +1,33 @@
+P12(a) Prueba de pulsadores: SELECCION (BOOT/GPIO0), ACCION (GPIO14), MODO (GPIO4), cortos y largos | 20/11/2026
+
+> modo monitorear
+Modo MONITOREAR: microfono -> filtro -> EQ -> parlante (ganancia 0.0 dB). ACCION = EQ, SELECCION = filtro
+[boton SELECCION] filtro: pasabajo (paso-bajo Butterworth 2do orden, 4 kHz)
+[boton SELECCION] filtro: pasaalto (paso-alto Butterworth 2do orden, 100 Hz)
+[boton SELECCION] filtro: notch (notch 60 Hz, Q = 10)
+[boton SELECCION] filtro: pasabanda (paso-banda 1 kHz, Q = 2)
+[boton SELECCION] filtro: ninguno (sin filtro)
+[boton SELECCION] filtro: pasabajo (paso-bajo Butterworth 2do orden, 4 kHz)
+[boton SELECCION] filtro: pasaalto (paso-alto Butterworth 2do orden, 100 Hz)
+[boton ACCION] ecualizador activado
+[boton ACCION] ecualizador desactivado
+[boton ACCION] ecualizador activado
+[boton ACCION] ecualizador desactivado
+[boton MODO] modo: reproducir
+#LISTA 8 archivos de audio en /sd
+   0  ADPC0001.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   1  ADPC0002.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   2  GRAB0001.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   3  GRAB0002.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   4  GRAB0003.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   5  GRAB0004.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   6  GRAB0005.WAV                               5292512 B  WAV PCM 16 44100 Hz mono 60.0 s
+   7  GRAB0006.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+Modo REPRODUCIR: ACCION = reproducir/parar la pista 0, SELECCION = siguiente pista
+[boton MODO] modo: grabar
+Modo GRABAR (IMA ADPCM): ACCION = grabar/parar, SELECCION = cambiar formato
+[boton MODO] modo: monitorear
+Modo MONITOREAR: microfono -> filtro -> EQ -> parlante (ganancia 0.0 dB). ACCION = EQ, SELECCION = filtro
+[boton MODO largo] parar todo, silencio
+
+Nota: en SELECCION y ACCION se presionó una vez de más por error de conteo. Sin rebotes: cada pulsación produjo un solo mensaje.

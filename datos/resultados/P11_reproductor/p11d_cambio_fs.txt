@@ -1,0 +1,37 @@
+Cambio 44,1 -> 16 kHz: (sin clic)  |  Cambio 16 -> 44,1 kHz: (sin clic)
+
+fs = 16000 Hz | modo = grabar | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ on [+6.0 +0.0 -6.0] dB, g_comp -6.0 dB | pots off | limitador on (945) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99444 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 0/16384 B
+microSD montada | DAC off | wavelet off
+> grabar 5 wav mic
+#GRABAR GRAB0008.WAV | PCM 16 bits 16000 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+#GRAB_FIN GRAB0008.WAV | 5.00 s, 80000 muestras, 160000 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 40, media 7.13 ms, peor 9.81 ms
+  histograma (ms): [0,0.5) 1 | [0.5,1) 0 | [1,2) 0 | [2,4) 0 | [4,8) 35 | [8,16) 4 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 0 B = 0.0 ms de audio (capacidad 65535 B = 2048 ms)
+  10(a): peor escritura 9.8 ms -> llegan 315 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (256 ms). Tasa en la tarjeta: 32.0 kB/s
+> fs 44100
+Cambiando fs a 44100 Hz...
+EQ: graves +6.0 dB | medios +0.0 dB | agudos -6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+> reproducir CANC128.mp3
+MP3: etiqueta ID3v2 de 34 B saltada
+#REP CANC128.mp3 | MP3 MPEG-1 capa 3, 128 kbit/s, 44100 Hz, estereo | Helix reservo 24932 B
+> reproducir GRAB0008.WAV
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 24.17 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 3889 us, peor 5541 us (21.2 % de la trama) | lectura microSD media 1025 us, peor 9266 us
+  CPU del nucleo 0 para decodificar: 18.8 % en promedio | tramas 931, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 161.0, peor 268.3 ciclos/muestra = 3.0 % de CPU (peor bloque 4.9 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#REP GRAB0008.WAV | WAV PCM 16 16000 Hz mono, 256 kbit/s, 5.00 s
+Cambio de fs: 44100 -> 16000 Hz (rampa, I2S reconfigurado y coeficientes recalculados, 11(d))
+EQ: graves +6.0 dB | medios +0.0 dB | agudos -6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#REP_FIN GRAB0008.WAV | WAV PCM 16 16000 Hz 1 canal(es) | 256 kbit/s | 5.00 s sonados
+  por trama de 1152 muestras (72.00 ms): lectura+decodificacion media 5301 us, peor 7093 us (9.9 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 7.4 % en promedio | tramas 70, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 160.8, peor 352.1 ciclos/muestra = 1.1 % de CPU (peor bloque 2.3 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> reproducir CANC128.mp3

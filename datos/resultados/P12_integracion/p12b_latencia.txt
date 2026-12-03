@@ -1,0 +1,12 @@
+P12(b) Latencia micrófono-parlante | distancia 10 cm | 18/11/2026
+
+> latencia 10.0
+#LATENCIA fs = 44100 Hz, rafaga de 2 kHz de 64 muestras, captura de 16384 muestras, microfono a 10.0 cm del parlante
+  medida 1: 581 muestras = 13.17 ms (pico/media de la correlacion 59.8)
+  medida 2: 582 muestras = 13.20 ms (pico/media de la correlacion 59.0)
+  medida 3: 582 muestras = 13.20 ms (pico/media de la correlacion 53.3)
+#LAT_RESULTADO ida y vuelta (mediana) 13.20 ms | camino acustico 0.29 ms -> latencia del sistema 12.91 ms
+  aportes teoricos: bloque de entrada 5.80 ms (256 muestras) + procesamiento 0.061 ms + cola DMA de salida
+  hasta 29.02 ms ((6-1) x 256 muestras) + filtros de diezmado e interpolacion de los conversores (<1 ms)
+  En monitor, el microfono escucha al parlante con este mismo retardo: si la ganancia del lazo pasa de 0 dB
+  a alguna frecuencia, se acopla (pitido). Mitigar: menos ganancia, notch o HPF, alejar y orientar.

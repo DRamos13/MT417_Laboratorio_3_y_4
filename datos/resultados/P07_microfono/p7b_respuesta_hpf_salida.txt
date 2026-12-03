@@ -1,0 +1,6 @@
+Filtro paso-alto de 1er orden: fc = 20 Hz, fs = 44100 Hz, a = 0.00142476
+  |H(20 Hz)|  =  -3.01 dB   (esperado -3.01)
+  |H(60 Hz)|  =  -0.46 dB   (esperado -0.46)
+  |H(1 kHz)|  = -0.002 dB
+  |H(100 Hz)| =  -0.17 dB
+Guardado: datos/p7b_respuesta_hpf.png

@@ -1,0 +1,6 @@
+# Binarios y archivos de prueba que se generan al compilar en la PC
+test_adpcm
+test_adpcm.exe
+adpcm_pc
+adpcm_pc.exe
+*.wav

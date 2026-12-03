@@ -1,0 +1,10 @@
+Grabación WAV PCM16 10 s | micrófono a 16,5 cm | contar 1-20 | ganancia de grabación +20 dB | 17/11/2026
+
+> grabar 10 wav mic
+#GRABAR GRAB0006.WAV | PCM 16 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 215, peor 15.4 ms | anillo max 1024 B | perdidas 0
+#GRAB_FIN GRAB0006.WAV | 10.00 s, 441000 muestras, 882000 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 216, media 7.43 ms, peor 15.38 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 0 | [4,8) 190 | [8,16) 26 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 1024 B = 11.6 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 15.4 ms -> llegan 1357 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 88.2 kB/s

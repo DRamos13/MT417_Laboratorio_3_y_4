@@ -1,0 +1,40 @@
+  captura tono_100Hz                   var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+[Warning: No se detecta el tono de 100 Hz en tono_100Hz (SNR -17.2 dB): o no sono durante la captura, o
+el parlante no reproduce esa frecuencia. Se reporta como cota superior.] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('p7c_respuesta_relativa', 'C:\MT417\MT417_Laboratorio_3\parte2_firmware\matlab\p7c_respuesta_relativa.m', 57)" style="font-weight:bold">p7c_respuesta_relativa</a> (<a href="matlab: opentoline('C:\MT417\MT417_Laboratorio_3\parte2_firmware\matlab\p7c_respuesta_relativa.m',57,0)">line 57</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('m', 'C:\MT417\m.m', 10)" style="font-weight:bold">m</a> (<a href="matlab: opentoline('C:\MT417\m.m',10,0)">line 10</a>)] 
+  captura tono_200Hz                   var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+  captura tono_500Hz                   var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+  captura tono_1000Hz                  var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+  captura tono_2000Hz                  var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+  captura tono_4000Hz                  var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+  captura tono_8000Hz                  var=x | 229376 muestras (5.20 s, fs=44100 Hz) | ya normalizada a +-1 | 14 bloques de 16384
+
+PROBLEMA 7(c): respuesta relativa (parlante + recinto + INMP441), referencia 1000 Hz
+  f [Hz]  Tono [dBFS]  Desv [dB]   Rel [dB]   SNR [dB]  THD [%]  Bloques
+     200        -61.8       0.09       -4.8       11.7     6.40        8
+     500        -52.4       0.06        4.5       22.1     0.57        9
+    1000        -57.0       0.25        0.0       17.6     0.67        9
+    2000        -44.8       0.13       12.2       29.9     0.17        9
+    4000        -45.8       0.30       11.1       28.2     0.36        9
+    8000        -65.0       1.39       -8.0       10.5     0.20        8
+     100            -          -          -      -17.2        -        -   no detectado: tono <= -89.1 dBFS (rel <= -32.1 dB)
+SPL equivalente en el microfono (sensibilidad nominal, dBFS RMS = SPL - 123): [61.2 70.6 66 78.2 77.2 58] dB
+Guardado: datos/p7c_respuesta_relativa.csv, .mat y .png
+
+ans = 
+
+  <a href="matlab:helpPopup struct" style="font-weight:bold">struct</a> with fields:
+
+                  f_Hz: [6×1 double]
+             tono_dBFS: [6×1 double]
+               desv_dB: [6×1 double]
+                rel_dB: [6×1 double]
+                SNR_dB: [6×1 double]
+               THD_pct: [6×1 double]
+               bloques: [6×1 double]
+          SPL_equiv_dB: [6×1 double]
+    f_no_detectadas_Hz: 100
+        cota_tono_dBFS: -89.0961
+           cota_rel_dB: -32.1352
+

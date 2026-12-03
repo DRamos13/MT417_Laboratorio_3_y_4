@@ -1,0 +1,69 @@
+Nivel en silencio CON condensadores de desacoplo (1000 uF + 3x100 nF) | misma habitación | 18/11/2026
+
+> nivel
+Medidor de nivel activado
+nivel: entrada RMS  -59.1 dBFS pico  -48.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.2 dBFS pico  -45.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -48.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.0 dBFS pico  -48.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.8 dBFS pico  -48.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.1 dBFS pico  -47.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -46.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.4 dBFS pico  -48.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 34.9 ciclos/muestra
+nivel: entrada RMS  -58.2 dBFS pico  -48.6 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.8 dBFS pico  -47.0 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.8 dBFS pico  -47.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.6 dBFS pico  -48.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.6 dBFS pico  -47.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 34.9 ciclos/muestra
+nivel: entrada RMS  -58.8 dBFS pico  -47.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.0 dBFS pico  -48.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -47.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -48.0 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -47.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -46.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.8 dBFS pico  -48.6 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.4 dBFS pico  -48.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.5 dBFS pico  -48.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -48.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.1 dBFS pico  -48.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.5 dBFS pico  -48.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.6 dBFS pico  -49.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.7 dBFS pico  -48.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.4 dBFS pico  -45.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.6 dBFS pico  -49.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.2 dBFS pico  -48.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.2 dBFS pico  -48.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.0 dBFS pico  -45.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.7 dBFS pico  -48.6 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.8 dBFS pico  -46.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.6 dBFS pico  -46.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.9 dBFS pico  -48.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.5 dBFS pico  -45.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.8 dBFS pico  -47.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.5 dBFS pico  -47.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.5 dBFS pico  -46.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.3 dBFS pico  -46.0 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.2 dBFS pico  -47.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.3 dBFS pico  -46.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.3 dBFS pico  -46.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.9 dBFS pico  -44.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.6 dBFS pico  -45.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.8 dBFS pico  -46.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.4 dBFS pico  -46.6 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.0 dBFS pico  -46.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.9 dBFS pico  -46.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.7 dBFS pico  -47.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.1 dBFS pico  -46.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.1 dBFS pico  -44.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.6 dBFS pico  -45.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.5 dBFS pico  -47.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -57.8 dBFS pico  -47.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.9 dBFS pico  -48.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.5 dBFS pico  -47.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.3 dBFS pico  -48.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.2 dBFS pico  -48.0 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.8 dBFS pico  -45.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -58.7 dBFS pico  -47.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -59.0 dBFS pico  -48.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+> nivel
+Medidor de nivel desactivado

@@ -1,0 +1,73 @@
+P9(e) Potenciómetros -> EQ: recorrido de graves mín-mitad-máx y 15 s quieto | 18/11/2026
+
+> pots on
+Potenciometros activados (y EQ activado)
+EQ: graves -8.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -8.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -9.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -9.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -10.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.47 dB -> g_comp = -5.47 dB
+EQ: graves -11.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.47 dB -> g_comp = -5.47 dB
+EQ: graves -11.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.47 dB -> g_comp = -5.47 dB
+EQ: graves -11.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.47 dB -> g_comp = -5.47 dB
+EQ: graves -10.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -9.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -8.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -7.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -6.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.48 dB -> g_comp = -5.48 dB
+EQ: graves -5.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -5.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -4.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -4.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -3.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -2.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -1.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -1.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves -0.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +0.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +0.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +1.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +1.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +2.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +3.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +3.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +4.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +5.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.51 dB -> g_comp = -5.51 dB
+EQ: graves +6.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +6.51 dB -> g_comp = -6.51 dB
+EQ: graves +7.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +7.51 dB -> g_comp = -7.51 dB
+EQ: graves +8.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +8.01 dB -> g_comp = -8.01 dB
+EQ: graves +9.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +10.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +10.00 dB -> g_comp = -10.00 dB
+EQ: graves +11.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +11.01 dB -> g_comp = -11.01 dB
+EQ: graves +12.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +11.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +11.01 dB -> g_comp = -11.01 dB
+EQ: graves +10.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +10.50 dB -> g_comp = -10.50 dB
+EQ: graves +10.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +10.00 dB -> g_comp = -10.00 dB
+EQ: graves +9.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +9.50 dB -> g_comp = -9.50 dB
+EQ: graves +9.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +8.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +8.50 dB -> g_comp = -8.50 dB
+EQ: graves +8.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +8.01 dB -> g_comp = -8.01 dB
+EQ: graves +7.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +7.51 dB -> g_comp = -7.51 dB
+EQ: graves +7.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +7.01 dB -> g_comp = -7.01 dB
+EQ: graves +6.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +6.01 dB -> g_comp = -6.01 dB
+EQ: graves +5.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.51 dB -> g_comp = -5.51 dB
+EQ: graves +5.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.51 dB -> g_comp = -5.51 dB
+EQ: graves +4.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +3.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +3.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +2.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ:  medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +1.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +0.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves -0.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves -1.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves -1.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -2.0 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+EQ: graves -2.5 dB | medios +5.5 dB | agudos -2.5 dB | max|H| = +5.49 dB -> g_comp = -5.49 dB
+> estado
+fs = 44100 Hz | modo = monitorear | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ on [-2.5 +5.5 -2.5] dB, g_comp -5.5 dB | pots on | limitador on (0) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99544 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 0/16384 B
+microSD montada | DAC off | wavelet off
+
+Durante los 15 s quieto aparecieron 0 líneas nuevas

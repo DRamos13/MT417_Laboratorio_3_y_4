@@ -1,0 +1,29 @@
+P12(c) Recursos en modo REPRODUCIR (GRAB0005.WAV, WAV PCM 44,1 kHz desde microSD) | 20/11/2026
+
+> reproducir GRAB0005.WAV
+#REP GRAB0005.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 60.00 s
+> recursos 5
+#RECURSOS fs = 44100 Hz | CPU 240 MHz | sin PSRAM (ESP32-WROOM-32)
+  heap interna: libre 161676 B, minima historica 157760 B, bloque mayor 86016 B | capaz de DMA libre 99412 B
+  bufers fijos: captura/anillo de grabacion 65536 B (heap) | anillo de reproduccion 16384 B (heap) | escritor WAV 5224 B, lector 1312 B, PCM 4608 B (estaticos)
+  solo mientras se usan: Helix ~23.9 kB + entrada 4096 B (MP3) | grabacion en RAM (comando 'ram') | wavelet 14336 B
+  DMA del I2S: 6 descriptores x 256 tramas: RX 12288 B (32 bits x 2), TX 6144 B (16 bits x 2) -> 34.8 ms por cola
+  tarea de audio: media 119.2 ciclos/muestra (2.2 % del nucleo 1), peor bloque 2.4 % desde el ultimo reinicio de cuentas
+  CPU en 5.0 s: nucleo 0 13.4 %, nucleo 1 14.7 % (100 % - tiempo de la tarea IDLE)
+  tarea          nucleo prio    CPU % pila libre min
+  ui             0      5        0.10         4544 B
+  IDLE1          1      0       85.34          944 B
+  IDLE0          0      0       86.57          948 B
+  audio          1      23      14.67         3296 B
+  sd_io          0      6       13.41         5388 B
+  ipc0           0      24       0.00          508 B
+  ipc1           1      24       0.00          500 B
+  pilas reservadas: audio 6144 B, ui 8192 B, sd_io 8192 B
+#FIN_RECURSOS
+> parar
+Parado
+#REP_FIN GRAB0005.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 14.55 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5297 us, peor 7102 us (27.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.3 % en promedio | tramas 564, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 119.0, peor 226.8 ciclos/muestra = 2.2 % de CPU (peor bloque 4.2 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0

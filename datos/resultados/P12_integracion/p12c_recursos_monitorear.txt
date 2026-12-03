@@ -1,0 +1,28 @@
+P12(c) Recursos en modo MONITOREAR (EQ [6 0 -6], ganancia de monitor 0 dB, sin microSD) | 18/11/2026
+
+> modo monitorear
+Modo MONITOREAR: microfono -> filtro -> EQ -> parlante (ganancia 0.0 dB). ACCION = EQ, SELECCION = filtro
+> eq 6 0 -6monitor 20
+EQ: graves +6.0 dB | medios +0.0 dB | agudos -6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+> recursos 5
+#RECURSOS fs = 44100 Hz | CPU 240 MHz | sin PSRAM (ESP32-WROOM-32)
+  heap interna: libre 162228 B, minima historica 141360 B, bloque mayor 86016 B | capaz de DMA libre 99964 B
+  bufers fijos: captura/anillo de grabacion 65536 B (heap) | anillo de reproduccion 16384 B (heap) | escritor WAV 5224 B, lector 1312 B, PCM 4608 B (estaticos)
+  solo mientras se usan: Helix ~23.9 kB + entrada 4096 B (MP3) | grabacion en RAM (comando 'ram') | wavelet 14336 B
+  DMA del I2S: 6 descriptores x 256 tramas: RX 12288 B (32 bits x 2), TX 6144 B (16 bits x 2) -> 34.8 ms por cola
+  tarea de audio: media 66.7 ciclos/muestra (1.2 % del nucleo 1), peor bloque 53.4 % desde el ultimo reinicio de cuentas
+  CPU en 5.0 s: nucleo 0 0.0 %, nucleo 1 15.2 % (100 % - tiempo de la tarea IDLE)
+  tarea          nucleo prio    CPU % pila libre min
+  ui             0      5        0.37         4592 B
+  IDLE1          1      0       84.80          944 B
+  IDLE0          0      0       99.98          948 B
+  audio          1      23      15.21         3296 B
+  sd_io          0      6        0.00         7420 B
+  ipc0           0      24       0.00          508 B
+  ipc1           1      24       0.00          500 B
+  pilas reservadas: audio 6144 B, ui 8192 B, sd_io 8192 B
+#FIN_RECURSOS
+> silencio
+Salida: silencio
+> eq off
+Ecualizador desactivado

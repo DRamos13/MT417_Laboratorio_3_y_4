@@ -1,0 +1,5 @@
+sistema/build/
+sistema/managed_components/
+sistema/sdkconfig.old
+sistema/log.*.txt
+*.asv

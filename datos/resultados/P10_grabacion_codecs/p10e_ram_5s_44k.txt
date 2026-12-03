@@ -1,0 +1,5 @@
+Grabación en RAM 5 s IMA ADPCM a 44100 Hz | micrófono a 16,5 cm | sin PSRAM | 17/11/2026
+> ram grabar 5 adpcm mic
+10(e): 5.00 s a 44100 Hz = 220500 muestras -> int16 441000 B | float 882000 B | IMA ADPCM 111872 B
+       SRAM interna libre 161600 B, bloque contiguo mayor 86016 B
+#ERROR no caben 111872 B en la RAM (este ESP32-WROOM-32 no tiene PSRAM). Usar ADPCM, menos segundos o fs 16000.

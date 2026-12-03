@@ -1,0 +1,38 @@
+Benchmark LC3 128/96/64 kb/s | ensayo reducido a 20 tramas (lc3_prueba.c, sin PSRAM) | 18/11/2026
+
+> bench lc3 128
+#LC3_MEM n=9600, muestras/trama=480
+  RAM libre antes de reservar: 61424 B
+  Bloque contiguo mayor: 59392 B
+  Memoria codificador: 8960 B | decodificador: 10296 B
+#BENCH_LC3 128 kbit/s pedidos -> 174 B por trama de 480 muestras (10.88 ms) = 127.9 kbit/s reales | fs 44100 Hz, CPU 240 MHz
+  codificacion:   min 3980.9, media 4124.3 ciclos/muestra -> 75.8 % de un nucleo a 44.1 kHz
+  decodificacion: min 1490.0, media 1547.2 ciclos/muestra -> 28.4 % de un nucleo a 44.1 kHz
+  memoria (heap): codificador 8960 B, decodificador 10296 B | SNR codificar->decodificar 25.18 dB (retardo 120 muestras)
+  comparar con 'bench adpcm' (IMA, 178 kbit/s). Calidad (NMR) de cada tasa: p10f_lc3_opus.m en MATLAB
+  pila de la tarea LC3: 16384 B reservados, 13504 B sin usar nunca
+#FIN_LC3
+> bench lc3 96
+#LC3_MEM n=9600, muestras/trama=480
+  RAM libre antes de reservar: 61456 B
+  Bloque contiguo mayor: 59392 B
+  Memoria codificador: 8960 B | decodificador: 10296 B
+#BENCH_LC3 96 kbit/s pedidos -> 131 B por trama de 480 muestras (10.88 ms) = 96.3 kbit/s reales | fs 44100 Hz, CPU 240 MHz
+  codificacion:   min 3889.3, media 4018.8 ciclos/muestra -> 73.8 % de un nucleo a 44.1 kHz
+  decodificacion: min 1476.6, media 1526.4 ciclos/muestra -> 28.0 % de un nucleo a 44.1 kHz
+  memoria (heap): codificador 8960 B, decodificador 10296 B | SNR codificar->decodificar 22.88 dB (retardo 120 muestras)
+  comparar con 'bench adpcm' (IMA, 178 kbit/s). Calidad (NMR) de cada tasa: p10f_lc3_opus.m en MATLAB
+  pila de la tarea LC3: 16384 B reservados, 13504 B sin usar nunca
+#FIN_LC3
+> bench lc3 64
+#LC3_MEM n=9600, muestras/trama=480
+  RAM libre antes de reservar: 56392 B
+  Bloque contiguo mayor: 55296 B
+  Memoria codificador: 8932 B | decodificador: 15444 B
+#BENCH_LC3 64 kbit/s pedidos -> 87 B por trama de 480 muestras (10.88 ms) = 63.9 kbit/s reales | fs 44100 Hz, CPU 240 MHz
+  codificacion:   min 3675.8, media 3840.1 ciclos/muestra -> 70.6 % de un nucleo a 44.1 kHz
+  decodificacion: min 1457.9, media 1507.0 ciclos/muestra -> 27.7 % de un nucleo a 44.1 kHz
+  memoria (heap): codificador 8932 B, decodificador 15444 B | SNR codificar->decodificar 18.91 dB (retardo 120 muestras)
+  comparar con 'bench adpcm' (IMA, 178 kbit/s). Calidad (NMR) de cada tasa: p10f_lc3_opus.m en MATLAB
+  pila de la tarea LC3: 16384 B reservados, 13504 B sin usar nunca
+#FIN_LC3

@@ -1,0 +1,7 @@
+## Dependencias del firmware sistema. ESP-IDF las descarga solo en el primer build
+## (quedan en managed_components/, que no se sube a Git; dependencies.lock fija la version exacta).
+dependencies:
+  idf: ">=5.1"
+  espressif/esp-dsp: "^1.5.0"
+  # P10(f), optativo: LC3 (y otros codecs) de Espressif, biblioteca precompilada para el ESP32 (LC3 desde la v2.3.0)
+  espressif/esp_audio_codec: "^2.3.0"

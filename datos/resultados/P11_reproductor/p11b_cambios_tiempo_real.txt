@@ -1,0 +1,56 @@
+P11(b) Cambios de filtro y EQ en tiempo real durante la reproduccion de CANC128.mp3 | 29/11/2026
+> eq off
+Ecualizador desactivado
+> filtro ninguno
+Filtro: ninguno (sin filtro)
+> reproducir CANC128.mp3
+MP3: etiqueta ID3v2 de 34 B saltada
+#REP CANC128.mp3 | MP3 MPEG-1 capa 3, 128 kbit/s, 44100 Hz, estereo | Helix reservo 24872 B
+--- filtro pasabajo 4 kHz ---
+> filtro pasabajo
+Filtro: pasabajo (paso-bajo Butterworth 2do orden, 4 kHz)
+--- filtro pasaalto 100 Hz ---
+> filtro pasaalto
+Filtro: pasaalto (paso-alto Butterworth 2do orden, 100 Hz)
+--- filtro pasabanda 1 kHz ---
+> filtro pasabanda
+Filtro: pasabanda (paso-banda 1 kHz, Q = 2)
+> filtro ninguno
+Filtro: ninguno (sin filtro)
+--- EQ graves +12 ---
+> eq 12 0 0
+EQ: graves +12.0 dB | medios +0.0 dB | agudos +0.0 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+--- EQ agudos +12 ---
+> eq 0 0 12
+EQ: graves +0.0 dB | medios +0.0 dB | agudos +12.0 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+--- EQ medios -12 ---
+> eq 0 -12 0
+EQ: graves +0.0 dB | medios -12.0 dB | agudos +0.0 dB | max|H| = -0.00 dB -> g_comp = +0.00 dB
+> eq off
+Ecualizador desactivado
+> recursos 3
+#RECURSOS fs = 44100 Hz | CPU 240 MHz | sin PSRAM (ESP32-WROOM-32)
+  heap interna: libre 107188 B, minima historica 69752 B, bloque mayor 32768 B | capaz de DMA libre 44924 B
+  bufers fijos: captura/anillo de grabacion 65536 B (heap) | anillo de reproduccion 16384 B (heap) | escritor WAV 5224 B, lector 1312 B, PCM 4608 B (estaticos)
+  solo mientras se usan: Helix ~23.9 kB + entrada 4096 B (MP3) | grabacion en RAM (comando 'ram') | wavelet 14336 B
+  DMA del I2S: 6 descriptores x 256 tramas: RX 12288 B (32 bits x 2), TX 6144 B (16 bits x 2) -> 34.8 ms por cola
+  tarea de audio: media 136.1 ciclos/muestra (2.5 % del nucleo 1), peor bloque 3.7 % desde el ultimo reinicio de cuentas
+  CPU en 3.0 s: nucleo 0 19.0 %, nucleo 1 14.6 % (100 % - tiempo de la tarea IDLE)
+  tarea          nucleo prio    CPU % pila libre min
+  ui             0      5        0.10         4576 B
+  IDLE1          1      0       85.48          944 B
+  IDLE0          0      0       80.96          948 B
+  audio          1      23      14.52         3296 B
+  sd_io          0      6       19.02         4940 B
+  ipc0           0      24       0.00          508 B
+  ipc1           1      24       0.00          500 B
+  pilas reservadas: audio 6144 B, ui 8192 B, sd_io 8192 B
+#FIN_RECURSOS
+> parar
+Parado
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 63.03 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 3938 us, peor 5985 us (22.9 % de la trama) | lectura microSD media 1232 us, peor 11401 us
+  CPU del nucleo 0 para decodificar: 19.8 % en promedio | tramas 2420, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 133.8, peor 214.0 ciclos/muestra = 2.5 % de CPU (peor bloque 3.9 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+Observacion auditiva (Illari, 29/11/2026): cada cambio de filtro y de EQ se noto en el momento; sin clics ni cortes.

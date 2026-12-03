@@ -1,0 +1,49 @@
+ERROR: Error using <a href="matlab:matlab.internal.language.introspective.errorDocCallback('p7_cargar_captura')" style="font-weight:bold">p7_cargar_captura</a>
+p7_cargar_captura: no existe C:\MT417\MT417_Laboratorio_3\datos\p7_captura_silencio_10s.mat ni
+C:\MT417\MT417_Laboratorio_3\datos\p7_captura_silencio_10s.wav
+  captura silencio_10s                 var=x | 442368 muestras (10.03 s, fs=44100 Hz) | ya normalizada a +-1 | 27 bloques de 16384
+PROBLEMA 13(d): umbralado suave de Donoho (db2, J = 5, N = 1024)
+  Ruido real: captura en silencio del P7, 8.0 s, RMS -74.2 dBFS antes de reescalar
+
+musica_densa
+  ruido          SNRin | Entrada         LP 4 kHz (P8)   D-periodica     D-simetrica     D-solapada      D-perfil J=8    D-sol a=0.3     
+  blanco          10 dB | 10.0            3.4             9.6             9.7             9.7             12.7            14.1               SNR [dB]
+                        | 6.7             3.0             7.0             7.0             7.1             9.6             10.9               SNR seg. [dB]
+  blanco          20 dB | 20.0            3.6             15.7            15.7            15.7            19.9            21.7               SNR [dB]
+                        | 16.7            3.7             13.0            13.0            13.0            16.7            18.6               SNR seg. [dB]
+  INMP441 real    10 dB | 10.0            2.7             9.8             9.8             9.8             10.2            10.1               SNR [dB]
+                        | 7.8             1.7             7.5             7.5             7.5             8.1             7.9                SNR seg. [dB]
+  INMP441 real    20 dB | 20.0            3.5             17.9            17.9            17.9            18.5            19.7               SNR [dB]
+                        | 17.8            3.4             15.9            15.9            15.9            15.8            17.5               SNR seg. [dB]
+transitorios
+  ruido          SNRin | Entrada         LP 4 kHz (P8)   D-periodica     D-simetrica     D-solapada      D-perfil J=8    D-sol a=0.3     
+  blanco          10 dB | 10.0            -0.4            7.9             8.0             7.9             12.0            12.8               SNR [dB]
+                        | 3.1             -1.9            2.2             2.2             2.2             5.2             5.4                SNR seg. [dB]
+  blanco          20 dB | 20.0            -0.4            12.0            12.1            12.0            18.5            18.5               SNR [dB]
+                        | 11.9            -0.9            6.6             6.7             6.6             11.6            11.2               SNR seg. [dB]
+  INMP441 real    10 dB | 10.0            -0.7            8.7             8.7             8.6             12.5            9.8                SNR [dB]
+                        | 4.4             -2.8            2.6             2.6             2.5             6.9             4.0                SNR seg. [dB]
+  INMP441 real    20 dB | 20.0            -0.4            13.1            13.1            13.0            21.4            17.8               SNR [dB]
+                        | 13.0            -1.7            6.7             6.7             6.6             14.1            10.4               SNR seg. [dB]
+
+  Error en los bordes de trama (32 muestras a cada lado) / error en el centro, musica, ruido blanco 20 dB:
+  D-periodica     D-simetrica     D-solapada      
+  1.13            1.01            1.00            
+  Detalles anulados (musica, ruido real 10 dB): 82 % universal, 70 % perfil J=8, 51 % con 0.3 lambda
+  SNR media de salida con 10 dB de entrada:
+  Entrada       LP 4 kHz (P8) D-periodica   D-simetrica   D-solapada    D-perfil J=8  D-sol a=0.3   
+  10.0          1.5           8.8           8.8           8.8           12.3          13.5            blanco
+  10.0          1.0           9.2           9.2           9.2           11.3          10.0            real
+  Ruido real, energia por nivel con J = 5: a5 (0-689 Hz) 82.7 %, d1..d5 [1.3 1.8 4 5.5 4.8] %
+  Ruido real, energia por nivel con J = 8: a8 (0-86 Hz) 28.1 %, d1..d8 [1.3 1.8 4 5.5 4.8 11.5 21.1 22] %
+  -> con J = 5 el 83 % del ruido de la casa esta en a5, que Donoho NO umbraliza: ningun umbral lo quita.
+
+  Barrido de alfa (lambda = alfa * universal), ruido blanco, SNR de salida [dB]:
+  senal / SNR de entrada   a=0.1   a=0.2   a=0.3   a=0.5   a=0.7   a=1.0   
+  musica_densa     0 dB    2.4     4.6     6.1     6.6     5.6     4.4       -> mejor alfa 0.5 (+6.6 dB)
+  musica_densa    10 dB    12.1    13.6    14.1    13.0    11.5    9.7       -> mejor alfa 0.3 (+4.1 dB)
+  musica_densa    20 dB    21.6    22.2    21.7    19.6    17.8    15.7      -> mejor alfa 0.2 (+2.2 dB)
+  transitorios     0 dB    2.3     4.4     5.7     5.7     4.8     3.6       -> mejor alfa 0.5 (+5.7 dB)
+  transitorios    10 dB    11.9    12.9    12.8    11.2    9.6     7.9       -> mejor alfa 0.2 (+2.9 dB)
+  transitorios    20 dB    21.0    20.1    18.6    15.9    14.0    12.0      -> mejor alfa 0.1 (+1.0 dB)
+Guardado: datos/p13d_donoho.png, p13d_resumen.png, p13d_resultados.mat y datos/p13/*.wav (para escuchar)

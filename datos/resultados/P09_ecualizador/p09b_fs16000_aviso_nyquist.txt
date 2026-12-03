@@ -1,0 +1,8 @@
+Cambio de fs 44100 -> 16000 Hz: aviso de Nyquist del high-shelf de 8 kHz | 18/11/2026
+
+> fs 16000
+Cambiando fs a 16000 Hz...
+EQ: graves +0.0 dB | medios +0.0 dB | agudos +0.0 dB | max|H| = +0.00 dB -> g_comp = +0.00 dB (EQ apagado: 'eq on')
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados

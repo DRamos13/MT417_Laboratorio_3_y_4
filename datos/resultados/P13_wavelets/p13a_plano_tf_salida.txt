@@ -1,0 +1,7 @@
+PROBLEMA 13(a): particion tiempo-frecuencia en 1152 muestras a 44100 Hz
+  Banco polifasico (P1): 32 bandas uniformes        1152 celdas, area media Dt*Df = 0.500 (muestras x ciclos/muestra)
+  MDCT, bloque largo (P3): 576 lineas               1152 celdas, area media Dt*Df = 0.500 (muestras x ciclos/muestra)
+  MDCT, bloque corto (P3): 3 x 192 lineas           1152 celdas, area media Dt*Df = 0.500 (muestras x ciclos/muestra)
+  DWT, J = 5 (P13): octavas                         1152 celdas, area media Dt*Df = 0.500 (muestras x ciclos/muestra)
+  Todas tienen 1152 celdas (muestreo critico: tantos coeficientes como muestras) y la misma area.
+Guardado: datos/p13a_plano_tf.png

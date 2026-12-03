@@ -1,0 +1,8 @@
+1 | guion_p12d_estres.txt | P12\p12d_estres_30min_corregido.txt | fondo
+2 | guion_p13c_wavelet.txt | P13\p13c_wavelet_tiempo_real.txt
+3 | guion_p11b_tiempo_real.txt | P11\p11b_cambios_tiempo_real.txt
+4 | guion_p10f_lc3_archivos.txt | P10\p10f_lc3_archivo_voz.txt
+5 | guion_p11e_thd_max.txt | P11\p11e_thd_max98357a.txt
+6 | guion_p11e_diagnostico.txt | P11\p11e_thd_diagnostico_niveles.txt
+7 | guion_p11e_thd_max_sujeto.txt | P11\p11e_thd_max98357a_parlante_sujeto.txt
+8 | guion_p11e_thd_revision.txt | P11\p11e_thd_tras_revision_conexiones.txt

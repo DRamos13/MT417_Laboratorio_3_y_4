@@ -1,0 +1,19 @@
+nota P11(e) THD y THD+N del tono de 1 kHz por el MAX98357A, medido con el INMP441 a 10 cm del parlante (eje del parlante, ambiente en silencio) | 29/11/2026
+> eq off
+> filtro ninguno
+> tono 1000 -20
+espera 2
+> thd 1000
+espera 3
+> thd 1000
+espera 3
+> thd 1000
+espera 3
+> tono 1000 -10
+espera 2
+> thd 1000
+espera 3
+> thd 1000
+espera 3
+> silencio
+espera 1

@@ -1,0 +1,52 @@
+PROBLEMA 13(c): bandas de la DWT con J = 5 a fs = 16000 Hz
+  nivel        banda [Hz]   muestras    banda(s) del EQ
+  d1        4000 -   8000        512            8000 Hz
+  d2        2000 -   4000        256                  -
+  d3        1000 -   2000        128            1000 Hz
+  d4         500 -   1000         64            1000 Hz
+  d5         250 -    500         32                  -
+  a5           0 -    250         32             200 Hz
+
+PROBLEMA 13(c): bandas de la DWT con J = 5 a fs = 44100 Hz
+  nivel        banda [Hz]   muestras    banda(s) del EQ
+  d1       11025 -  22050        512                  -
+  d2        5512 -  11025        256            8000 Hz
+  d3        2756 -   5512        128                  -
+  d4        1378 -   2756         64                  -
+  d5         689 -   1378         32            1000 Hz
+  a5           0 -    689         32             200 Hz
+
+  A 16 kHz: el low-shelf de 200 Hz cae en a5 (0-250 Hz), el peaking de 1 kHz justo en el borde d4/d3 y el
+  high-shelf de 8 kHz en el limite superior de d1 (Nyquist, el mismo problema del 9(b)).
+  Bandas de octava (ancho relativo constante) frente a las del EQ, que tienen Q fijo: tambien son de ancho
+  relativo constante, pero centradas donde las pone el usuario, no en potencias de 2 de fs.
+
+  Energia media por nivel en musica_densa (db2, 44.1 kHz): a5 NaN %  d1 NaN %  d2 NaN %  d3 NaN %  d4 NaN %  d5 NaN %  
+  Se actualiza cada 23.2 ms (1024 muestras): es lo que el ESP32 imprimira por el puerto serie.
+Guardado: datos/p13c_bandas_niveles.png, p13c_energia_niveles.png, p13c_resultados.mat
+PROBLEMA 13(c): bandas de la DWT con J = 5 a fs = 16000 Hz
+  nivel        banda [Hz]   muestras    banda(s) del EQ
+  d1        4000 -   8000        512            8000 Hz
+  d2        2000 -   4000        256                  -
+  d3        1000 -   2000        128            1000 Hz
+  d4         500 -   1000         64            1000 Hz
+  d5         250 -    500         32                  -
+  a5           0 -    250         32             200 Hz
+
+PROBLEMA 13(c): bandas de la DWT con J = 5 a fs = 44100 Hz
+  nivel        banda [Hz]   muestras    banda(s) del EQ
+  d1       11025 -  22050        512                  -
+  d2        5512 -  11025        256            8000 Hz
+  d3        2756 -   5512        128                  -
+  d4        1378 -   2756         64                  -
+  d5         689 -   1378         32            1000 Hz
+  a5           0 -    689         32             200 Hz
+
+  A 16 kHz: el low-shelf de 200 Hz cae en a5 (0-250 Hz), el peaking de 1 kHz justo en el borde d4/d3 y el
+  high-shelf de 8 kHz en el limite superior de d1 (Nyquist, el mismo problema del 9(b)).
+  Bandas de octava (ancho relativo constante) frente a las del EQ, que tienen Q fijo: tambien son de ancho
+  relativo constante, pero centradas donde las pone el usuario, no en potencias de 2 de fs.
+
+  Energia media por nivel en musica_densa (db2, 44.1 kHz): a5 29.2 %  d1 0.1 %  d2 0.7 %  d3 5.2 %  d4 23.6 %  d5 41.2 %  (22 de 344 tramas en silencio digital se excluyen del promedio)
+  Se actualiza cada 23.2 ms (1024 muestras): es lo que el ESP32 imprimira por el puerto serie.
+Guardado: datos/p13c_bandas_niveles.png, p13c_energia_niveles.png, p13c_resultados.mat

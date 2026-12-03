@@ -1,0 +1,921 @@
+P12(d) Prueba de estrés de 30 min (8 etapas de 20 s en ciclo) | 21/11/2026
+
+> estres 30
+#ESTRES 30 min, etapas de 20 s (8 etapas en ciclo). 'estres parar' para terminar antes.
+#ESTRES 00:00 etapa 1: monitor + EQ al azar | heap libre 99444 (min 69436) B | subdesbordes 0 | perdidas 0
+#ESTRES 00:20 etapa 2: tono a 16 kHz | heap libre 99444 (min 69436) B | subdesbordes 0 | perdidas 0
+EQ: graves +0.0 dB | medios -1.0 dB | agudos -5.0 dB | max|H| = -0.00 dB -> g_comp = +0.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 00:40 etapa 3: ruido a 44.1 kHz + pasabajo | heap libre 99296 (min 69436) B | subdesbordes 0 | perdidas 0
+EQ: graves +0.0 dB | medios -1.0 dB | agudos -5.0 dB | max|H| = -0.00 dB -> g_comp = +0.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 01:00 etapa 4: reproducir microSD | heap libre 99256 (min 69436) B | subdesbordes 0 | perdidas 0
+Pista 3: CANC128.mp3
+MP3: etiqueta ID3v2 de 34 B saltada
+#REP CANC128.mp3 | MP3 MPEG-1 capa 3, 128 kbit/s, 44100 Hz, estereo | Helix reservo 24872 B
+#ESTRES 01:20 etapa 5: grabar IMA ADPCM | heap libre 70052 (min 65336) B | subdesbordes 0 | perdidas 0
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 19.97 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 3889 us, peor 5525 us (21.2 % de la trama) | lectura microSD media 1025 us, peor 9252 us
+  CPU del nucleo 0 para decodificar: 18.8 % en promedio | tramas 772, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 288.9 ciclos/muestra = 3.3 % de CPU (peor bloque 5.3 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 9.9 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.42 ms, peor 9.96 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 879 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 01:40 etapa 6: grabar en RAM | heap libre 99256 (min 65336) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161520 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.6 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 02:00 etapa 7: RAM -> EQ + wavelet | heap libre 29620 (min 21060) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  82.7% d5  10.9% d4   4.6% d3   1.4% d2   0.3% d1   0.0% |  -53.5 dBFS RMS | DWT 89157 ciclos/trama
+wv: a5  94.3% d5   3.4% d4   1.5% d3   0.7% d2   0.2% d1   0.0% |  -55.8 dBFS RMS | DWT 88914 ciclos/trama
+wv: a5  94.1% d5   3.6% d4   1.3% d3   0.7% d2   0.2% d1   0.0% |  -56.4 dBFS RMS | DWT 89009 ciclos/trama
+wv: a5  92.4% d5   4.6% d4   1.8% d3   0.9% d2   0.2% d1   0.0% |  -57.8 dBFS RMS | DWT 89201 ciclos/trama
+wv: a5  96.0% d5   2.5% d4   0.9% d3   0.4% d2   0.1% d1   0.0% |  -54.8 dBFS RMS | DWT 89200 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 188.6 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.6)
+wv: a5  96.6% d5   2.1% d4   0.8% d3   0.4% d2   0.1% d1   0.0% |  -53.9 dBFS RMS | DWT 90684 ciclos/trama
+wv: a5   6.8% d5   4.6% d4   6.2% d3  22.7% d2  25.8% d1  33.8% | -240.0 dBFS RMS | DWT 89106 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89060 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88793 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+#ESTRES 02:20 etapa 8: silencio, todo apagado | heap libre 15268 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 02:40 etapa 9: monitor + EQ al azar | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 03:00 etapa 10: tono a 16 kHz | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +5.0 dB | medios +6.0 dB | agudos +0.0 dB | max|H| = +6.01 dB -> g_comp = -6.01 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 03:20 etapa 11: ruido a 44.1 kHz + pasabajo | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +5.0 dB | medios +6.0 dB | agudos +0.0 dB | max|H| = +6.01 dB -> g_comp = -6.01 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 03:40 etapa 12: reproducir microSD | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 0: ADPC0001.WAV
+#REP ADPC0001.WAV | WAV IMA ADPCM 44100 Hz mono, 178 kbit/s, 10.00 s
+#REP_FIN ADPC0001.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1612 us, peor 2772 us (10.6 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.2 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.8, peor 187.1 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 04:00 etapa 13: grabar IMA ADPCM | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.52 ms, peor 16.93 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 85 | [8,16) 12 | [16,32) 1 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 1024 B = 11.6 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 16.9 ms -> llegan 1493 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 04:20 etapa 14: grabar en RAM | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161520 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 04:40 etapa 15: RAM -> EQ + wavelet | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  71.8% d5  11.1% d4  12.3% d3   4.1% d2   0.6% d1   0.1% |  -53.9 dBFS RMS | DWT 88784 ciclos/trama
+wv: a5  74.4% d5   9.5% d4  11.2% d3   4.2% d2   0.6% d1   0.1% |  -56.1 dBFS RMS | DWT 89413 ciclos/trama
+wv: a5  79.9% d5   3.9% d4   8.3% d3   6.6% d2   1.2% d1   0.1% |  -56.3 dBFS RMS | DWT 89295 ciclos/trama
+wv: a5  78.8% d5   4.0% d4   9.8% d3   6.3% d2   1.0% d1   0.1% |  -54.9 dBFS RMS | DWT 89195 ciclos/trama
+wv: a5  93.4% d5   2.8% d4   1.9% d3   1.5% d2   0.3% d1   0.1% |  -54.4 dBFS RMS | DWT 89166 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 185.3 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  89.4% d5   5.5% d4   3.5% d3   1.3% d2   0.3% d1   0.0% |  -54.8 dBFS RMS | DWT 90888 ciclos/trama
+wv: a5  66.4% d5  18.8% d4   8.3% d3   3.7% d2   1.8% d1   0.9% | -240.0 dBFS RMS | DWT 89200 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89060 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89004 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88876 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88843 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89098 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89052 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89002 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88867 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+#ESTRES 05:00 etapa 16: silencio, todo apagado | heap libre 15268 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 05:20 etapa 17: monitor + EQ al azar | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 05:40 etapa 18: tono a 16 kHz | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves -2.0 dB | medios +4.0 dB | agudos +0.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 06:00 etapa 19: ruido a 44.1 kHz + pasabajo | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves -2.0 dB | medios +4.0 dB | agudos +0.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 06:20 etapa 20: reproducir microSD | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 8: GRAB0004.WAV
+#REP GRAB0004.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 5.00 s
+#REP_FIN GRAB0004.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 5.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5304 us, peor 7156 us (27.4 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.3 % en promedio | tramas 192, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 189.1 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 06:40 etapa 21: grabar IMA ADPCM | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 9.8 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.37 ms, peor 9.95 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 878 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 07:00 etapa 22: grabar en RAM | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161520 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 07:20 etapa 23: RAM -> EQ + wavelet | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  51.2% d5  23.1% d4  19.7% d3   5.3% d2   0.7% d1   0.1% |  -56.4 dBFS RMS | DWT 89115 ciclos/trama
+wv: a5  71.3% d5   9.4% d4  14.1% d3   4.6% d2   0.6% d1   0.1% |  -56.0 dBFS RMS | DWT 88913 ciclos/trama
+wv: a5  78.7% d5   5.0% d4  10.3% d3   5.1% d2   0.8% d1   0.1% |  -53.8 dBFS RMS | DWT 88939 ciclos/trama
+wv: a5  63.6% d5  15.4% d4  15.1% d3   5.1% d2   0.7% d1   0.1% |  -55.6 dBFS RMS | DWT 89060 ciclos/trama
+wv: a5  60.3% d5  13.3% d4  17.7% d3   7.3% d2   1.2% d1   0.1% |  -57.6 dBFS RMS | DWT 89060 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 184.2 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  46.4% d5  15.9% d4  26.2% d3   9.9% d2   1.4% d1   0.1% |  -57.1 dBFS RMS | DWT 90358 ciclos/trama
+wv: a5  85.3% d5   8.0% d4   4.0% d3   1.7% d2   0.7% d1   0.3% | -240.0 dBFS RMS | DWT 88940 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89200 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88862 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88926 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88862 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88939 ciclos/trama
+#ESTRES 07:40 etapa 24: silencio, todo apagado | heap libre 15268 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 08:00 etapa 25: monitor + EQ al azar | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 08:20 etapa 26: tono a 16 kHz | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios +6.0 dB | agudos +5.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 08:40 etapa 27: ruido a 44.1 kHz + pasabajo | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios +6.0 dB | agudos +5.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 09:00 etapa 28: reproducir microSD | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 5: GRAB0001.WAV
+#REP GRAB0001.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 10.00 s
+#REP_FIN GRAB0001.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5300 us, peor 6954 us (26.6 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.3 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 189.5 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 09:20 etapa 29: grabar IMA ADPCM | heap libre 29620 (min 8760) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.44 ms, peor 9.99 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 882 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 09:40 etapa 30: grabar en RAM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.6 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 10:00 etapa 31: RAM -> EQ + wavelet | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  90.0% d5   6.2% d4   2.6% d3   1.0% d2   0.2% d1   0.1% |  -54.4 dBFS RMS | DWT 88784 ciclos/trama
+wv: a5  98.5% d5   0.7% d4   0.5% d3   0.2% d2   0.1% d1   0.0% |  -44.0 dBFS RMS | DWT 89475 ciclos/trama
+wv: a5  98.9% d5   0.6% d4   0.3% d3   0.1% d2   0.1% d1   0.0% |  -38.1 dBFS RMS | DWT 89365 ciclos/trama
+wv: a5  88.6% d5   5.7% d4   3.5% d3   1.7% d2   0.4% d1   0.1% |  -57.0 dBFS RMS | DWT 89156 ciclos/trama
+wv: a5  95.5% d5   2.1% d4   1.4% d3   0.8% d2   0.2% d1   0.0% |  -51.1 dBFS RMS | DWT 88870 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 185.0 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.6)
+wv: a5  88.2% d5   5.7% d4   4.2% d3   1.5% d2   0.3% d1   0.0% |  -57.9 dBFS RMS | DWT 89089 ciclos/trama
+wv: a5  99.2% d5   0.6% d4   0.2% d3   0.0% d2   0.0% d1   0.0% | -240.0 dBFS RMS | DWT 89060 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89092 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88741 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88894 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88983 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88862 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88849 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89117 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+#ESTRES 10:20 etapa 32: silencio, todo apagado | heap libre 15116 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 10:40 etapa 33: monitor + EQ al azar | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 11:00 etapa 34: tono a 16 kHz | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios +3.0 dB | agudos +6.0 dB | max|H| = +5.99 dB -> g_comp = -5.99 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 11:20 etapa 35: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios +3.0 dB | agudos +6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 11:40 etapa 36: reproducir microSD | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 2: ADPC0003.WAV
+#REP ADPC0003.WAV | WAV IMA ADPCM 44100 Hz mono, 178 kbit/s, 20.00 s
+#ESTRES 12:00 etapa 37: grabar IMA ADPCM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#REP_FIN ADPC0003.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 19.97 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1616 us, peor 2790 us (10.7 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.2 % en promedio | tramas 766, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 288.8 ciclos/muestra = 3.3 % de CPU (peor bloque 5.3 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 9.8 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.36 ms, peor 9.84 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 9.8 ms -> llegan 869 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 12:20 etapa 38: grabar en RAM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 12:40 etapa 39: RAM -> EQ + wavelet | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  90.8% d5   3.8% d4   4.2% d3   1.0% d2   0.2% d1   0.0% |  -55.9 dBFS RMS | DWT 88784 ciclos/trama
+wv: a5  90.6% d5   4.6% d4   3.4% d3   1.0% d2   0.3% d1   0.1% |  -54.8 dBFS RMS | DWT 88983 ciclos/trama
+wv: a5  91.6% d5   4.0% d4   3.2% d3   0.9% d2   0.2% d1   0.1% |  -55.5 dBFS RMS | DWT 89221 ciclos/trama
+wv: a5  85.4% d5   6.4% d4   5.6% d3   2.0% d2   0.5% d1   0.1% |  -56.3 dBFS RMS | DWT 88900 ciclos/trama
+wv: a5  85.9% d5   6.2% d4   5.8% d3   1.6% d2   0.4% d1   0.1% |  -56.6 dBFS RMS | DWT 88870 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 185.0 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  86.2% d5   4.3% d4   5.4% d3   3.4% d2   0.7% d1   0.1% |  -56.9 dBFS RMS | DWT 89272 ciclos/trama
+wv: a5  66.6% d5  18.7% d4   8.3% d3   3.7% d2   1.8% d1   0.9% | -240.0 dBFS RMS | DWT 88965 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89105 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88848 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89098 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89052 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89002 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89116 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88870 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88962 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+#ESTRES 13:00 etapa 40: silencio, todo apagado | heap libre 15116 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 13:20 etapa 41: monitor + EQ al azar | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 13:40 etapa 42: tono a 16 kHz | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +1.0 dB | medios +0.0 dB | agudos +6.0 dB | max|H| = +5.99 dB -> g_comp = -5.99 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 14:00 etapa 43: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +1.0 dB | medios +0.0 dB | agudos +6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 14:20 etapa 44: reproducir microSD | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 10: GRAB0006.WAV
+#REP GRAB0006.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 10.00 s
+#REP_FIN GRAB0006.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5276 us, peor 7105 us (27.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.2 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 188.9 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 14:40 etapa 45: grabar IMA ADPCM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.42 ms, peor 10.00 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 883 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 15:00 etapa 46: grabar en RAM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 15:20 etapa 47: RAM -> EQ + wavelet | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  97.1% d5   2.1% d4   0.5% d3   0.2% d2   0.1% d1   0.0% |  -45.4 dBFS RMS | DWT 89115 ciclos/trama
+wv: a5  96.4% d5   2.6% d4   0.6% d3   0.2% d2   0.1% d1   0.0% |  -47.5 dBFS RMS | DWT 89009 ciclos/trama
+wv: a5  98.9% d5   0.7% d4   0.2% d3   0.1% d2   0.1% d1   0.0% |  -45.3 dBFS RMS | DWT 88870 ciclos/trama
+wv: a5  98.5% d5   0.9% d4   0.3% d3   0.2% d2   0.1% d1   0.0% |  -46.6 dBFS RMS | DWT 88979 ciclos/trama
+wv: a5  97.7% d5   1.5% d4   0.5% d3   0.2% d2   0.1% d1   0.0% |  -46.4 dBFS RMS | DWT 89295 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 155 us (1.4 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 187.5 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  98.7% d5   0.8% d4   0.3% d3   0.1% d2   0.1% d1   0.0% |  -45.7 dBFS RMS | DWT 90989 ciclos/trama
+wv: a5  99.0% d5   0.7% d4   0.2% d3   0.1% d2   0.0% d1   0.0% | -240.0 dBFS RMS | DWT 89009 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89244 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88968 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89002 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88906 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88869 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+#ESTRES 15:40 etapa 48: silencio, todo apagado | heap libre 15116 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 16:00 etapa 49: monitor + EQ al azar | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 16:20 etapa 50: tono a 16 kHz | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves -1.0 dB | medios -1.0 dB | agudos +0.0 dB | max|H| = -0.00 dB -> g_comp = +0.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 16:40 etapa 51: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves -1.0 dB | medios -1.0 dB | agudos +0.0 dB | max|H| = -0.00 dB -> g_comp = +0.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 17:00 etapa 52: reproducir microSD | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 7: GRAB0003.WAV
+#REP GRAB0003.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 5.00 s
+#REP_FIN GRAB0003.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 5.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5290 us, peor 7138 us (27.3 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.2 % en promedio | tramas 192, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 191.9 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 17:20 etapa 53: grabar IMA ADPCM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 17.0 ms | anillo max 1024 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.50 ms, peor 16.96 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 85 | [8,16) 12 | [16,32) 1 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 1024 B = 11.6 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 17.0 ms -> llegan 1497 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 17:40 etapa 54: grabar en RAM | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 18:00 etapa 55: RAM -> EQ + wavelet | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  87.2% d5   6.1% d4   4.2% d3   1.7% d2   0.7% d1   0.1% |  -49.6 dBFS RMS | DWT 88931 ciclos/trama
+wv: a5  69.3% d5  11.5% d4  14.1% d3   4.0% d2   0.9% d1   0.2% |  -52.4 dBFS RMS | DWT 89124 ciclos/trama
+wv: a5  77.5% d5  10.8% d4   7.2% d3   3.4% d2   0.9% d1   0.2% |  -52.1 dBFS RMS | DWT 89270 ciclos/trama
+wv: a5  78.0% d5  10.4% d4   4.8% d3   5.6% d2   1.1% d1   0.1% |  -54.4 dBFS RMS | DWT 89270 ciclos/trama
+wv: a5  60.0% d5   7.9% d4  11.3% d3  15.5% d2   4.7% d1   0.5% |  -52.4 dBFS RMS | DWT 89200 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 143 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 184.4 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  64.6% d5   7.3% d4  12.2% d3  11.7% d2   3.8% d1   0.5% |  -54.5 dBFS RMS | DWT 89397 ciclos/trama
+wv: a5  71.7% d5  15.9% d4   6.9% d3   3.1% d2   1.5% d1   0.8% | -240.0 dBFS RMS | DWT 88940 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89295 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88988 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89098 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+#ESTRES 18:20 etapa 56: silencio, todo apagado | heap libre 15116 (min 8760) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 18:40 etapa 57: monitor + EQ al azar | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+#ESTRES 19:00 etapa 58: tono a 16 kHz | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +6.0 dB | medios -2.0 dB | agudos +1.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 19:20 etapa 59: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+EQ: graves +6.0 dB | medios -2.0 dB | agudos +1.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 19:40 etapa 60: reproducir microSD | heap libre 29468 (min 8760) B | subdesbordes 0 | perdidas 0
+Pista 4: CANC320.mp3
+#ERROR MP3: sin memoria (Helix reserva ~24 kB y la entrada 4096 B; libres 25268 B)
+#ESTRES 20:00 etapa 61: grabar IMA ADPCM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 9.9 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.40 ms, peor 9.97 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 880 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 20:20 etapa 62: grabar en RAM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 20:40 etapa 63: RAM -> EQ + wavelet | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  91.4% d5   3.5% d4   3.4% d3   1.3% d2   0.2% d1   0.1% |  -47.5 dBFS RMS | DWT 89261 ciclos/trama
+wv: a5  92.2% d5   3.7% d4   3.2% d3   0.8% d2   0.2% d1   0.0% |  -44.1 dBFS RMS | DWT 89080 ciclos/trama
+wv: a5  93.4% d5   2.6% d4   2.6% d3   1.1% d2   0.3% d1   0.1% |  -47.5 dBFS RMS | DWT 89145 ciclos/trama
+wv: a5  94.9% d5   1.6% d4   1.1% d3   1.7% d2   0.6% d1   0.1% |  -51.2 dBFS RMS | DWT 89191 ciclos/trama
+wv: a5  97.5% d5   1.4% d4   0.6% d3   0.4% d2   0.1% d1   0.0% |  -58.3 dBFS RMS | DWT 88870 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 139 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 187.9 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  97.7% d5   1.3% d4   0.5% d3   0.3% d2   0.1% d1   0.0% |  -57.3 dBFS RMS | DWT 90373 ciclos/trama
+wv: a5  76.7% d5  13.1% d4   5.7% d3   2.6% d2   1.3% d1   0.7% | -240.0 dBFS RMS | DWT 89060 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89060 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88872 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88982 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89052 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+#ESTRES 21:00 etapa 64: silencio, todo apagado | heap libre 15116 (min 4920) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 21:20 etapa 65: monitor + EQ al azar | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#ESTRES 21:40 etapa 66: tono a 16 kHz | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves -5.0 dB | medios +4.0 dB | agudos -2.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 22:00 etapa 67: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves -5.0 dB | medios +4.0 dB | agudos -2.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 22:20 etapa 68: reproducir microSD | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+Pista 1: ADPC0002.WAV
+#REP ADPC0002.WAV | WAV IMA ADPCM 44100 Hz mono, 178 kbit/s, 10.00 s
+#REP_FIN ADPC0002.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1612 us, peor 2777 us (10.6 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.2 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.9, peor 185.6 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 22:40 etapa 69: grabar IMA ADPCM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.54 ms, peor 20.42 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 11 | [16,32) 1 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 1536 B = 17.4 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 20.4 ms -> llegan 1801 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 23:00 etapa 70: grabar en RAM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 23:20 etapa 71: RAM -> EQ + wavelet | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  19.3% d5  21.8% d4  40.4% d3  16.4% d2   1.8% d1   0.2% |  -54.5 dBFS RMS | DWT 89224 ciclos/trama
+wv: a5   9.2% d5  40.2% d4  41.9% d3   7.6% d2   0.9% d1   0.1% |  -49.7 dBFS RMS | DWT 88991 ciclos/trama
+wv: a5  19.2% d5  25.4% d4  42.3% d3  11.7% d2   1.4% d1   0.1% |  -55.1 dBFS RMS | DWT 88881 ciclos/trama
+wv: a5  18.7% d5  26.2% d4  37.7% d3  15.0% d2   2.3% d1   0.2% |  -54.8 dBFS RMS | DWT 89016 ciclos/trama
+wv: a5   9.7% d5  41.4% d4  40.7% d3   7.3% d2   0.8% d1   0.1% |  -46.9 dBFS RMS | DWT 89295 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 139 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 188.0 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  12.5% d5  41.4% d4  36.4% d3   8.6% d2   0.9% d1   0.1% |  -49.1 dBFS RMS | DWT 90846 ciclos/trama
+wv: a5  86.0% d5   8.3% d4   3.2% d3   1.4% d2   0.7% d1   0.4% | -240.0 dBFS RMS | DWT 88939 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88940 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88953 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88918 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88983 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89053 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89003 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89122 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88878 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88862 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+#ESTRES 23:40 etapa 72: silencio, todo apagado | heap libre 15116 (min 4920) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 24:00 etapa 73: monitor + EQ al azar | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#ESTRES 24:20 etapa 74: tono a 16 kHz | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves -2.0 dB | medios -5.0 dB | agudos +2.0 dB | max|H| = +2.00 dB -> g_comp = -2.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 24:40 etapa 75: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves -2.0 dB | medios -5.0 dB | agudos +2.0 dB | max|H| = +2.00 dB -> g_comp = -2.00 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 25:00 etapa 76: reproducir microSD | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+Pista 9: GRAB0005.WAV
+#REP GRAB0005.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 60.00 s
+#ESTRES 25:20 etapa 77: grabar IMA ADPCM | heap libre 29236 (min 4920) B | subdesbordes 0 | perdidas 0
+#REP_FIN GRAB0005.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 19.96 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5296 us, peor 7124 us (27.3 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.3 % en promedio | tramas 771, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.8, peor 287.9 ciclos/muestra = 3.3 % de CPU (peor bloque 5.3 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 9.8 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.36 ms, peor 9.85 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 9.9 ms -> llegan 869 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 25:40 etapa 78: grabar en RAM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 26:00 etapa 79: RAM -> EQ + wavelet | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  88.9% d5   7.3% d4   2.4% d3   1.2% d2   0.2% d1   0.0% |  -56.4 dBFS RMS | DWT 89019 ciclos/trama
+wv: a5  93.9% d5   4.3% d4   1.1% d3   0.5% d2   0.2% d1   0.0% |  -56.6 dBFS RMS | DWT 89060 ciclos/trama
+wv: a5  95.8% d5   3.0% d4   0.7% d3   0.4% d2   0.1% d1   0.0% |  -56.5 dBFS RMS | DWT 88870 ciclos/trama
+wv: a5  95.1% d5   2.5% d4   1.2% d3   1.0% d2   0.3% d1   0.1% |  -58.4 dBFS RMS | DWT 89061 ciclos/trama
+wv: a5  94.4% d5   3.2% d4   1.2% d3   0.8% d2   0.3% d1   0.1% |  -59.0 dBFS RMS | DWT 88965 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 139 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 182.6 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  95.2% d5   2.5% d4   1.2% d3   0.8% d2   0.3% d1   0.0% |  -59.3 dBFS RMS | DWT 90602 ciclos/trama
+wv: a5  57.4% d5  23.6% d4  10.8% d3   4.8% d2   2.2% d1   1.1% | -240.0 dBFS RMS | DWT 89226 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89130 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89098 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88847 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88836 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88793 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89097 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88983 ciclos/trama
+#ESTRES 26:20 etapa 80: silencio, todo apagado | heap libre 15116 (min 4920) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 26:40 etapa 81: monitor + EQ al azar | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#ESTRES 27:00 etapa 82: tono a 16 kHz | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios -6.0 dB | agudos -6.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 27:20 etapa 83: ruido a 44.1 kHz + pasabajo | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios -6.0 dB | agudos -6.0 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+fs = 44100 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES 27:40 etapa 84: reproducir microSD | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+Pista 6: GRAB0002.WAV
+#REP GRAB0002.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 10.00 s
+#REP_FIN GRAB0002.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5300 us, peor 7138 us (27.3 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.3 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 178.0, peor 187.9 ciclos/muestra = 3.3 % de CPU (peor bloque 3.5 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#ESTRES 28:00 etapa 85: grabar IMA ADPCM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#GRABAR ESTRES.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ESTRES.WAV | 18.00 s, 793800 muestras, 402432 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 99, media 7.43 ms, peor 9.99 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 86 | [8,16) 12 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 881 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 22.4 kB/s
+#ESTRES 28:20 etapa 86: grabar en RAM | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+10(e): 3.00 s a 44100 Hz = 132300 muestras -> int16 264600 B | float 529200 B | IMA ADPCM 67072 B
+       SRAM interna libre 161368 B, bloque contiguo mayor 86016 B
+       reservados 67072 B en SRAM interna
+#RAM_GRABAR 3.00 s a 44100 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 3.00 s grabados (132300 muestras) en 67072 B | perdidas 0 | codificacion IMA: 84.5 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))
+#ESTRES 28:40 etapa 87: RAM -> EQ + wavelet | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#WAVELET db2, J = 5, tramas de 1024 (23.2 ms) sobre la SALIDA, fs = 44100 Hz. Bandas:
+  a5 0-689 Hz | d5 689-1378 Hz | d4 1378-2756 Hz | d3 2756-5512 Hz | d2 5512-11025 Hz | d1 11025-22050 Hz
+  (EQ: low-shelf 200 Hz, peaking 1 kHz, high-shelf 8 kHz)
+wv: a5  71.0% d5   3.6% d4  12.9% d3  10.6% d2   1.8% d1   0.2% |  -51.9 dBFS RMS | DWT 89123 ciclos/trama
+wv: a5  52.3% d5   9.0% d4  21.8% d3  13.6% d2   3.0% d1   0.3% |  -51.9 dBFS RMS | DWT 89025 ciclos/trama
+wv: a5  61.7% d5   3.4% d4   6.7% d3  21.2% d2   6.5% d1   0.6% |  -53.4 dBFS RMS | DWT 88870 ciclos/trama
+wv: a5  65.6% d5   5.2% d4  16.2% d3  10.5% d2   2.3% d1   0.2% |  -52.3 dBFS RMS | DWT 89010 ciclos/trama
+wv: a5  80.6% d5   4.9% d4   9.5% d3   4.1% d2   0.7% d1   0.1% |  -52.9 dBFS RMS | DWT 89295 ciclos/trama
+#REP_FIN RAM | RAM IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 3.00 s sonados
+  por trama de 505 muestras (11.45 ms): lectura+decodificacion media 91 us, peor 139 us (1.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 0.8 % en promedio | tramas 262, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 177.7, peor 185.9 ciclos/muestra = 3.3 % de CPU (peor bloque 3.4 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+  decodificacion IMA en el ESP32: 43.7 ciclos/muestra (codificacion: 84.5)
+wv: a5  67.4% d5   2.4% d4  17.6% d3  10.9% d2   1.6% d1   0.2% |  -48.6 dBFS RMS | DWT 90571 ciclos/trama
+wv: a5  69.2% d5  17.2% d4   7.6% d3   3.4% d2   1.6% d1   0.9% | -240.0 dBFS RMS | DWT 89010 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89009 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89098 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89052 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89002 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89028 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88786 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88932 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88957 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88792 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88895 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88888 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89053 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89002 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89123 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88907 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 89027 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88875 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88767 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88958 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88887 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88697 ciclos/trama
+wv: (silencio) | -240.0 dBFS RMS | DWT 88837 ciclos/trama
+#ESTRES 29:00 etapa 88: silencio, todo apagado | heap libre 15116 (min 4920) B | subdesbordes 0 | perdidas 0
+Modo wavelet desactivado
+#ESTRES 29:20 etapa 89: monitor + EQ al azar | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+#ESTRES 29:40 etapa 90: tono a 16 kHz | heap libre 29468 (min 4920) B | subdesbordes 0 | perdidas 0
+EQ: graves +4.0 dB | medios +5.0 dB | agudos -6.0 dB | max|H| = +5.00 dB -> g_comp = -5.00 dB
+AVISO: con fs = 16000 Hz el high-shelf de 8 kHz cae en Nyquist (w0 = pi, el filtro degenera);
+       se desplazo a 0.45 fs = 7200 Hz (P9(b)).
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+#ESTRES_FIN 30.0 min, 90 etapas | subdesbordes del I2S 0 bloques | muestras perdidas al grabar 0 | errores I2S 0 | saturaciones 0 | reinicios 0 (arranques registrados: 1)
+  heap minima 4920 B | pila libre minima: audio 3296, ui 4576, sd_io 4940 B

@@ -1,0 +1,9 @@
+P10(f) LC3 en el ESP32 sobre GRAB0006 (voz propia, 441000 muestras, 44100 Hz)
+
+Codec            kbit/s   Retardo   SNR [dB]  SNRseg [dB]
+LC3 128           128.0    120 mu      28.87        30.18
+LC3 96             96.0    120 mu      23.97        26.71
+LC3 64             64.0    120 mu      16.77        17.77
+IMA ADPCM         178.8      0 mu      27.16        29.51
+
+Nota: la SNR mide la fidelidad de forma de onda. LC3 es perceptual (MDCT + modelado del ruido), por eso puede tener menor SNR que ADPCM y aun asi sonar igual o mejor. La NMR necesita el modelo psicoacustico de la Parte I.

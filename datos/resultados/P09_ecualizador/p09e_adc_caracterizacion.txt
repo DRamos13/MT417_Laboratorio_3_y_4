@@ -1,0 +1,175 @@
+P9(e) Caracterización del ADC1 (atenuación 12 dB) - potenciómetro de graves, GPIO34 | 18/11/2026
+Multímetro: tensión DC entre la patita central del potenciómetro y GND
+
+=== Posición 1: multímetro 0,000 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   12 =  152 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4087 = 3120 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   11 =  151 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    0 =  142 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+
+=== Posición 2: multímetro 0,100 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw    6 =  147 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    9 =  149 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    8 =  148 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    5 =  146 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    7 =  148 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   10 =  150 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   11 =  151 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    9 =  149 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   13 =  152 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   14 =  153 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   15 =  154 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    9 =  149 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    8 =  148 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   11 =  151 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    7 =  148 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   12 =  152 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   14 =  153 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   23 =  160 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw    6 =  147 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw   13 =  152 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+
+
+=== Posición 3: multímetro 0,800 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw  863 =  828 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  895 =  854 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  869 =  833 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  852 =  820 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  833 =  805 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  881 =  843 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  885 =  846 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  882 =  844 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  846 =  815 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  870 =  834 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  882 =  844 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  847 =  816 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  832 =  804 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  861 =  827 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  871 =  835 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  871 =  835 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  901 =  859 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  863 =  828 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  880 =  842 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw  850 =  818 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+
+
+=== Posición 4: multímetro 1,650 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw 1893 = 1648 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1918 = 1668 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1932 = 1679 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1947 = 1691 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1954 = 1696 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1905 = 1657 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1959 = 1700 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1948 = 1691 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1895 = 1649 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1952 = 1695 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1962 = 1703 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1938 = 1683 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1950 = 1693 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1947 = 1691 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1906 = 1658 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1947 = 1691 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1945 = 1689 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1951 = 1694 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1908 = 1660 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 1914 = 1664 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+
+
+=== Posición 5: multímetro 2,500 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw 3066 = 2562 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2956 = 2482 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2977 = 2498 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3020 = 2529 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3025 = 2533 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3016 = 2527 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2983 = 2502 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3010 = 2522 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2999 = 2514 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2975 = 2496 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3059 = 2557 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3026 = 2534 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3034 = 2539 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2973 = 2495 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3034 = 2539 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3010 = 2522 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2995 = 2511 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2994 = 2510 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 2989 = 2507 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    2 =  144 mV
+adc: GPIO34 raw 2905 = 2449 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+
+
+=== Posición 6: multímetro 3,000 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw 3843 = 3013 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    4 =  145 mV
+adc: GPIO34 raw 3830 = 3007 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3891 = 3034 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3847 = 3015 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3848 = 3015 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3853 = 3017 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3880 = 3030 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3826 = 3005 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3829 = 3006 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3825 = 3004 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3840 = 3011 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3893 = 3035 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3878 = 3029 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3847 = 3015 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3847 = 3015 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3849 = 3015 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    1 =  143 mV
+adc: GPIO34 raw 3863 = 3022 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw   12 =  152 mV
+adc: GPIO34 raw 3856 = 3019 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3832 = 3008 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 3803 = 2994 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    1 =  143 mV
+
+
+=== Posición 7: multímetro 3,320 V ===
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    4 =  145 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    7 =  148 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    6 =  147 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    2 =  144 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV
+adc: GPIO34 raw 4095 = 3124 mV | GPIO36 raw 4095 = 3124 mV | GPIO39 raw    0 =  142 mV

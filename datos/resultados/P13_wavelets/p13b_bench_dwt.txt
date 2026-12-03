@@ -1,0 +1,10 @@
+> bench dwt
+#BENCH_DWT N = 1024, J = 5, extension periodica, float | CPU 240 MHz
+  Haar lifting: directa  84610 + inversa  94560 ciclos (174.97 ciclos/muestra ida y vuelta, 17.06 ciclos/flop)
+       conv.:   directa  73827 + inversa  89459 ciclos -> convolucion / lifting = 0.91 (flops 1.20)
+       max|x - IDWT(DWT(x))| = 8.94e-08 | max|lifting - convolucion| = 8.94e-08 | CPU ida y vuelta: 1.166 % a 16 kHz, 3.215 % a 44.1 kHz
+  db2  lifting: directa  85672 + inversa 163188 ciclos (243.03 ciclos/muestra ida y vuelta, 9.60 ciclos/flop)
+       conv.:   directa 121443 + inversa 148979 ciclos -> convolucion / lifting = 1.09 (flops 1.56)
+       max|x - IDWT(DWT(x))| = 1.19e-07 | max|lifting - convolucion| = 2.09e-07 | CPU ida y vuelta: 1.620 % a 16 kHz, 4.466 % a 44.1 kHz
+  rampa, 1 nivel db2: 1 de 512 detalles distintos de 0 (en MATLAB y en la PC: 1, el del borde)
+#FIN_BENCH

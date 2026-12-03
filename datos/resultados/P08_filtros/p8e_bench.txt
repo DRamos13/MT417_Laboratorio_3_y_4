@@ -1,0 +1,11 @@
+> bench
+#BENCH n=256 repeticiones=50 cpu_mhz=240 fs=44100
+bench: FIR 65 coef. esp-dsp ae32 (ensamblador)  | ciclos/muestra min  289.04 prom  289.61 | CPU a 44100 Hz:  5.31 %
+bench: FIR 65 coef. esp-dsp ansi (C generico)   | ciclos/muestra min  366.04 prom  366.70 | CPU a 44100 Hz:  6.73 %
+bench: Biquad esp-dsp ae32 (ensamblador)        | ciclos/muestra min   17.14 prom   17.44 | CPU a 44100 Hz:  0.32 %
+bench: Biquad esp-dsp ansi (C generico)         | ciclos/muestra min   29.11 prom   29.35 | CPU a 44100 Hz:  0.53 %
+bench: Biquad TDF-II en C propio                | ciclos/muestra min   30.04 prom   30.27 | CPU a 44100 Hz:  0.55 %
+bench: EQ 3 biquads ae32 + g_comp               | ciclos/muestra min   58.39 prom   58.47 | CPU a 44100 Hz:  1.07 %
+bench: max |ae32 - ansi|: FIR 0, biquad 0
+bench: ultimo bloque de la tarea de audio: 8082 ciclos (31.6 ciclos/muestra)
+#FIN_BENCH

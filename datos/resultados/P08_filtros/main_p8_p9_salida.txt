@@ -1,0 +1,205 @@
+
+==================== p8a_filtros_fundamentales ====================
+PROBLEMA 8(a): filtros IIR por bilineal con predistorsion, fs = 44100 Hz
+Convencion: H(z) = prod (b0 + b1 z^-1 + b2 z^-2)/(1 + a1 z^-1 + a2 z^-2)
+            y[n] = b0 x[n] + b1 x[n-1] + b2 x[n-2] - a1 y[n-1] - a2 y[n-2]   (por seccion)
+
+1) Butterworth LP N=4, fc=4000 Hz
+   seccion 1: b = [ 0.058772075  0.117544150  0.058772075]   a = [1 -1.395721581  0.657718949]   |polos| = 0.810999
+   seccion 2: b = [ 0.058772075  0.117544150  0.058772075]   a = [1 -1.123742922  0.334685914]   |polos| = 0.578520
+2) Chebyshev I HP N=4, 1 dB, fc=100 Hz
+   seccion 1: b = [ 0.935005799 -1.870011597  0.935005799]   a = [1 -1.995772397  0.995977751]   |polos| = 0.997987
+   seccion 2: b = [ 0.935005799 -1.870011597  0.935005799]   a = [1 -1.965514955  0.966229120]   |polos| = 0.982970
+3) Paso-banda (0 dB en f0), f0=1000 Hz, Q=2, +0 dB
+   seccion 1: b = [ 0.034281630  0.000000000 -0.034281630]   a = [1 -1.911866404  0.931436739]   |polos| = 0.965110
+4) Notch, f0=60 Hz, Q=10, +0 dB
+   seccion 1: b = [ 0.999572760 -1.999072474  0.999572760]   a = [1 -1.999072474  0.999145520]   |polos| = 0.999573
+5) Peaking EQ, f0=1000 Hz, Q=1, +6 dB
+   seccion 1: b = [ 1.047630026 -1.884991252  0.856656461]   a = [1 -1.884991252  0.904286487]   |polos| = 0.950940
+6) Low-shelf, f0=200 Hz, Q=0.707, +6 dB
+   seccion 1: b = [ 1.007017440 -1.965814454  0.959924831]   a = [1 -1.966095739  0.966660986]   |polos| = 0.983189
+
+Ejemplo (peaking): y[n] = 1.047630 x[n] -1.884991 x[n-1] +0.856656 x[n-2] +1.884991 y[n-1] -0.904286 y[n-2]
+
+Predistorsion (Butterworth LP N=4, fc pedida = 8000 Hz, fs = 44100 Hz):
+  sin predistorsion: -3 dB en 7271.3 Hz (teoria fs/pi*atan(pi*fc/fs) = 7271.3 Hz), error -9.1 %
+  con predistorsion: -3 dB en 8000.0 Hz
+
+Guardado: datos/p8a_modulo.png, p8a_fase.png, p8a_predistorsion.png, p8a_filtros.mat
+P8(a): todas las verificaciones pasaron.
+
+==================== p8b_formas_realizacion ====================
+PROBLEMA 8(b): formas de realizacion de un biquad
+
+Forma                       Mult.  Sumas  Estados  Observacion
+Directa I (DF-I)                5      4        4  Un solo sumador: sin desborde interno en punto fijo
+Directa II (DF-II)              5      4        2  Polos primero: nodo w con ganancia 1/A(z), puede ser enorme
+DF-I transpuesta                5      4        4  Polos primero, igual problema que DF-II, y 4 estados
+DF-II transpuesta               5      4        2  Ceros primero; minima memoria y buen comportamiento en float
+
+SNR del error en precision simple [dB] (mayor es mejor). Referencia: filtro en double.
+Filtro                                    DF1      DF2     TDF1     TDF2     |1/A(1)|
+HPF 20 Hz (Butterworth 2do orden)        67.1     70.6     71.3     71.3     123404.8
+Low-shelf 200 Hz, +12 dB                 91.0     94.0     94.9     94.2       2492.3
+Peaking 1 kHz, Q 0.707, +12 dB          114.9    119.4    120.5    117.5         51.8
+High-shelf 8 kHz, +12 dB                142.0    142.2    143.0    143.4          0.9
+
+Maximo de los nodos internos (estados) con entrada de 0.25 RMS:
+Filtro                                    DF1      DF2     TDF1     TDF2
+HPF 20 Hz (Butterworth 2do orden)        0.95  2292.29  2292.63     0.05
+Low-shelf 200 Hz, +12 dB                 0.99   220.13   220.13     0.32
+Peaking 1 kHz, Q 0.707, +12 dB           1.28    14.26    14.26     0.66
+High-shelf 8 kHz, +12 dB                 3.14     0.98     0.98     1.74
+
+Forma con la peor SNR en el peor caso: DF1
+
+Butterworth LP N=8, fc = 200 Hz, fs = 44100 Hz:
+  radio maximo de polos, coeficientes exactos       : 0.994457
+  forma directa (9 coef. de A) redondeados a single : 1.192074 -> INESTABLE
+  4 secciones SOS redondeadas a single              : 0.994457
+  maxima desviacion de |H| en la banda de paso (20-150 Hz): SOS 5.51e-04 dB | directa inestable
+
+esp-dsp, dsps_biquad_f32_ae32 (y su version en C dsps_biquad_f32_ansi.c):
+  coef = {b0, b1, b2, a1, a2}, w = {w1, w2}
+  d = x - a1*w1 - a2*w2;   y = b0*d + b1*w1 + b2*w2;   w2 = w1; w1 = d;
+  -> forma directa II (no transpuesta). a1 y a2 se RESTAN: el denominador es 1 + a1 z^-1 + a2 z^-2,
+     la misma convencion que [b,a] de MATLAB, asi que los coeficientes se copian sin cambiar signos.
+  (Confirmar abriendo managed_components/espressif__esp-dsp/modules/iir/biquad/ tras el primer build.)
+
+Guardado: datos/p8b_formas_realizacion.png, p8b_formas.mat
+
+==================== p8c_lowshelf_precision ====================
+PROBLEMA 8(c): low-shelf f0 = 200 Hz, S = 1, +12 dB; coeficientes redondeados a single
+
+fs =  16000 Hz: b = [1.039858060 -1.916950113 0.888937378]  a = [1 -1.921385070 0.924360481]
+              polos = [0.9606925+0.03781976i 0.9606925-0.03781976i] ; r = 0.961437
+              error de redondeo relativo de a1, a2: 1.03e-08, 2.88e-08
+fs =  44100 Hz: b = [1.014295809 -1.970873884 0.958175448]  a = [1 -1.971471950 0.971873191]
+              polos = [0.985736+0.0140634i 0.985736-0.0140634i] ; r = 0.985836
+              error de redondeo relativo de a1, a2: 2.22e-08, 2.79e-08
+
+  fs [Hz]          r      1 - r   max|dH| [dB]  |dH(DC)| [dB]   |1/A(1)|
+     8000   0.924305   7.57e-02       1.35e-05       1.37e-05       87.1
+    11025   0.944510   5.55e-02       8.07e-06       4.72e-06      162.3
+    16000   0.961437   3.86e-02       3.79e-05       3.85e-05      336.1
+    22050   0.971870   2.81e-02       1.35e-04       1.36e-04      631.8
+    32000   0.980532   1.95e-02       7.13e-04       7.29e-04     1319.2
+    44100   0.985836   1.42e-02       1.80e-04       1.86e-04     2492.3
+    48000   0.986980   1.30e-02       8.78e-04       8.89e-04     2949.2
+    88200   0.992893   7.11e-03       5.14e-03       5.23e-03     9899.2
+    96000   0.993469   6.53e-03       3.13e-03       3.18e-03    11720.8
+   176400   0.996440   3.56e-03       2.53e-02       2.58e-02    39456.9
+   192000   0.996729   3.27e-03       2.25e-02       2.30e-02    46730.7
+
+Resumen: al pasar de 16 kHz a 44.1 kHz los polos se acercan a z = 1 (1 - r: 0.0386 -> 0.0142)
+y la desviacion maxima por redondear a single pasa de 3.8e-05 a 1.8e-04 dB.
+Con f0 fijo, al subir fs el angulo de los polos w0 = 2 pi f0/fs se achica: a1 -> -2 y a2 -> 1,
+y la respuesta en graves depende de diferencias pequenas (1 + a1 + a2) que el redondeo altera.
+
+Guardado: datos/p8c_lowshelf_precision.png, p8c_lowshelf.mat
+
+==================== p8d_fir_vs_biquad ====================
+PROBLEMA 8(d): paso-bajo fc = 4000 Hz, fs = 16000 Hz
+Biquad Butterworth: b = [0.292893219 0.585786438 0.292893219]  a = [1 -0.000000000 0.171572875]
+FIR: 65 coeficientes, h[32] = 0.500386783, simetrico
+
+                                   FIR N=64       Biquad
+|H| en 2 kHz [dB]                     -0.00        -0.13
+|H| en fc = 4 kHz [dB]                -6.01        -3.01
+|H| en 5 kHz [dB]                    -57.50        -7.79
+|H| en 6 kHz [dB]                    -59.75       -15.44
+Peor atenuacion 5-8 kHz [dB]         -57.50        -7.79
+Frecuencia de -3 dB [Hz]               3900         3998
+Retardo de grupo en DC [ms]            2.00         0.04
+Retardo de grupo en 3 kHz [ms]         2.00         0.08
+Fase                                 lineal    no lineal
+Multiplicaciones por muestra             65            5
+Memoria de estado (floats)               64            2
+
+Cabecera C: datos/p8d_coef_filtros.h (65 coef. FIR + 5 del biquad)
+Guardado: datos/p8d_fir_vs_biquad.png, p8d_fir_impulso.png, p8d_fir_biquad.mat
+
+==================== p9a_ecualizador_3bandas ====================
+PROBLEMA 9(a): ecualizador de tres bandas, fs = 44100 Hz, f0 = [200 1000 8000] Hz, Q = 0.7071
+
+1) Prototipo analogico + bilineal contra cookbook, 75 casos: error maximo 4.44e-16
+2) H(z) = H_LS H_PK H_HS (orden 6): |H_T - prod H_k| max = 1.0e-09 ; |dB_T - sum dB_k| max = 2.9e-09 dB
+   (el residuo ~1e-9 viene de evaluar el polinomio de orden 6 en forma directa: otra razon para usar SOS)
+
+3) Ganancia real en cada f0 contra la configurada (Q = 0.707):
+Config [dB]        | Real en 200/1k/8k [dB]     | Error en 200/1k/8k [dB]    | Max |H| [dB]
+[+12  +0  +0]      |    6.00    0.03    0.00    |   -6.00    0.03    0.00    |  12.00
+[ +0 +12  +0]      |    1.19   12.00    0.39    |    1.19   -0.00    0.39    |  12.00
+[ +0  +0 +12]      |    0.00    0.00    6.00    |    0.00    0.00   -6.00    |  12.00
+[+12 +12 +12]      |    7.19   12.03    6.39    |   -4.81    0.03   -5.61    |  12.03
+[+12 -12 +12]      |    4.81  -11.97    5.61    |   -7.19    0.03   -6.39    |  12.00
+[-12 +12 -12]      |   -4.81   11.97   -5.61    |    7.19   -0.03    6.39    |  11.97
+[ +6  -6  +6]      |    2.49   -5.99    2.84    |   -3.51    0.01   -3.16    |   6.00
+[ +9  +0  -9]      |    4.50    0.02   -4.50    |   -4.50    0.02    4.50    |   9.00
+   Un shelving de +12 dB vale +6 dB (la mitad, en dB) en su f0, y las colas de las otras bandas suman en cada f0.
+
+4) Shelving con S = 1 contra Q = 1/sqrt(2): diferencia maxima de coeficientes 0.0e+00
+   (alpha = sin(w0)/2 * sqrt((A + 1/A)(1/S - 1) + 2) = sin(w0)/sqrt(2) = sin(w0)/(2 Q) con Q = 1/sqrt(2))
+
+5) Con fs = 16 kHz el high-shelf de 8 kHz cae en Nyquist: w0 = pi, sin(w0) = 0 -> alpha = 0.
+   G = +12 dB: b = [1.0000 2.0000 1.0000]  a = [1.0000 2.0000 1.0000]  -> polos y ceros dobles en z = -1
+            |H| en 100, 1k, 4k, 7k Hz = [0 0 0 0] dB (el filtro se cancela: H = 1)
+   G = -12 dB: b = [1.0000 2.0000 1.0000]  a = [1.0000 2.0000 1.0000]  -> polos y ceros dobles en z = -1
+            |H| en 100, 1k, 4k, 7k Hz = [0 0 0 0] dB (el filtro se cancela: H = 1)
+   Solucion adoptada: el sistema usa fs = 44.1 kHz (Problema 7), donde 8 kHz da w0 = 1.140 rad,
+   lejos de pi. Si se grabara a 16 kHz habria que bajar la banda de agudos (p. ej. a 4-5 kHz).
+
+Guardado: datos/p9a_ecualizador.png, p9a_ecualizador.mat
+
+==================== p9c_margen_saturacion ====================
+PROBLEMA 9(c): margen ante saturacion. Senal: sintetica (bajo 55 Hz + bombo + ruido rosa), 6.0 s, RMS -11.6 dBFS
+
+EQ [dB]        Estrategia                           Recortes %  Pico [dBFS]   RMS [dBFS]
+[ +0  +0  +0]  A) sin margen                             0.000        -0.10       -11.59
+[ +0  +0  +0]  B) preatenuacion fija -12 dB              0.000       -12.10       -23.59
+[ +0  +0  +0]  C) compensada -0.0 dB                     0.000        -0.10       -11.59
+[ +0  +0  +0]  D) limitador -1 dBFS                      0.000        -1.00       -11.62
+[ +0  +0  +0]  E) compensada + limitador                 0.000        -1.00       -11.62
+
+[ +6  +0  -6]  A) sin margen                             1.870         4.11        -6.61
+[ +6  +0  -6]  B) preatenuacion fija -12 dB              0.000        -7.89       -18.51
+[ +6  +0  -6]  C) compensada -6.0 dB                     0.000        -1.89       -12.51
+[ +6  +0  -6]  D) limitador -1 dBFS                      0.000        -1.00        -8.06
+[ +6  +0  -6]  E) compensada + limitador                 0.000        -1.89       -12.51
+
+[+12  +0  +0]  A) sin margen                            31.173         9.28        -2.64
+[+12  +0  +0]  B) preatenuacion fija -12 dB              0.000        -2.72       -12.78
+[+12  +0  +0]  C) compensada -12.0 dB                    0.000        -2.72       -12.78
+[+12  +0  +0]  D) limitador -1 dBFS                      0.000        -1.00        -6.24
+[+12  +0  +0]  E) compensada + limitador                 0.000        -2.72       -12.78
+
+[+12 +12 +12]  A) sin margen                            33.908        10.61        -2.56
+[+12 +12 +12]  B) preatenuacion fija -12 dB              0.000        -1.39       -12.27
+[+12 +12 +12]  C) compensada -12.0 dB                    0.000        -1.42       -12.30
+[+12 +12 +12]  D) limitador -1 dBFS                      0.000        -1.00        -7.43
+[+12 +12 +12]  E) compensada + limitador                 0.000        -1.42       -12.30
+
+Lectura: A recorta; B nunca recorta pero baja 12 dB aunque el EQ este plano; C se adapta a la
+configuracion (0 dB de atenuacion con el EQ plano o con cortes); D no recorta pero comprime;
+E deja al limitador solo como seguridad (|H| maxima no acota el pico de salida: la fase puede
+sumar componentes en el tiempo y superar el pico de entrada). En el ESP32: g_c se calcula junto con los coeficientes
+(en el banco inactivo) y se aplica como una multiplicacion por muestra.
+
+Guardado: datos/p9c_margen.mat
+
+==================== p9d_estimador_respuesta ====================
+PROBLEMA 9(d): validacion del estimador Sxy/Sxx con el EQ simulado (5 s de ruido blanco, nfft = 4096)
+  Refuerzo de graves [+9 0 0]    error maximo 50 Hz-18 kHz = 0.036 dB, coherencia minima = 0.9985
+  Recorte de medios [0 -9 0]     error maximo 50 Hz-18 kHz = 0.014 dB, coherencia minima = 0.9999
+  Realce de agudos [0 0 +9]      error maximo 50 Hz-18 kHz = 0.002 dB, coherencia minima = 1.0000
+Guardado: datos/p9d_validacion_estimador.png
+
+==================== RESUMEN P8/P9 ====================
+p8a_filtros_fundamentales    OK     13.7 s
+p8b_formas_realizacion       OK     2.9 s
+p8c_lowshelf_precision       OK     1.8 s
+p8d_fir_vs_biquad            OK     2.2 s
+p9a_ecualizador_3bandas      OK     1.6 s
+p9c_margen_saturacion        OK     0.3 s
+p9d_estimador_respuesta      OK     1.0 s
+7/7 correctos. Salida completa en datos/main_p8_p9_salida.txt

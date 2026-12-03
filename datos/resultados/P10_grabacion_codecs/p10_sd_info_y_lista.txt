@@ -1,0 +1,20 @@
+p10_sd_info_y_lista.txt
+> sd montar
+I (264757) sdspi_transaction: cmd=5, R1 response: command not supported
+microSD montada en /sd (SPI 10000 kHz)
+Name: SD
+Type: SDHC
+Speed: 10.00 MHz (limit: 10.00 MHz)
+Size: 15238MB
+CSD: ver=2, sector_size=512, capacity=31207424 read_bl_len=9
+SSR: bus_width=1
+FAT: 15230.0 MB en total, 15221.2 MB libres
+> ls
+#LISTA 7 archivos de audio en /sd
+   0  ADPC0001.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   1  GRAB0001.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   2  GRAB0002.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   3  GRAB0003.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   4  GRAB0004.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   5  GRAB0005.WAV                               5292512 B  WAV PCM 16 44100 Hz mono 60.0 s
+   6  GRAB0006.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s

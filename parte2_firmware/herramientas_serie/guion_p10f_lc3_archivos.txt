@@ -1,0 +1,9 @@
+nota P10(f) LC3 con un archivo real: GRAB0006.WAV (voz propia, 10 s, 44.1 kHz) a 128, 96 y 64 kbit/s | 29/11/2026
+> lc3 GRAB0006.WAV 128
+hasta FIN_LC3 240
+> lc3 GRAB0006.WAV 96
+hasta FIN_LC3 240
+> lc3 GRAB0006.WAV 64
+hasta FIN_LC3 240
+> ls
+espera 2

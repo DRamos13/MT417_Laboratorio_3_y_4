@@ -1,0 +1,18 @@
+P11(e) - Conclusion (29/11/2026)
+
+Medicion: tono de 1 kHz por el MAX98357A + parlante de 50 mm (4 ohm, 3 W), microfono INMP441 a 10 cm.
+- THD acustico: 20-44 % segun el nivel, dominado por el 3.er armonico; la salida acustica se comprime
+  (+14 dB en la entrada digital -> +9 dB en el microfono).
+- Salida digital del ESP32 (captura 'salida'): THD 0,000 % (armonicos a -140 dB). La cadena digital no distorsiona.
+- Silencio: no aparecen armonicos -> no es interferencia externa.
+- Microfono de la laptop (independiente) sobre el mismo parlante: THD 21 %, 3.er armonico a -13,8 dBc -> la
+  distorsion esta en la fuente (MAX98357A / parlante), no en el INMP441.
+- INMP441 con el parlante de la laptop (P7(c)): THD 0,67 % a 1 kHz -> el microfono y su cadena estan limpios.
+- Parlante sostenido en la mano y conexiones revisadas (VIN/GND, 1000 uF, bornes): sin mejora.
+- Auditivamente el tono suena nitido, con un episodio rasposo de ~1 s en el tono fuerte.
+Conclusion: la distorsion se origina en el amplificador/parlante o su alimentacion. La hoja de datos del
+MAX98357A especifica ~0,02 % THD+N, por lo que lo mas probable es el transductor (parlante pequeno sin caja).
+Para aislar la causa haria falta otro parlante o un osciloscopio en las salidas del MAX98357A.
+
+DAC interno (GPIO25, 8 bits): no se midio por no disponer de un amplificador/entrada de linea.
+SNR teorica: 6,02*8 + 1,76 = 49,9 dB (DAC de 8 bits) frente a 6,02*16 + 1,76 = 98,1 dB (16 bits al MAX98357A).

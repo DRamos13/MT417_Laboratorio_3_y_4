@@ -1,0 +1,25 @@
+nota P11(e) THD del MAX98357A DESPUES de revisar conexiones (VIN/GND, condensador 1000 uF, bornes del parlante) | microfono a 10 cm | 29/11/2026
+> eq off
+> filtro ninguno
+> silencio
+espera 1
+> thd 1000
+espera 3
+> tono 1000 -20
+espera 2
+> thd 1000
+espera 3
+> thd 1000
+espera 3
+> tono 1000 -10
+espera 2
+> thd 1000
+espera 3
+> tono 1000 -6
+espera 2
+> thd 1000
+espera 3
+> thd 1000
+espera 3
+> silencio
+espera 1

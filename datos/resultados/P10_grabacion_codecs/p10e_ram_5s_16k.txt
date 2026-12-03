@@ -1,0 +1,9 @@
+Grabación en RAM 5 s IMA ADPCM a 16000 Hz | micrófono a 16,5 cm | 17/11/2026
+fs = 16000 Hz: I2S reconfigurado; HPF, filtro, tono y EQ recalculados
+> ram grabar 5 adpcm mic
+10(e): 5.00 s a 16000 Hz = 80000 muestras -> int16 160000 B | float 320000 B | IMA ADPCM 40704 B
+       SRAM interna libre 161600 B, bloque contiguo mayor 86016 B
+       reservados 40704 B en SRAM interna
+#RAM_GRABAR 5.00 s a 16000 Hz en IMA ADPCM (fuente: microfono)...
+#RAM_FIN 5.00 s grabados (80000 muestras) en 40704 B | perdidas 0 | codificacion IMA: 84.1 ciclos/muestra
+  Siguiente: 'eq ...' y luego 'ram reproducir' (pasa por filtro + EQ + limitador, 10(e))

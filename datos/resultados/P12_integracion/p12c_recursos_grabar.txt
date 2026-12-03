@@ -1,0 +1,29 @@
+P12(c) Recursos en modo GRABAR (IMA ADPCM 44,1 kHz a microSD, 20 s) | 20/11/2026
+
+> grabar 20 adpcm mic
+#GRABAR ADPC0003.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+> recursos 5
+#RECURSOS fs = 44100 Hz | CPU 240 MHz | sin PSRAM (ESP32-WROOM-32)
+  heap interna: libre 161484 B, minima historica 157760 B, bloque mayor 86016 B | capaz de DMA libre 99220 B
+  bufers fijos: captura/anillo de grabacion 65536 B (heap) | anillo de reproduccion 16384 B (heap) | escritor WAV 5224 B, lector 1312 B, PCM 4608 B (estaticos)
+  solo mientras se usan: Helix ~23.9 kB + entrada 4096 B (MP3) | grabacion en RAM (comando 'ram') | wavelet 14336 B
+  DMA del I2S: 6 descriptores x 256 tramas: RX 12288 B (32 bits x 2), TX 6144 B (16 bits x 2) -> 34.8 ms por cola
+  tarea de audio: media 39.4 ciclos/muestra (0.7 % del nucleo 1), peor bloque 4.2 % desde el ultimo reinicio de cuentas
+  CPU en 5.0 s: nucleo 0 4.2 %, nucleo 1 12.4 % (100 % - tiempo de la tarea IDLE)
+  tarea          nucleo prio    CPU % pila libre min
+  ui             0      5        0.07         4544 B
+  IDLE1          1      0       87.58          944 B
+  IDLE0          0      0       95.85          948 B
+  audio          1      23      12.42         3296 B
+  sd_io          0      6        4.14         4940 B
+  ipc0           0      24       0.00          508 B
+  ipc1           1      24       0.00          500 B
+  pilas reservadas: audio 6144 B, ui 8192 B, sd_io 8192 B
+#FIN_RECURSOS
+grabando: 10 s | escrituras 54, peor 9.8 ms | anillo max 512 B | perdidas 0
+grabando: 20 s | escrituras 109, peor 10.0 ms | anillo max 512 B | perdidas 0
+#GRAB_FIN ADPC0003.WAV | 20.00 s, 882000 muestras, 447232 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 110, media 7.39 ms, peor 9.97 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 1 | [4,8) 96 | [8,16) 13 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 880 B mientras tanto; con margen x2 + u

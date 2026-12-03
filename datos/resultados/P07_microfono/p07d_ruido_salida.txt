@@ -1,0 +1,38 @@
+El sonido del ventilador de la laptop influyó en los resultados
+
+ESP32: fs = 44100 Hz | modo = monitorear | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ off [+0.0 +0.0 +0.0] dB, g_comp +0.0 dB | pots off | limitador on (0) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99964 B
+Recibidos 27 bloques de 16384 muestras (fs = 44100 Hz, fuente = hpf, ranura = 0)
+Continua: -126.26 dBFS | RMS (sin continua): -74.56 dBFS | pico: -53.27 dBFS
+Frecuencia dominante: 118.4 Hz (resolucion 10.8 Hz, 189 segmentos)
+Guardado en datos/: p7_captura_silencio_10s.mat, .wav y .png
+>> p7d_ruido_welch
+P7(d): ruido propio, Welch y ponderacion A (C:\MT417\MT417_Laboratorio_3\datos)
+  captura silencio_10s                 var=x | 442368 muestras (10.03 s, fs=44100 Hz) | ya normalizada a +-1 | 27 bloques de 16384
+  Welch: 189 segmentos (27 bloques). Comprobacion de Parseval: PSD integrada vs RMS en el tiempo = +0.05 dB
+
+  Ruido 20 Hz-20 kHz, sin ponderar :  -74.59 dBFS (referencia pico)  |  -71.58 dBFS (referencia hoja)
+  Ruido 20 Hz-20 kHz, ponderado A  :  -80.54 dBFS (referencia pico)  |  -77.53 dBFS (referencia hoja)
+  Hoja de datos (verificar tabla)  :  -87.00 dBFS(A)
+  Diferencia con la hoja           :   +9.47 dB
+  SNR a 94 dB SPL (medida)         :   51.53 dBA   (hoja: 61 dBA)
+  Ruido equivalente de entrada     :   42.47 dBA SPL (hoja: 33 dBA)
+  Guardado: p7d_resumen_ruido.csv, p7d_ruido_welch.mat y .png en C:\MT417\MT417_Laboratorio_3\datos
+
+ans = 
+
+  struct with fields:
+
+                 fs: 44100
+          segmentos: 189
+            bloques: 27
+                  f: [2049×1 double]
+                Pxx: [2049×1 double]
+      dbfs_sin_pond: -74.5886
+             dbfs_A: -80.5369
+    dbfs_A_ref_hoja: -77.5266
+            snr_dBA: 51.5266
+            eni_dBA: 42.4734
+    rms_tiempo_dbfs: -74.5559
+        parseval_dB: 0.0481
+
+>> 

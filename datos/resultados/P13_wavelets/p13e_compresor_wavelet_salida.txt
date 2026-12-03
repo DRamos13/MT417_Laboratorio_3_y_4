@@ -1,0 +1,60 @@
+PROBLEMA 13(e): compresor wavelet (umbral + cuantizacion uniforme + Rice), J = 5, N = 1024
+
+V1  flujo de bits real (cabecera + Rice) decodificado exacto, db2 y Haar: OK
+V2  tasa y SNR crecientes al achicar delta: OK
+
+transitorios
+  codec                    kbit/s      SNR   SNRseg      NMR    ceros
+  wavelet db2, d=2^-4         4.6    15.63     0.77    30.01      99%
+  wavelet db2, d=2^-5         6.7    20.07     1.11    24.92      99%
+  wavelet db2, d=2^-6         9.4    24.67     1.53    22.51      98%
+  wavelet db2, d=2^-7        12.8    29.37     2.06    22.17      97%
+  wavelet db2, d=2^-8        17.0    34.15     2.65    19.91      96%
+  wavelet db2, d=2^-9        22.5    38.87     3.33    18.85      95%
+  wavelet db2, d=2^-10       29.9    43.36     4.22    16.98      93%
+  wavelet db2, d=2^-11       39.5    47.71     6.14    15.74      90%
+  wavelet haar, d=2^-4        4.9    15.31     0.81    19.67      99%
+  wavelet haar, d=2^-5        7.3    19.58     1.10    23.67      99%
+  wavelet haar, d=2^-6       10.3    24.18     1.50    24.81      98%
+  wavelet haar, d=2^-7       13.9    28.88     2.01    23.43      97%
+  wavelet haar, d=2^-8       18.4    33.66     2.57    21.13      96%
+  wavelet haar, d=2^-9       24.5    38.34     3.21    18.70      94%
+  wavelet haar, d=2^-10      32.4    42.93     4.05    16.84      92%
+  wavelet haar, d=2^-11      43.0    47.37     5.86    15.57      89%
+  MP3 propio 64              64.0    11.68    10.14     3.70
+  MP3 propio 96              96.0    19.94    18.29    -2.86
+  MP3 propio 128            128.0    25.37    23.68    -5.97
+  MP3 propio 192            192.0    34.17    31.26   -11.44
+  IMA ADPCM                 179.4    23.08    16.69     6.59
+
+  A 128 kbit/s (interpolado): wavelet db2 SNR NaN dB, NMR NaN dB | MP3 propio SNR 25.4 dB, NMR -6.0 dB
+  A la tasa de ADPCM (179 kbit/s): wavelet db2 SNR NaN dB, NMR NaN dB | ADPCM SNR 23.1 dB, NMR 6.6 dB
+
+musica_densa
+  codec                    kbit/s      SNR   SNRseg      NMR    ceros
+  wavelet db2, d=2^-4        92.1    21.35    20.50    10.28      70%
+  wavelet db2, d=2^-5       127.1    26.79    25.85     6.67      54%
+  wavelet db2, d=2^-6       170.6    33.12    31.83     2.23      36%
+  wavelet db2, d=2^-7       215.9    39.79    34.77    -2.53      22%
+  wavelet db2, d=2^-8       260.5    46.43    34.97    -7.91      12%
+  wavelet db2, d=2^-9       304.7    52.96    35.00   -13.95       7%
+  wavelet db2, d=2^-10      348.9    59.32    35.00   -20.74       3%
+  wavelet db2, d=2^-11      393.0    65.52    35.00   -27.36       2%
+  wavelet haar, d=2^-4      101.8    20.46    19.51    13.53      63%
+  wavelet haar, d=2^-5      146.1    26.70    25.70     8.80      42%
+  wavelet haar, d=2^-6      193.0    33.47    32.12     3.78      25%
+  wavelet haar, d=2^-7      238.1    40.26    34.76    -2.23      14%
+  wavelet haar, d=2^-8      282.3    46.85    34.97    -8.58       7%
+  wavelet haar, d=2^-9      326.5    53.26    35.00   -15.04       4%
+  wavelet haar, d=2^-10     370.6    59.49    35.00   -21.53       2%
+  wavelet haar, d=2^-11     414.7    65.62    35.00   -27.84       1%
+  MP3 propio 64              64.0    14.44    15.68    -0.26
+  MP3 propio 96              96.0    24.04    25.12    -5.59
+  MP3 propio 128            128.0    29.74    30.60    -9.23
+  MP3 propio 192            192.0    37.85    34.80   -16.36
+  IMA ADPCM                 179.1    30.37    31.31    -1.11
+
+  A 128 kbit/s (interpolado): wavelet db2 SNR 26.9 dB, NMR 6.6 dB | MP3 propio SNR 29.7 dB, NMR -9.2 dB
+  A la tasa de ADPCM (179 kbit/s): wavelet db2 SNR 34.4 dB, NMR 1.3 dB | ADPCM SNR 30.4 dB, NMR -1.1 dB
+
+Guardado: datos/p13e_tasa_distorsion.png, p13e_resultados.mat

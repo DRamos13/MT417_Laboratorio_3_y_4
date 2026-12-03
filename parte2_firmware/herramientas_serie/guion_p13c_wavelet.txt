@@ -1,0 +1,14 @@
+nota P13(c) Energia por nivel wavelet en tiempo real durante la cancion (CANC128.mp3), db2 y haar | EQ y filtro apagados | 29/11/2026
+> eq off
+> filtro ninguno
+> reproducir CANC128.mp3
+espera 5
+> wavelet on db2
+espera 25
+> wavelet on haar
+espera 25
+> wavelet off
+espera 2
+> parar
+espera 3
+espera 2

@@ -1,0 +1,9 @@
+magnitud,valor,unidad
+ruido_sin_ponderar_ref_pico,-74.589,dBFS
+ruido_A_ref_pico,-80.537,dBFS
+ruido_A_ref_hoja,-77.527,dBFS
+SNR_medida,51.527,dBA
+ENI_medido,42.473,dBA SPL
+ruido_hoja,-87,dBFS(A)
+SNR_hoja,61,dBA
+ENI_hoja,33,dBA SPL

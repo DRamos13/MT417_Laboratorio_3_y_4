@@ -1,0 +1,12 @@
+15:#include "dsps_biquad_platform.h"
+18:// This is bi quad filter form II for ESP32 processor.
+61:	neg.s  f5, f3   // -a[1]
+62:	neg.s  f6, f4   // -a[2]
+68:	loopnez a4, .loop_bq_end_m_ae32
+69:		madd.s  f9, f7, f5   // f9 += -a1*w0
+70:		mul.s   f10, f1, f7  // f10 = b1*w0
+71:		madd.s  f9, f8, f6   // f9 += -a2*w1
+72:		madd.s  f10, f9, f0  // f10 += b0*d0
+73:		madd.s  f10, f2, f8  // f10+= b2*w1, f10 - result
+74:		mov.s   f8, f7       // w1 = w0
+75:		mov.s   f7, f9       // w0 = d0

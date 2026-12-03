@@ -1,0 +1,5 @@
+Prueba de comunicacion del script con el ESP32
+> estado
+fs = 44100 Hz | modo = monitorear | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ off [+0.0 +0.0 +0.0] dB, g_comp +0.0 dB | pots off | limitador on (0) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99964 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 0/16384 B
+microSD montada | DAC off | wavelet off
