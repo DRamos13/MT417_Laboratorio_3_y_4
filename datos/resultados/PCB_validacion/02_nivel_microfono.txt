@@ -1,0 +1,26 @@
+Validacion PCB - 03/12/2026 - comando "nivel" (biblioteca; voz y silencio sin distancia controlada)
+Nota: no es comparable con P7 (-57 dBFS voz a 16,5 cm / -76 dBFS silencio en la habitacion): ambiente y distancia distintos.
+
+entrada RMS  -29.2 dBFS pico  -18.7 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -31.1 dBFS pico  -20.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.3 dBFS pico  -33.0 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -52.8 dBFS pico  -28.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -46.5 dBFS pico  -13.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -48.1 dBFS pico  -29.1 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -50.4 dBFS pico  -30.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -52.7 dBFS pico  -33.6 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.1 dBFS pico  -25.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -50.1 dBFS pico  -29.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.6 dBFS pico  -35.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.4 dBFS pico  -34.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.5 dBFS pico  -33.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -47.8 dBFS pico  -28.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -47.3 dBFS pico  -33.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -47.6 dBFS pico  -26.2 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -44.9 dBFS pico  -22.8 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -46.0 dBFS pico  -15.5 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -44.7 dBFS pico  -19.9 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -49.1 dBFS pico  -37.3 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -47.7 dBFS pico  -34.4 | salida RMS -200.0 dBFS pico -200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -53.0 dBFS pico  -40.5 | sali-200.0 | DSP 31.5 ciclos/muestra
+nivel: entrada RMS  -54.7 dBFS

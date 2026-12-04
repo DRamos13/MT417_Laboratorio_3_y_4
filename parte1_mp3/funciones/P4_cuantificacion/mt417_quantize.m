@@ -22,7 +22,6 @@ function ix = mt417_quantize(xr, paso, block_type, mixed, subblock_gain, cfg)
 %   usa ese signo (-8). El quantize() de dist10 usa +8 (hallazgo X): es una inconsistencia
 %   latente, porque dist10 siempre deja subblock_gain = 0. cfg.signo_sbg = +8 la reproduce.
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 3 || isempty(block_type), block_type = 0; end
 if nargin < 4 || isempty(mixed), mixed = 0; end
 if nargin < 5 || isempty(subblock_gain), subblock_gain = [0 0 0]; end

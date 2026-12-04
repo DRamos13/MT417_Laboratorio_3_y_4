@@ -23,7 +23,6 @@ function R = mt417_cargar_ref_loop(rutaDatos)
 %     xmin_l (21 x 1), xmin_s (12 x 3) ANTES del lazo, ix (576 x 1, MAGNITUD |ix| como quantize() de dist10; el signo no se guarda)
 %   OJO: alineacion de dist10 (el tipo de bloque llega un granulo tarde, ver
 %   P2-6) y count1 en el orden de dist10 (hallazgo R). Compatible con R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 
 %% Lineas G y F
 txt = fileread(fullfile(rutaDatos, 'p4_loop_dist10_ref.txt'));

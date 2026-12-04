@@ -11,7 +11,7 @@ function main_parte1(problemas)
 %
 % No se ejecutan:
 %   p0_preparacion        crea las senales de prueba (las senales ya estan en datos/audio)
-%   p6d_escucha_prueba    es interactiva: se corre una vez por oyente, p6d_escucha_prueba('Nombre')
+%   p6d_escucha_gui       es interactiva: se corre una vez por oyente, p6d_escucha_gui('Nombre')
 % p5c_interoperabilidad necesita ffmpeg en el PATH; si no lo encuentra, avisa y sigue.
 
 if nargin < 1, problemas = 1:6; end

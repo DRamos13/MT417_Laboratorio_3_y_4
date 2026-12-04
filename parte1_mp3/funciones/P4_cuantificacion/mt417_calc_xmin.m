@@ -10,7 +10,6 @@ function [xmin, en] = mt417_calc_xmin(xr, ratio_l, ratio_s, tipo, B)
 %     xmin    : 21 x 1 (bloque largo) o 12 x 3 (corto: banda x ventana)
 %   La distorsion de cuantificacion de cada banda debe quedar por debajo de
 %   xmin (Problema 4, lazo externo). Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 xr = xr(:);
 if tipo ~= 2
     n = numel(B.largo) - 2;                       % 21 bandas

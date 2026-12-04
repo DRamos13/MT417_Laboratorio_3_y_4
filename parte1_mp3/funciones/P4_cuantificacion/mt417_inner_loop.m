@@ -11,7 +11,6 @@ function [paso, ix, gi, nq] = mt417_inner_loop(xr, max_bits, paso0, block_type, 
 %   Algoritmo (inner_loop, loop.c): paso = paso0 - 1; repetir { repetir { paso++; cuantificar }
 %   mientras max(ix) > 8205; contar bits } mientras bits > max_bits. Solo SUBE el paso.
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 7, cfg = struct(); end
 if ~isfield(cfg, 'tope_ix'), cfg.tope_ix = 8191 + 14; end
 assert(max_bits >= 0, 'mt417_inner_loop: max_bits negativo');

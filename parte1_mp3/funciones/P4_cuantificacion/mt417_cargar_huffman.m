@@ -19,7 +19,6 @@ function H = mt417_cargar_huffman(rutaDatos, archivo)
 %   Las tablas se extraen AUTOMATICAMENTE de dist10 (lsf/encoder/tables/huffcode)
 %   con herramientas/extraer_huffman_iso.py, cotejadas con shine (0 diferencias);
 %   ver datos/fuentes_huffman.txt. Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 2, archivo = 'huffman_iso.txt'; end
 ruta = fullfile(rutaDatos, archivo);
 fid = fopen(ruta, 'r');

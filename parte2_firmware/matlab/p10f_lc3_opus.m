@@ -10,7 +10,7 @@
 %   * Si en datos/p10f/ hay WAV decodificados con nombre <senal>_<codec>_<kbps>.wav (p. ej.
 %     musica_densa_lc3esp_128.wav, que sale del comando 'lc3' del firmware sistema), se miden aqui, se alinean
 %     con mt417_retardo y se agregan a datos/p10f_lc3_opus.csv.
-%   * Si no, se usan los valores de datos/p10f_lc3_opus.csv, que Claude calculo en la PC (1/11/2026) con
+%   * Si no, se usan los valores de datos/p10f_lc3_opus.csv, que se calcularon en la PC (1/11/2026) con
 %     liblc3 (Google, la implementacion de referencia; 44.1 kHz como 48 kHz con tramas de 10.88 ms) y libopus
 %     1.x via ffmpeg (CBR, 'application audio', decodificado a 48 kHz y llevado a 44.1 kHz).
 % Genera datos/p10f_tasa_distorsion.png: la figura de la discusion integradora (Seccion 7 del enunciado).

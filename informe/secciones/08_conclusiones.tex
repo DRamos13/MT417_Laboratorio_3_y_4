@@ -1,6 +1,36 @@
 \section{Conclusiones}
 \label{sec:conclusiones}
-% Numeradas, cada una respaldada por un resultado del informe (citar la figura o tabla).
+% Numeradas, cada una respaldada por un resultado del informe.
 \begin{enumerate}
-  \item \pendiente{}
+  \item El codificador MPEG-1 Layer III propio produce flujos válidos. El decodificador propio y ffmpeg los
+        decodifican sin errores, y cada bloque coincide con dist10 en 31 de 31 gránulos de prueba
+        (\S\ref{sec:p1_metodo}, \S\ref{sec:p5}).
+  \item En un códec perceptual, la SNR no predice la calidad. El MP3 propio tiene NMR negativa desde
+        \SI{96}{kbit/s} aunque la SNR de las castañuelas no llega a \SI{20}{dB} (P6(b)). En la curva común,
+        el compresor wavelet tiene la mayor SNR y la peor NMR (Fig.~\ref{fig:rd}).
+  \item La NMR tampoco basta como juez de calidad. El ancla de \SI{3.5}{kHz} y el códec a \SI{64}{kbit/s}
+        tienen NMR parecida, pero en la prueba de escucha indicativa los oyentes les dieron 17 y 82 puntos
+        (P6(d), Tabla~\ref{tab:p6d}).
+  \item A igual NMR, la codificación perceptual ahorra en torno a un 30\,\% de tasa frente a la de forma de
+        onda: el MP3 a \SI{128}{kbit/s} y ADPCM a \SI{179}{kbit/s} dan \SI{-7.5}{dB} y \SI{-7.4}{dB} sobre
+        la misma voz (Fig.~\ref{fig:rd}).
+  \item Decodificar MP3 en el ESP32 es viable en tiempo real: Helix usa \SI{3.9}{ms} de cada trama de
+        \SI{26.1}{ms}, sin subdesbordes, en una canción completa a 128 y a \SI{320}{kbit/s}
+        (Tabla~\ref{tab:p11c}). Codificar no lo es, porque el modelo psicoacústico y los lazos son el
+        81\,\% del codificador (P6(f)).
+  \item En coma flotante, la forma de realización importa menos que la descomposición en secciones de segundo
+        orden: un Butterworth de orden 8 en forma directa con coeficientes de precisión simple es inestable
+        (radio 1.19) y en cascada no lo es (P8(b)).
+  \item El ecualizador de tres biquads cuesta el 1.07\,\% de un núcleo (Tabla~\ref{tab:p8e}). Su respuesta
+        medida en el ESP32 coincide con la teórica con errores menores que \SI{0.07}{dB}
+        (Fig.~\ref{fig:p8p9}b), y la conmutación de bancos elimina los clics al girar los potenciómetros (P9(e)).
+  \item IMA ADPCM comprime exactamente 3.945:1 con un costo de 84 y 44 ciclos por muestra, y el ESP32
+        produce el mismo flujo, bit a bit, que la referencia en la PC (P10(c)--(d)).
+  \item El sistema integrado funcionó \SI{30}{min} sin reinicios, subdesbordes ni pérdidas después de
+        corregir un fallo de memoria. El recurso escaso del ESP32 sin PSRAM es la memoria, no la CPU: el
+        núcleo de audio no pasa del 16\,\% en ningún modo (P12(c)--(d)).
+  \item La DWT db2 de cinco niveles por lifting cuesta el 4.5\,\% de un núcleo, ida y vuelta, a
+        \SI{44.1}{kHz} y reconstruye con la precisión de \texttt{float} (P13(b)). Para eliminar ruido de
+        audio, el umbral universal de Donoho es demasiado conservador: con $0.3\lambda_u$ la SNR mejora
+        \SI{4.1}{dB} en lugar de empeorar (P13(d)).
 \end{enumerate}

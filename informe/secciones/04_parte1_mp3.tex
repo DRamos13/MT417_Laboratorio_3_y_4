@@ -7,7 +7,7 @@
 \subsection{Metodología}
 \label{sec:p1_metodo}
 El codificador sigue la Figura~1 del enunciado. Cada bloque es una función propia en
-\texttt{parte1\_mp3/funciones/} (Apéndice~\ref{ap:codigo}) y el script \texttt{main\_parte1.m} regenera
+la carpeta \texttt{funciones} de \texttt{parte1\_mp3} (Apéndice~\ref{ap:codigo}) y el script \texttt{main\_parte1.m} regenera
 todas las figuras y tablas a partir de \texttt{/datos} (40 scripts, \SI{5.2}{min}). La validación se apoya en
 tres niveles:
 \begin{enumerate}
@@ -114,8 +114,9 @@ sinusoide que no cae en el centro de una línea no se predice bien con ese salto
 consecutivas, el mismo tono da $c=10^{-4}$. Así, el modelo de la norma clasifica ese tono como ruido.
 
 \paragraph{(c) Tonalidad y SNR exigida.}
-Al agrupar por partición y dispersar, $c_{tb}/e_{cb}=\sum_k s(b,k)\,e_k c_k\big/\sum_k s(b,k)\,e_k$: un
-promedio de $c$ con pesos $s(b,k)e_k$, es decir, una impredictibilidad media ponderada por la energía que
+Al agrupar por partición y dispersar,
+\[ \frac{c_{tb}}{e_{cb}}=\frac{\sum_k s(b,k)\,e_k c_k}{\sum_k s(b,k)\,e_k}, \]
+un promedio de $c$ con pesos $s(b,k)e_k$, es decir, una impredictibilidad media ponderada por la energía que
 llega a la partición $b$. Con $t_b=1$ la SNR exigida es \SI{29}{dB} y con $t_b=0$, \SI{6}{dB}: un tono es mal
 enmascarador del ruido (el ruido debe estar \SI{29}{dB} por debajo), mientras que el ruido enmascara
 eficazmente a un tono (basta \SI{6}{dB}). Es la asimetría medida por Hellman \cite{hellman1972}. Por el
@@ -436,17 +437,53 @@ de $t=\SI{2.17}{s}$; música, \SI{5}{s}) y seis condiciones por fragmento: refer
 debajo de la original), códec propio y LAME a 64 y \SI{128}{kbit/s}, todas alineadas, al mismo nivel y en
 orden aleatorio por oyente. El criterio de descarte es el de la norma: se excluye al oyente que puntúa la
 referencia oculta por debajo de 90 en más del 15\,\% de los ítems.
-\textbf{Limitación:} no se obtuvieron los cinco oyentes válidos que pide el enunciado. Las cinco corridas
-registradas no superan el criterio de descarte (la referencia oculta recibió en promedio 57 y el ancla 59.5,
-cuando lo esperado es $\approx100$ y un valor bajo), de modo que no se reportan puntajes subjetivos; esas
-corridas se conservan en \texttt{datos/resultados/P6\_calidad/escucha/descartados/}. La prueba queda lista
-para repetirse (\texttt{p6d\_escucha\_gui}).
+Se aplicó la versión corta de la prueba (fragmento de música; referencia oculta, ancla y códec propio a 64 y
+\SI{128}{kbit/s}) a cinco oyentes con audífonos. La Fig.~\ref{fig:p6d} y la Tabla~\ref{tab:p6d} muestran la
+media y el intervalo de confianza del 95\,\% (t de Student, 4 grados de libertad).
 
-Se probó además si la NMR podía anticipar el resultado (Tabla en \texttt{p6d\_nmr\_estimulos}): no puede. En
+\begin{table}[htbp]
+  \centering
+  \caption{P6(d): puntajes MUSHRA de la prueba corta (música, 5 oyentes, sin filtrar; resultado indicativo).}
+  \label{tab:p6d}
+  \begin{tabular}{lcccc}
+    \hline
+    Condición & Ref.\ oculta & Ancla \SI{3.5}{kHz} & Propio 64 & Propio 128 \\
+    \hline
+    Media $\pm$ IC 95\,\% & $85.0\pm3.6$ & $17.0\pm3.2$ & $82.2\pm8.9$ & $84.8\pm7.1$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{P6_calidad/p6d_mushra_corta.png}
+  \caption{P6(d): media e IC 95\,\% de cada condición en la prueba corta.}
+  \label{fig:p6d}
+\end{figure}
+
+\textbf{Limitación:} ningún oyente cumple el criterio estricto de la norma, pues todos puntuaron la referencia
+oculta entre 82 y 89 (por debajo de 90). Por eso los puntajes se reportan sin filtrar y el resultado es
+\emph{indicativo}, no una prueba MUSHRA válida. Una primera ronda, con la referencia oculta en 57 en
+promedio y el ancla por encima de ella, se descartó por completo y se conserva en
+\texttt{datos/resultados/P6\_calidad/escucha/descartados/}. La versión completa, con LAME y las castañuelas,
+no se aplicó.
+
+Aun así, los datos son coherentes. El ancla se distingue claramente (17 frente a 82--85, con intervalos que
+no se solapan). En cambio, la referencia y el códec a 64 y \SI{128}{kbit/s} no se distinguen entre sí: sus
+intervalos se solapan por completo. Eso concuerda con la NMR de la música, que es negativa en ambas tasas
+(\SI{-0.3}{dB} a 64 y \SI{-9.2}{dB} a \SI{128}{kbit/s}). La mayor dispersión a \SI{64}{kbit/s}
+($\pm8.9$) sugiere que algunos oyentes sí percibieron el corte de banda a \SI{15.5}{kHz}, pero con cinco
+oyentes la diferencia no es significativa. Que la referencia oculta no llegue a 100 indica oyentes poco
+entrenados o inseguros al usar el extremo de la escala, lo que también comprime las diferencias entre
+condiciones.
+
+Se probó además si la NMR podía anticipar el resultado de los estímulos (\texttt{p6d\_nmr\_estimulos}). En
 las castañuelas la NMR media del ancla es de \SI{+3.2}{dB}, la misma que la del códec propio a
 \SI{64}{kbit/s} (\SI{+3.5}{dB}), aunque el ancla elimina por diseño todo lo que está sobre \SI{3.5}{kHz}. La
 NMR mide el ruido \emph{agregado} frente a la máscara; cuando se \emph{borra} una banda ruidosa, el ``ruido''
-de esa banda es la propia señal y su NMR es solo su SMR, unos \SI{6}{dB} para contenido ruidoso. Es otro
+de esa banda es la propia señal y su NMR es solo su SMR, unos \SI{6}{dB} para contenido ruidoso. En la
+música pasa lo mismo: el ancla (\SI{+2.7}{dB}) y el códec a \SI{64}{kbit/s} (\SI{+0.2}{dB}) difieren poco en
+NMR, pero los oyentes les dieron 17 y 82. Es otro
 argumento, junto con el de (b), de que las métricas objetivas simples no reemplazan a la escucha. PEAQ
 \cite{thiede2000peaq}, que modela también la pérdida de ancho de banda, no se implementó (es optativo).
 
@@ -459,7 +496,7 @@ filtra paso bajo a unos \SIrange{19}{19.6}{kHz} desde \SI{96}{kbit/s} para gasta
 audible; usa \texttt{scfsi} (8--40\,\% de las tramas), \texttt{scalefac\_scale} (11--35\,\% de los gránulos)
 y preflag (21--38\,\%); y usa su propio modelo psicoacústico. La NMR se mide aquí con el modelo propio, el
 mismo que guía al códec propio, de modo que esa métrica lo favorece: la comparación justa sería la prueba de
-escucha, que no pudo completarse (inciso d). Con los datos disponibles no se puede afirmar que el códec
+escucha completa, que no se aplicó (inciso d). Con los datos disponibles no se puede afirmar que el códec
 propio suene mejor que LAME. Con el tono puro, la SNR de LAME queda fija en \SIrange{26}{30.5}{dB} en todas las tasas; no se
 determinó si se debe a ruido de codificación o a una diferencia de nivel o de fase.
 

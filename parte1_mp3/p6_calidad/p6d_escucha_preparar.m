@@ -58,5 +58,5 @@ end
 save(fullfile(rutaE, 'estimulos.mat'), 'E', 'condiciones', 'FS');
 fprintf('\nV1  Ancla sin agudos: OK.   V2  Referencia oculta = original: OK\n');
 fprintf('Guardado en datos/resultados/P6_calidad/escucha/: estimulos.mat y 12 WAV\n');
-fprintf('Siguiente: cada oyente, con audifonos, ejecuta  p6d_escucha_prueba(''Nombre'');  luego p6d_escucha_analisis\n');
+fprintf('Siguiente: cada oyente, con audifonos, ejecuta  p6d_escucha_gui(''Nombre'');  luego p6d_escucha_analisis\n');
 fprintf('P6(d) preparacion COMPLETADA\n');

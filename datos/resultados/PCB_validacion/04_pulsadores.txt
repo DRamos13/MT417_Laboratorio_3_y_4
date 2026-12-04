@@ -1,0 +1,31 @@
+Validacion PCB - 03/12/2026 - pulsadores (serigrafia de la placa: MODO, EQ, FILTRO)
+Correspondencia: MODO = GPIO4 (MODO) | EQ = GPIO14 (ACCION) | FILTRO = GPIO0 (SELECCION)
+
+--- Prueba 1 (en modo grabar) ---
+> pots off
+Potenciometros desactivados
+[boton MODO] modo: grabar
+Modo GRABAR (IMA ADPCM): ACCION = grabar/parar, SELECCION = cambiar formato
+[boton ACCION] grabar
+#GRABAR ADPC0004.WAV | IMA ADPCM 4 bits 44100 Hz mono | fuente: microfono (tras el HPF) | hasta 'parar' (escribir 'parar' para terminar antes)
+> estado}
+Comando desconocido: 'estado}'. Escribir 'ayuda'.
+grabando: 10 s | escrituras 54, peor 10.0 ms | anillo max 512 B | perdidas 0
+> estado
+fs = 44100 Hz | modo = grabar | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ on [+3.0 -5.5 -5.0] dB, g_comp -3.0 dB | pots off | limitador on (114) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99112 B
+E/S: ocupada | reproduccion inactivo | grabacion activa | anillo rep 15872/16384 B
+microSD montada | DAC off | wavelet off
+
+--- Prueba 2 (los tres botones) ---
+> estadopots off
+Comando desconocido: 'estadopots'. Escribir 'ayuda'.
+> pots off
+Potenciometros desactivados
+[boton MODO] modo: monitorear
+Modo MONITOREAR: microfono -> filtro -> EQ -> parlante (ganancia 0.0 dB). ACCION = EQ, SELECCION = filtro
+[boton ACCION] ecualizador desactivado
+[boton SELECCION] filtro: pasabajo (paso-bajo Butterworth 2do orden, 4 kHz)
+> estado
+fs = 44100 Hz | modo = monitorear | salida = monitor | ranura = 0 | hpf = 20.0 Hz | filtro = pasabajo | EQ off [+3.0 -5.5 -5.0] dB, g_comp -3.0 dB | pots off | limitador on (114) | saturadas = 0 | DSP 116.7 ciclos/muestra | RAM libre = 99344 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 15872/16384 B
+microSD montada | DAC off | wavelet off

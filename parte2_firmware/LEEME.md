@@ -1,10 +1,8 @@
 # MT417 Laboratorio 3-4 — Parte II: sistema embebido de audio con ESP32
 
-Responsable de la Parte II: **Illari Zárate**. Actualizado: 03/12/2026.
+Responsable de la Parte II: **Illari Zárate**. Actualizado: 04/12/2026.
 
-**Origen del código.** El firmware (`sistema/`), los componentes (`componentes/`) y la mayoría de los scripts de
-`matlab/` parten del código de **G. Taipe (otro grupo)**, reutilizado **con autorización del docente (prof. Joo)**.
-**Todas las mediciones y evidencias de `datos/resultados/P07_*` a `P13_*` se hicieron con nuestro propio montaje.**
+**Mediciones.** Todas las mediciones y evidencias de `datos/resultados/P07_*` a `P13_*` y `PCB_validacion` se hicieron con nuestro propio montaje.
 
 ## Hardware
 ESP32-WROOM-32 (38 pines, sin PSRAM) · micrófono INMP441 (I2S, GPIO32/33/35, L/R a GND) · amplificador MAX98357A
@@ -25,6 +23,10 @@ desacoplo: 1000 µF + 100 nF en el MAX98357A, 100 nF en INMP441 y microSD.
 2. `sistema/main/main.c`, `estres_etapa()` etapa 3: `ram_liberar()` antes de reproducir; sin él, el búfer de "grabar en RAM" (67 kB) dejaba sin memoria al decodificador MP3 en la prueba de estrés.
 3. `sistema/main/lc3_prueba.c`: benchmark LC3 reducido a 20 tramas por falta de memoria sin PSRAM.
 4. `matlab/p13c_bandas_niveles.m`: promedio con `omitnan` (tramas en silencio digital daban NaN).
+5. Pantalla OLED SSD1306 de 128×64 por I2C (GPIO21/22): `sistema/main/oled.c` y `oled.h` nuevos, `tarea_oled` en `main.c` (prioridad 2, núcleo 0, solo lee el estado) y sus parámetros en `config_sistema.h`. Si la pantalla no responde, la tarea termina y el sistema sigue igual.
+
+## Montaje final en PCB
+PCB revisión D, diseñada y soldada por el grupo. Validación (03–04/12/2026) en `datos/resultados/PCB_validacion/`: registros del monitor serie `01`–`07`, fotos y `RESUMEN_validacion_PCB.md`.
 
 ## Compilar y cargar
 ```

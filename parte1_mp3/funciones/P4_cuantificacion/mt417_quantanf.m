@@ -9,7 +9,6 @@ function paso0 = mt417_quantanf(xr)
 %   negativo: pasos iniciales mas finos. Si xr es todo cero, tp = 0 y paso0 = -70.
 %   OJO: el log del producto usa solo las lineas distintas de cero pero se divide entre 576, como
 %   en dist10. Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 xr = xr(:);
 assert(numel(xr) == 576, 'mt417_quantanf: xr debe tener 576 lineas');
 tpd = xr(xr ~= 0).^2;

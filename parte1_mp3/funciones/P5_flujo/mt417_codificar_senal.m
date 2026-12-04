@@ -20,7 +20,6 @@ function E = mt417_codificar_senal(Z, kbps, H, B, cfg)
 %     n_outer, n_inner, n_bin, main_data_begin (por granulo, de su trama), resvDrain (por trama),
 %     parada (3 x G: sin_exceso, todas_amplificadas, limite_scalefac), xr (576 x G, escala norma)
 %   Compatible con MATLAB R2021a.
-% Origen: P5 del grupo (W. G. Taipe), validado contra dist10; adaptado por Daniel Ramos a su cadena (P1-P3).
 if nargin < 5, cfg = struct(); end
 if ~isfield(cfg, 'orden_count1'), cfg.orden_count1 = 'iso'; end
 if ~isfield(cfg, 'reserva'),      cfg.reserva = true; end

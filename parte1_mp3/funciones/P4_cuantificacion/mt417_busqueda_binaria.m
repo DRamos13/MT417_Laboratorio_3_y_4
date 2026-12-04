@@ -10,7 +10,6 @@ function [paso, n, traza] = mt417_busqueda_binaria(xr, deseado, inicio, block_ty
 %   hasta bits == deseado o |last - next| <= 1. Devuelve el ULTIMO paso probado, que puede quedar
 %   por encima del optimo (hallazgo U): el lazo interno solo sube.
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 7, cfg = struct(); end
 top = inicio; bot = 200; next = inicio; n = 0; traza = zeros(0, 3);
 while true

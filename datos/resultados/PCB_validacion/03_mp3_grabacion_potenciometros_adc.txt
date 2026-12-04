@@ -1,0 +1,517 @@
+> parar
+Parado
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 14.33 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 3870 us, peor 5543 us (21.2 % de la trama) | lectura microSD media 1249 us, peor 11393 us
+  CPU del nucleo 0 para decodificar: 19.6 % en promedio | tramas 556, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 105.8, peor 218.8 ciclos/muestra = 1.9 % de CPU (peor bloque 4.0 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> estado
+fs = 44100 Hz | modo = reproducir | salida = silencio | ranura = 0 | hpf = 20.0 Hz | filtro = ninguno | EQ off [+0.0 +0.0 +0.0] dB, g_comp +0.0 dB | pots off | limitador on (47) | saturadas = 0 | DSP 31.5 ciclos/muestra | RAM libre = 99636 B
+E/S: libre | reproduccion inactivo | grabacion no | anillo rep 15872/16384 B
+microSD montada | DAC off | wavelet off
+> grabar 5
+#GRABAR GRAB0009.WAV | PCM 16 bits 44100 Hz mono | fuente: microfono (tras el HPF) | duracion fija (escribir 'parar' para terminar antes)
+#GRAB_FIN GRAB0009.WAV | 5.00 s, 220500 muestras, 441000 B de audio | perdidas 0 muestras
+  escrituras de 4096 B en la microSD: 108, media 7.42 ms, peor 9.99 ms
+  histograma (ms): [0,0.5) 0 | [0.5,1) 0 | [1,2) 0 | [2,4) 0 | [4,8) 95 | [8,16) 13 | [16,32) 0 | [32,64) 0 | [64,128) 0 | [128,256) 0 | [256,512) 0 | >=512 0
+  anillo de entrada: ocupacion maxima 512 B = 5.8 ms de audio (capacidad 65535 B = 743 ms)
+  10(a): peor escritura 10.0 ms -> llegan 881 B mientras tanto; con margen x2 + un bloque de lectura: 8192 B (93 ms). Tasa en la tarjeta: 88.2 kB/s
+> ls
+#LISTA 18 archivos de audio en /sd
+   0  ADPC0001.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   1  ADPC0002.WAV                                224256 B  WAV IMA ADPCM 44100 Hz mono 10.0 s
+   2  ADPC0003.WAV                                447744 B  WAV IMA ADPCM 44100 Hz mono 20.0 s
+   3  CANC128.mp3                                3850691 B  MP3
+   4  CANC320.mp3                                9626678 B  MP3
+   5  ESTRES.WAV                                  146688 B  WAV IMA ADPCM 16000 Hz mono 18.0 s
+   6  GRAB0001.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   7  GRAB0002.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+   8  GRAB0003.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+   9  GRAB0004.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+  10  GRAB0005.WAV                               5292512 B  WAV PCM 16 44100 Hz mono 60.0 s
+  11  GRAB0006.WAV                                882512 B  WAV PCM 16 44100 Hz mono 10.0 s
+  12  GRAB0007.WAV                                160512 B  WAV PCM 16 16000 Hz mono 5.0 s
+  13  GRAB0008.WAV                                160512 B  WAV PCM 16 16000 Hz mono 5.0 s
+  14  GRAB0009.WAV                                441512 B  WAV PCM 16 44100 Hz mono 5.0 s
+  15  LC3_0001.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s
+  16  LC3_0002.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s
+  17  LC3_0003.WAV                                882752 B  WAV PCM 16 44100 Hz mono 10.0 s
+> reproducir 17
+#REP LC3_0003.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 10.00 s
+#REP_FIN LC3_0003.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 10.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5352 us, peor 7203 us (27.6 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.5 % en promedio | tramas 383, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 105.7, peor 118.4 ciclos/muestra = 1.9 % de CPU (peor bloque 2.2 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> reproducir GRAB0009.WAV
+#REP GRAB0009.WAV | WAV PCM 16 44100 Hz mono, 705 kbit/s, 5.00 s
+#REP_FIN GRAB0009.WAV | WAV PCM 16 44100 Hz 1 canal(es) | 705 kbit/s | 5.00 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 5325 us, peor 7015 us (26.9 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 20.4 % en promedio | tramas 192, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 105.6, peor 120.0 ciclos/muestra = 1.9 % de CPU (peor bloque 2.2 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> reproducir 3
+MP3: etiqueta ID3v2 de 34 B saltada
+#REP CANC128.mp3 | MP3 MPEG-1 capa 3, 128 kbit/s, 44100 Hz, estereo | Helix reservo 24932 B
+> eq on
+Ecualizador activado
+> pots on
+Potenciometros activados (y EQ activado)
+EQ: graves +12.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +11.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +10.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +9.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +8.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +9.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +8.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +8.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +7.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +7.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +6.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +5.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +4.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +3.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +0.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -0.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -1.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -2.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -3.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -4.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -5.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -7.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -8.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -9.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -10.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -10.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -9.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -8.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -6.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -5.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -4.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -3.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -1.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -0.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +3.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +4.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +6.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +7.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +8.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +9.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +10.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +10.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +9.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +8.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +7.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +6.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +4.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +3.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -1.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -3.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -5.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -7.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -8.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -9.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -10.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -11.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -10.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -9.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -8.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -7.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -5.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -4.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -2.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -1.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -1.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves -0.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +0.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.0 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -2.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -3.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -4.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -7.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -10.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -10.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -11.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -10.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -7.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -5.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -3.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -2.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +2.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +3.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +4.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +5.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +7.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +10.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +11.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +11.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +10.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +8.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +7.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +5.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +3.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +2.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +1.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios +0.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -2.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -4.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -5.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -7.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -8.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -9.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -10.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -11.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +1.5 dB | medios -11.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios -11.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios -10.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios -9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios -9.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -8.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -5.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -4.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -3.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -2.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -1.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +0.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +1.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +3.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +4.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +4.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +5.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +6.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +7.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +8.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +9.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +10.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +11.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +12.0 dB | agudos +11.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +2.5 dB | medios +11.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +10.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +9.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +8.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +7.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +5.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +4.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +3.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +2.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios +1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -0.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -1.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -1.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -2.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -2.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -3.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -4.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -5.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -5.5 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos +11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos +10.5 dB | max|H| = +10.50 dB -> g_comp = -10.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos +9.5 dB | max|H| = +9.50 dB -> g_comp = -9.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +9.5 dB | max|H| = +9.50 dB -> g_comp = -9.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +8.5 dB | max|H| = +8.50 dB -> g_comp = -8.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +7.5 dB | max|H| = +7.50 dB -> g_comp = -7.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +6.5 dB | max|H| = +6.50 dB -> g_comp = -6.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +5.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +4.5 dB | max|H| = +4.50 dB -> g_comp = -4.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +1.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -0.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -1.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -3.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -4.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -5.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -7.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -8.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -9.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -10.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -11.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -11.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -10.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -9.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -9.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -8.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -7.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -6.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -5.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -4.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -3.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -2.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -1.5 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -1.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos -0.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +1.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +2.0 dB | max|H| = +2.49 dB -> g_comp = -2.49 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +4.5 dB | max|H| = +4.50 dB -> g_comp = -4.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +5.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +6.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +7.0 dB | max|H| = +7.00 dB -> g_comp = -7.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +8.0 dB | max|H| = +8.00 dB -> g_comp = -8.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +8.5 dB | max|H| = +8.50 dB -> g_comp = -8.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +9.0 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +10.0 dB | max|H| = +10.00 dB -> g_comp = -10.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +11.0 dB | max|H| = +11.00 dB -> g_comp = -11.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +12.0 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +11.0 dB | max|H| = +11.00 dB -> g_comp = -11.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +10.0 dB | max|H| = +10.00 dB -> g_comp = -10.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +9.5 dB | max|H| = +9.50 dB -> g_comp = -9.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +9.0 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +8.0 dB | max|H| = +8.00 dB -> g_comp = -8.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +7.5 dB | max|H| = +7.50 dB -> g_comp = -7.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +6.5 dB | max|H| = +6.50 dB -> g_comp = -6.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +5.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +4.5 dB | max|H| = +4.50 dB -> g_comp = -4.50 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +4.0 dB | max|H| = +4.00 dB -> g_comp = -4.00 dB
+EQ: graves +2.5 dB | medios -7.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -7.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -8.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -9.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -10.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -11.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -11.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -10.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -10.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -9.0 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -8.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -7.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -6.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -5.5 dB | agudos +3.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +2.5 dB | medios -5.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.5 dB | medios -4.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.5 dB | medios -3.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.5 dB | medios -2.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +3.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +4.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +4.00 dB -> g_comp = -4.00 dB
+EQ: graves +4.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +4.50 dB -> g_comp = -4.50 dB
+EQ: graves +5.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +6.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +6.50 dB -> g_comp = -6.50 dB
+EQ: graves +7.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +7.50 dB -> g_comp = -7.50 dB
+EQ: graves +8.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +8.50 dB -> g_comp = -8.50 dB
+EQ: graves +9.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +9.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +9.50 dB -> g_comp = -9.50 dB
+EQ: graves +10.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +10.50 dB -> g_comp = -10.50 dB
+EQ: graves +11.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +11.00 dB -> g_comp = -11.00 dB
+EQ: graves +11.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +11.00 dB -> g_comp = -11.00 dB
+EQ: graves +10.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +10.50 dB -> g_comp = -10.50 dB
+EQ: graves +10.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +10.00 dB -> g_comp = -10.00 dB
+EQ: graves +9.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +9.00 dB -> g_comp = -9.00 dB
+EQ: graves +8.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +8.50 dB -> g_comp = -8.50 dB
+EQ: graves +8.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +8.00 dB -> g_comp = -8.00 dB
+EQ: graves +7.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +7.50 dB -> g_comp = -7.50 dB
+EQ: graves +7.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +7.00 dB -> g_comp = -7.00 dB
+EQ: graves +6.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +6.00 dB -> g_comp = -6.00 dB
+EQ: graves +5.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves +5.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +5.00 dB -> g_comp = -5.00 dB
+EQ: graves +4.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +4.50 dB -> g_comp = -4.50 dB
+EQ: graves +4.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +4.00 dB -> g_comp = -4.00 dB
+EQ: graves +3.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves +3.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.5 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -2.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -2.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -3.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -4.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -5.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -5.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -6.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -6.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -7.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -7.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -8.0 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +3.0 dB | max|H| = +3.00 dB -> g_comp = -3.00 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +2.0 dB | max|H| = +2.00 dB -> g_comp = -2.00 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +1.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +1.0 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +0.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -0.0 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -0.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -1.0 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -1.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -1.0 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -0.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +0.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +1.0 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +1.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +2.0 dB | max|H| = +2.00 dB -> g_comp = -2.00 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+> adc
+ADC1 (atenuacion 12 dB): raw de 12 bits y mV calibrados. Gira cada potenciometro.
+adc: GPIO34 raw 1996 = 1730 mV | GPIO36 raw  526 =  560 mV | GPIO39 raw 2167 = 1866 mV
+adc: GPIO34 raw 2031 = 1757 mV | GPIO36 raw  482 =  525 mV | GPIO39 raw 2143 = 1846 mV
+adc: GPIO34 raw 2044 = 1768 mV | GPIO36 raw  493 =  534 mV | GPIO39 raw 2151 = 1853 mV
+adc: GPIO34 raw 2032 = 1758 mV | GPIO36 raw  481 =  525 mV | GPIO39 raw 2142 = 1846 mV
+adc: GPIO34 raw 1989 = 1724 mV | GPIO36 raw  511 =  548 mV | GPIO39 raw 2169 = 1867 mV
+adc: GPIO34 raw 2060 = 1780 mV | GPIO36 raw  501 =  540 mV | GPIO39 raw 2178 = 1874 mV
+adc: GPIO34 raw 2023 = 1751 mV | GPIO36 raw  532 =  565 mV | GPIO39 raw 2179 = 1875 mV
+adc: GPIO34 raw 2048 = 1771 mV | GPIO36 raw  483 =  526 mV | GPIO39 raw 2167 = 1866 mV
+adc: GPIO34 raw 2026 = 1753 mV | GPIO36 raw  510 =  548 mV | GPIO39 raw 2164 = 1863 mV
+adc: GPIO34 raw 2013 = 1743 mV | GPIO36 raw  506 =  544 mV | GPIO39 raw 2161 = 1861 mV
+adc: GPIO34 raw 2041 = 1765 mV | GPIO36 raw  512 =  549 mV | GPIO39 raw 2161 = 1861 mV
+adc: GPIO34 raw 2028 = 1755 mV | GPIO36 raw  528 =  562 mV | GPIO39 raw 2156 = 1857 mV
+adc: GPIO34 raw 2033 = 1759 mV | GPIO36 raw  478 =  522 mV | GPIO39 raw 2145 = 1848 mV
+adc: GPIO34 raw 2004 = 1736 mV | GPIO36 raw  519 =  555 mV | GPIO39 raw 2173 = 1870 mV
+adc: GPIO34 raw 1499 = 1334 mV | GPIO36 raw  496 =  537 mV | GPIO39 raw 2150 = 1852 mV
+adc: GPIO34 raw 1420 = 1271 mV | GPIO36 raw  479 =  523 mV | GPIO39 raw 2152 = 1854 mV
+adc: GPIO34 raw 1440 = 1287 mV | GPIO36 raw  478 =  522 mV | GPIO39 raw 2162 = 1862 mV
+adc: GPIO34 raw 1408 = 1262 mV | GPIO36 raw  628 =  641 mV | GPIO39 raw 2138 = 1843 mV
+adc: GPIO34 raw 1418 = 1270 mV | GPIO36 raw  848 =  816 mV | GPIO39 raw 2166 = 1865 mV
+adc: GPIO34 raw 1436 = 1284 mV | GPIO36 raw  796 =  775 mV | GPIO39 raw 2161 = 1861 mV
+EQ: graves +1.0 dB | medios -7.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +0.0 dB | medios -6.0 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +0.0 dB | medios -4.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves -1.0 dB | medios -3.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves -1.0 dB | medios -1.5 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves -1.5 dB | medios +0.0 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves -1.5 dB | medios +2.0 dB | agudos +2.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves -1.5 dB | medios +3.5 dB | agudos +2.5 dB | max|H| = +3.50 dB -> g_comp = -3.50 dB
+EQ: graves -1.5 dB | medios +5.5 dB | agudos +2.5 dB | max|H| = +5.50 dB -> g_comp = -5.50 dB
+EQ: graves -2.0 dB | medios +7.5 dB | agudos +2.5 dB | max|H| = +7.49 dB -> g_comp = -7.49 dB
+EQ: graves -2.0 dB | medios +9.0 dB | agudos +2.5 dB | max|H| = +8.99 dB -> g_comp = -8.99 dB
+EQ: graves -2.0 dB | medios +10.0 dB | agudos +2.5 dB | max|H| = +9.99 dB -> g_comp = -9.99 dB
+EQ: graves -2.0 dB | medios +11.0 dB | agudos +2.5 dB | max|H| = +10.99 dB -> g_comp = -10.99 dB
+EQ: graves -2.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +11.99 dB -> g_comp = -11.99 dB
+EQ: graves -1.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +11.99 dB -> g_comp = -11.99 dB
+EQ: graves +0.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +11.99 dB -> g_comp = -11.99 dB
+EQ: graves +1.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +11.99 dB -> g_comp = -11.99 dB
+EQ: graves +2.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +2.5 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +3.5 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +5.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +6.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.00 dB -> g_comp = -12.00 dB
+EQ: graves +7.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.01 dB -> g_comp = -12.01 dB
+EQ: graves +8.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.01 dB -> g_comp = -12.01 dB
+EQ: graves +9.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.01 dB -> g_comp = -12.01 dB
+EQ: graves +10.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.01 dB -> g_comp = -12.01 dB
+EQ: graves +11.0 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +2.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +3.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +3.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +4.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +6.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +7.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +9.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +10.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +11.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +12.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +11.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +10.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +8.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +7.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +4.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos +2.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -0.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -2.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -5.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -6.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -8.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -9.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -10.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -11.0 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +12.0 dB | agudos -11.5 dB | max|H| = +12.02 dB -> g_comp = -12.02 dB
+EQ: graves +11.5 dB | medios +11.0 dB | agudos -11.5 dB | max|H| = +11.52 dB -> g_comp = -11.52 dB
+EQ: graves +11.5 dB | medios +10.0 dB | agudos -11.5 dB | max|H| = +11.52 dB -> g_comp = -11.52 dB
+EQ: graves +11.5 dB | medios +8.5 dB | agudos -11.5 dB | max|H| = +11.51 dB -> g_comp = -11.51 dB
+EQ: graves +11.5 dB | medios +6.5 dB | agudos -11.5 dB | max|H| = +11.51 dB -> g_comp = -11.51 dB
+EQ: graves +11.5 dB | medios +4.5 dB | agudos -11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.5 dB | medios +2.0 dB | agudos -11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.5 dB | medios -0.5 dB | agudos -11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.5 dB | medios -2.5 dB | agudos -11.5 dB | max|H| = +11.50 dB -> g_comp = -11.50 dB
+EQ: graves +11.5 dB | medios -4.5 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -6.5 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -8.0 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -9.0 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -9.5 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -10.5 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +11.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +11.49 dB -> g_comp = -11.49 dB
+EQ: graves +10.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +10.49 dB -> g_comp = -10.49 dB
+EQ: graves +9.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +8.99 dB -> g_comp = -8.99 dB
+EQ: graves +6.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +6.49 dB -> g_comp = -6.49 dB
+EQ: graves +4.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +3.99 dB -> g_comp = -3.99 dB
+EQ: graves +1.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +0.99 dB -> g_comp = -0.99 dB
+EQ: graves -1.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -1.51 dB -> g_comp = +0.00 dB
+EQ: graves -4.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -6.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -7.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -9.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -10.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -10.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -11.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -11.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -10.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -8.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -6.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -4.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -3.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -2.21 dB -> g_comp = +0.00 dB
+EQ: graves -1.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -1.51 dB -> g_comp = +0.00 dB
+EQ: graves -1.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -1.01 dB -> g_comp = +0.00 dB
+EQ: graves -0.5 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -0.51 dB -> g_comp = +0.00 dB
+EQ: graves +0.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = -0.01 dB -> g_comp = +0.00 dB
+EQ: graves +1.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +0.99 dB -> g_comp = -0.99 dB
+EQ: graves +2.0 dB | medios -11.5 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -10.5 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -9.5 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -8.5 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -7.5 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -7.0 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.0 dB | medios -6.0 dB | agudos -11.5 dB | max|H| = +1.99 dB -> g_comp = -1.99 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -11.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -10.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -9.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -9.0 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -8.0 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -7.0 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -6.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -6.0 dB | agudos -6.0 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -5.5 dB | agudos -6.0 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+EQ: graves +2.5 dB | medios -5.5 dB | agudos -5.5 dB | max|H| = +2.50 dB -> g_comp = -2.50 dB
+> parar
+Parado
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 86.59 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 4181 us, peor 6301 us (24.1 % de la trama) | lectura microSD media 1253 us, peor 11405 us
+  CPU del nucleo 0 para decodificar: 20.8 % en promedio | tramas 3322, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 155.1, peor 275.5 ciclos/muestra = 2.9 % de CPU (peor bloque 5.1 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+EQ: graves +3.0 dB | medios -5.5 dB | agudos -5.5 dB | max|H| = +2.99 dB -> g_comp = -2.99 dB
+EQ: graves +3.0 dB | medios -5.5 dB | agudos -5.0 dB | max|H| = +2.99 dB -> g_comp = -2.99 dB

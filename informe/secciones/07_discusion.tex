@@ -1,9 +1,98 @@
 \section{Discusión integradora}
 \label{sec:discusion}
-% Comparacion de MP3, ADPCM, codec perceptual embebido (LC3) y compresion wavelet en UNA figura
-% tasa-distorsion y una tabla de costo computacional; limitaciones y trabajo futuro.
-\pendiente{Figura tasa--distorsión común (MP3 propio, ADPCM, LC3, wavelet).}
+% Comparacion de MP3, ADPCM, LC3 y compresion wavelet en UNA figura tasa-distorsion y una tabla de costo.
+% Fuente: parte1_mp3/discusion/discusion_tasa_distorsion.m -> datos/resultados/Discusion/discusion_tasa_distorsion.png y .mat
 
-\pendiente{Tabla de costo computacional (ciclos por muestra o factor de tiempo real).}
+Para comparar los cuatro códecs en igualdad de condiciones se usó una sola señal, la voz GRAB0006 (\SI{10}{s}
+a \SI{44.1}{kHz}, grabada con el INMP441 del sistema), y las mismas métricas de la Parte I: SNR, SNR
+segmentada y NMR media contra el modelo psicoacústico II. Los códecs son:
+\begin{itemize}
+  \item el MP3 propio, a cuatro tasas;
+  \item IMA ADPCM, con la referencia que coincide bit a bit con el firmware;
+  \item LC3, con los archivos que el propio ESP32 codificó y decodificó;
+  \item el compresor wavelet db2, con un barrido del paso $\delta$.
+\end{itemize}
+El script \texttt{parte1\_mp3/discusion\_tasa\_distorsion.m} regenera la Fig.~\ref{fig:rd}. Las SNR de LC3
+(16.8, 24.0 y \SI{28.9}{dB}) y de ADPCM (\SI{27.2}{dB}) coinciden con las del P10, lo que valida la
+comparación.
 
-\pendiente{Limitaciones y trabajo futuro.}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Discusion/discusion_tasa_distorsion.png}
+  \caption{Curva tasa-distorsión común sobre la voz GRAB0006: SNR global (izquierda) y NMR media (derecha; por debajo
+           de \SI{0}{dB}, el ruido queda bajo la máscara del modelo II).}
+  \label{fig:rd}
+\end{figure}
+
+\paragraph{Lectura de la figura.}
+La SNR y la NMR ordenan a los códecs al revés.
+\begin{itemize}
+  \item \emph{Por SNR}, gana el compresor wavelet, que es de forma de onda: a \SI{117}{kbit/s} da
+        \SI{32.9}{dB}, más que el MP3 a \SI{128}{kbit/s} (\SI{30.4}{dB}) y que ADPCM a \SI{179}{kbit/s}
+        (\SI{27.2}{dB}).
+  \item \emph{Por NMR}, ganan los perceptuales. A \SI{64}{kbit/s} el MP3 y LC3 quedan apenas sobre la
+        máscara (\SI{+1.2}{dB}), mientras que el wavelet está en \SI{+3.7}{dB} a \SI{76}{kbit/s}. A
+        \SI{128}{kbit/s} el MP3 baja a \SI{-7.5}{dB} y LC3 a \SI{-10.4}{dB}.
+\end{itemize}
+ADPCM necesita \SI{179}{kbit/s} para llegar a \SI{-7.4}{dB}, la misma NMR que el MP3 a \SI{128}{kbit/s}: la
+codificación perceptual ahorra en torno a un 30\,\% de tasa para la misma calidad según el modelo. El wavelet
+recién baja de \SI{0}{dB} hacia los \SI{117}{kbit/s}, porque usa el mismo paso en todas las subbandas y el
+ruido no sigue a la máscara. Que LC3 supere ligeramente al MP3 propio desde \SI{96}{kbit/s} es razonable:
+es un códec de 2020, con modelado de ruido en el dominio MDCT y tramas de \SI{10}{ms}. Esta comparación
+confirma con cuatro códecs lo que la Parte I mostró con uno (P6(b)): la SNR no mide calidad en un códec
+perceptual.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Costo computacional por muestra de audio (ESP32 a \SI{240}{MHz}, salvo donde se indica) y memoria.}
+  \label{tab:costo}
+  \small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrl}
+    \toprule
+    Códec / bloque & codificar & decodificar & memoria de trabajo \\
+                   & \multicolumn{2}{c}{[ciclos/muestra]} & \\
+    \midrule
+    IMA ADPCM (P10) & 84 & 44 & tablas de 89 + 16 valores \\
+    LC3 \SI{128}{kbit/s} (P10(f)) & 4124 & 1547 & 9.0 + \SI{10.3}{kB} \\
+    MP3, decodificador Helix (P11) & --- & $\approx 810$ & \SI{24}{kB} + \SI{4}{kB} de entrada \\
+    MP3, codificador propio (P6(f)) & \multicolumn{2}{l}{solo MATLAB en PC: 0.45$\times$ tiempo real} & --- \\
+    DWT db2, $J=5$, ida y vuelta (P13(b)) & \multicolumn{2}{c}{243} & \SI{14}{kB} \\
+    EQ de 3 biquads, como referencia (P9) & \multicolumn{2}{c}{58.5} & 2 bancos de $3\times5$ coef. \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Costo.}
+La Tabla~\ref{tab:costo} explica por qué cada códec ocupa un lugar distinto en el sistema.
+\begin{itemize}
+  \item \emph{ADPCM} cuesta menos del 2\,\% de un núcleo y es el formato de grabación natural del ESP32.
+  \item \emph{LC3} da la mejor NMR, pero su codificador ocupa las tres cuartas partes de un núcleo.
+  \item El \emph{decodificador MP3} de punto fijo cabe holgadamente: unos 810 ciclos por muestra, es decir,
+        \SI{3.9}{ms} de cada trama de \SI{26}{ms}. El codificador, en cambio, necesita el modelo
+        psicoacústico y los lazos, que en la Parte I son el 81\,\% del tiempo, y no es viable en tiempo real
+        en el ESP32.
+  \item La \emph{DWT} es barata. Un compresor wavelet con pasos por subbanda guiados por la máscara, al
+        estilo de los factores de escala del MP3, sería un códec perceptual de bajo costo para el ESP32.
+\end{itemize}
+
+\paragraph{Limitaciones.}
+\begin{enumerate}
+  \item La NMR se mide con nuestro propio modelo psicoacústico, el mismo que guía al MP3 propio, de modo que
+        favorece a ese códec. La única medida subjetiva es la prueba de escucha del P6(d), que es indicativa.
+        PEAQ no se implementó.
+  \item La comparación común usa una sola señal de voz, porque LC3 solo se ejecutó sobre ella.
+  \item P7(c) se midió sin sonómetro, solo como respuesta relativa. P7(d) incluye el ruido del recinto.
+  \item El DAC interno de 8 bits no se midió (P11(e)), y la THD acústica la domina el parlante.
+  \item Sin PSRAM, la grabación en RAM a \SI{44.1}{kHz} queda limitada a unos 3 s en ADPCM, y el banco de
+        prueba de LC3 a 20 tramas.
+\end{enumerate}
+
+\paragraph{Trabajo futuro.}
+\begin{itemize}
+  \item Usar un módulo ESP32-WROVER con PSRAM.
+  \item Medir con un sonómetro y con un osciloscopio a la salida del MAX98357A.
+  \item Aplicar la prueba MUSHRA completa con oyentes entrenados e implementar PEAQ.
+  \item Agregar pasos por subbanda guiados por la máscara al compresor wavelet.
+  \item Corregir R1 y el arranque automático de la PCB (\S\ref{sec:pcb}) y alojarla en un gabinete.
+\end{itemize}

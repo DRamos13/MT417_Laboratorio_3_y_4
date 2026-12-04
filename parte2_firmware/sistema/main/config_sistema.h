@@ -111,4 +111,13 @@
 #define WV_J                5
 #define WV_PERIODO_S        0.5f    /* la energia por nivel se imprime cada 0.5 s */
 
+/* ---------- Extension: pantalla OLED I2C de 128x64 ---------- */
+#define PIN_OLED_SDA        21
+#define PIN_OLED_SCL        22
+#define OLED_COL_OFFSET     0       /* 0 = SSD1306 (0.96"); 2 = SH1106 (1.3") si la imagen sale corrida o con basura */
+#define OLED_ROTAR_180      0       /* 1 si el texto sale de cabeza */
+#define OLED_PERIODO_MS     200     /* refresco de la pantalla */
+#define PILA_OLED           3584
+#define PRIORIDAD_OLED      2       /* por debajo de la UI (5) y de la E/S (6) */
+
 #endif /* CONFIG_SISTEMA_H */

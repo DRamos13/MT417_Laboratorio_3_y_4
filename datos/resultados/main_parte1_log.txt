@@ -1,4 +1,4 @@
-main_parte1 | 2026-12-04 13:31 | MATLAB 23.2.0.2485118 (R2023b) Update 6
+main_parte1 | 2026-12-04 15:07 | MATLAB 23.2.0.2485118 (R2023b) Update 6
 
 ==================== p1a_verificacion ====================
 Error maximo |directa - polifasica| = 2.12e-12 (relativo 4.42e-14)
@@ -627,18 +627,18 @@ V5  archivo                       bytes  tramas    padding  compresion tasa [kbi
     musica_densa_128.mp3         240745     576        553        5.5:1       128.00
     transitorios_128_crc.mp3     160497     384        369        5.5:1       128.00
 
-Guardado en datos/resultados/P5_flujo/: mp3/*.mp3, *_local.mat, p5a_resultados.mat  (36 s)
+Guardado en datos/resultados/P5_flujo/: mp3/*.mp3, *_local.mat, p5a_resultados.mat  (50 s)
 P5(a) COMPLETADO
 
 ==================== p5b_decodificador ====================
 ===== MT417 - PROBLEMA 5(b)-(c): DECODIFICADOR =====
 
     archivo                     tramas  errores    CRC max|dec-local|   SNR [dB] tiempo [s]
-    transitorios_64.mp3            384        0   true       0.00e+00      11.68       2.5
-    transitorios_128.mp3           384        0   true       0.00e+00      25.37       2.6
+    transitorios_64.mp3            384        0   true       0.00e+00      11.68       1.8
+    transitorios_128.mp3           384        0   true       0.00e+00      25.37       2.8
     musica_densa_64.mp3            576        0   true       0.00e+00      14.44       2.5
     musica_densa_128.mp3           576        0   true       0.00e+00      29.74       3.4
-    transitorios_128_crc.mp3       384        0   true       0.00e+00      25.30       2.5
+    transitorios_128_crc.mp3       384        0   true       0.00e+00      25.30       2.9
 
 V1  5 archivos sin errores y con CRC correcto
 V2  Decodificador = reconstruccion local (diferencia maxima 0.0e+00): el flujo se lee como se escribio
@@ -723,7 +723,7 @@ V2  senal          kbit/s      bytes   compresion    tasa efectiva bits / dur. o
 
 V3  Diferencia maxima entre tasa efectiva y nominal: 0.004 %
 
-Guardado en datos/resultados/P6_calidad/: mp3/*.mp3 y p6a_resultados.mat (usado por p6b-p6e)  (66 s)
+Guardado en datos/resultados/P6_calidad/: mp3/*.mp3 y p6a_resultados.mat (usado por p6b-p6e)  (84 s)
 P6(a) COMPLETADO
 
 ==================== p6b_metricas ====================
@@ -789,7 +789,7 @@ V4  Informacion lateral a 128 kbit/s (LAME; el codec propio, como dist10, no usa
     musica_densa           17.0%            35.2%      20.7%             1.6%
     propio: bloques cortos [1.9 5.3 2.2] % (tono, transitorios, musica)
 
-Guardado en datos/resultados/P6_calidad/: p6e_resultados.mat, p6e_propio_vs_lame.png  (55 s)
+Guardado en datos/resultados/P6_calidad/: p6e_resultados.mat, p6e_propio_vs_lame.png  (52 s)
 P6(e) COMPLETADO
 
 ==================== p6d_escucha_preparar ====================
@@ -804,79 +804,83 @@ Siguiente: cada oyente, con audifonos, ejecuta  p6d_escucha_prueba('Nombre');  l
 P6(d) preparacion COMPLETADA
 
 ==================== p6d_escucha_analisis ====================
-P6(d): 1 oyentes, 2 fragmentos
+P6(d): aun no hay resultados en datos/resultados/P6_calidad/escucha/resultados/. Ejecutar p6d_escucha_preparar y luego p6d_escucha_prueba('nombre') con >= 5 oyentes.
 
-AVISO: el enunciado pide al menos 5 oyentes (hay 1).
-  Daniel       referencia oculta: [35 3]   <-- falla el criterio (< 90 en > 15 % de los items)
+==================== p6d_nmr_estimulos ====================
+===== MT417 - PROBLEMA 6(d): NMR DE LOS ESTIMULOS (no son puntajes) =====
 
-  fragmento          ref_oculta     ancla_3k5     propio_64    propio_128       lame_64      lame_128
-  musica_densa       35.0 +- 0.0    75.0 +- 0.0    23.0 +- 0.0    34.0 +- 0.0    45.0 +- 0.0     1.0 +- 0.0
-  transitorios        3.0 +- 0.0     4.0 +- 0.0     2.0 +- 0.0     2.0 +- 0.0     4.0 +- 0.0     4.0 +- 0.0
-  global             19.0 +- 0.0    39.5 +- 0.0    12.5 +- 0.0    18.0 +- 0.0    24.5 +- 0.0     2.5 +- 0.0
+V1  Referencia oculta: error nulo (NMR = -Inf): OK
 
-  Comprobaciones: ref_oculta 19.0 (esperado ~100); ancla 39.5 (esperado bajo)
+  NMR media        ref_oculta    ancla_3k5    propio_64   propio_128      lame_64     lame_128
+  transitorios        -Inf dB       3.2 dB       3.5 dB      -6.1 dB       6.9 dB      -0.6 dB
+  musica_densa        -Inf dB       2.7 dB       0.2 dB      -8.4 dB       0.4 dB      -6.2 dB
 
-Guardado en datos/resultados/P6_calidad/: p6d_resultados.mat, p6d_mushra.png
+V2  Ancla frente a propio_64: transitorios 3.2 / 3.5 dB   musica_densa 2.7 / 0.2 dB   
+    La NMR no separa el ancla (claramente peor al oido) del codec a 64 kbit/s: no predice la calidad
+    percibida cuando se elimina contenido. Por eso 6(d) requiere oyentes reales.
+
+Guardado en datos/resultados/P6_calidad/p6d_nmr_estimulos.mat
 
 ==================== p6f_perfilado ====================
 ===== MT417 - PROBLEMA 6(f): PERFILADO (5 s de musica_densa, 128 kbit/s, 386 granulos) =====
 
-V1  Codificador: 2.01 s para 5.04 s de audio -> factor de tiempo real 0.40
-      modelo psicoacustico              0.68 ms/granulo (13.0 %)
-      banco polifasico                  0.09 ms/granulo ( 1.8 %)
-      MDCT + mariposas                  0.08 ms/granulo ( 1.5 %)
-      xmin                              0.03 ms/granulo ( 0.7 %)
-      lazos + reserva                   3.42 ms/granulo (65.8 %)
-      escritura del flujo               0.90 ms/granulo (17.3 %)
-    Decodificador: 1.79 s -> factor de tiempo real 0.35 (granulo de audio = 13.06 ms)
-      side info + Huffman + recuant.    4.16 ms/granulo (89.9 %)
-      mariposas inversas                0.12 ms/granulo ( 2.5 %)
-      IMDCT + solape                    0.14 ms/granulo ( 2.9 %)
-      sintesis polifasica               0.22 ms/granulo ( 4.7 %)
-V2  Modelo + lazos = 78.8 % del codificador; el decodificador es 1.1 veces mas rapido que el codificador
+V1  Codificador: 1.73 s para 5.04 s de audio -> factor de tiempo real 0.34
+      modelo psicoacustico              0.64 ms/granulo (14.4 %)
+      banco polifasico                  0.09 ms/granulo ( 2.0 %)
+      MDCT + mariposas                  0.07 ms/granulo ( 1.6 %)
+      xmin                              0.03 ms/granulo ( 0.8 %)
+      lazos + reserva                   2.98 ms/granulo (66.4 %)
+      escritura del flujo               0.66 ms/granulo (14.8 %)
+    Decodificador: 1.52 s -> factor de tiempo real 0.30 (granulo de audio = 13.06 ms)
+      side info + Huffman + recuant.    3.58 ms/granulo (90.7 %)
+      mariposas inversas                0.10 ms/granulo ( 2.4 %)
+      IMDCT + solape                    0.10 ms/granulo ( 2.6 %)
+      sintesis polifasica               0.17 ms/granulo ( 4.3 %)
+V2  Modelo + lazos = 80.8 % del codificador; el decodificador es 1.1 veces mas rapido que el codificador
 
 Guardado en datos/resultados/P6_calidad/: p6f_resultados.mat, p6f_perfilado.png
 P6(f) COMPLETADO
 
 ==================== RESUMEN ====================
-p1a_verificacion                     OK          5.7 s  
-p1b0_validar_ventana_iso             OK          3.7 s  
-p1b_analisis_tramas                  OK          1.7 s  
-p1c_respuesta_32subbandas            OK          5.6 s  
-p1d_energia_subbandas                OK          2.2 s  
+p1a_verificacion                     OK         13.8 s  
+p1b0_validar_ventana_iso             OK          5.0 s  
+p1b_analisis_tramas                  OK          2.3 s  
+p1c_respuesta_32subbandas            OK          6.4 s  
+p1d_energia_subbandas                OK          2.9 s  
 p1e_sintesis_reconstruccion          OK          3.6 s  
-p2a_modelo_psicoacustico             OK          1.1 s  
-p2b0_validar_tablas_psy              OK          1.9 s  
+p2a_modelo_psicoacustico             OK          1.2 s  
+p2b0_validar_tablas_psy              OK          2.1 s  
 p2b_impredictibilidad                OK          2.4 s  
-p2c_particiones_tonalidad            OK          1.0 s  
-p2d_umbral_smr                       OK          1.3 s  
-p2e_pe_conmutacion                   OK          1.2 s  
-p2f_figuras_tres_senales             OK          4.2 s  
-p3a_mdct_tdac                        OK          1.3 s  
+p2c_particiones_tonalidad            OK          1.3 s  
+p2d_umbral_smr                       OK          1.4 s  
+p2e_pe_conmutacion                   OK          1.3 s  
+p2f_figuras_tres_senales             OK          4.6 s  
+p3a_mdct_tdac                        OK          1.2 s  
 p3b_ventanas_transiciones            OK          1.2 s  
-p3c_mdct_hibrida                     OK          1.7 s  
+p3c_mdct_hibrida                     OK          1.6 s  
 p3d_reduccion_alias                  OK          1.8 s  
-p3e_resolucion_tiempo_frecuencia     OK          1.2 s  
-p3f0_cadena_adaptativa               OK          5.3 s  
-p3f_preeco_real                      OK         32.7 s  
-p4a_cuantificador_no_uniforme        OK         13.8 s  
-p4b_busqueda_global_gain             OK          2.3 s  
-p4c_lazo_externo                     OK          2.2 s  
-p4d0_validar_tablas_huffman          OK          2.4 s  
-p4d1_conteo_bits_huffman             OK          1.7 s  
-p4d_huffman_entropia                 OK          2.2 s  
-p4e_scfsi                            OK         15.2 s  
-p4f_reserva_bits                     OK          2.2 s  
-p4g_interfaz_granulo                 OK          1.4 s  
-p5a_formato_flujo                    OK         36.5 s  
-p5b_decodificador                    OK         14.6 s  
-p5c_interoperabilidad                OK         31.7 s  
-p5d_errores_bit                      OK         13.8 s  
-p6a_tasas                            OK         65.9 s  
-p6b_metricas                         OK          3.1 s  
-p6c_espectrogramas                   OK          4.8 s  
-p6e_comparacion_lame                 OK         54.6 s  
+p3e_resolucion_tiempo_frecuencia     OK          1.3 s  
+p3f0_cadena_adaptativa               OK          4.8 s  
+p3f_preeco_real                      OK         37.5 s  
+p4a_cuantificador_no_uniforme        OK         16.2 s  
+p4b_busqueda_global_gain             OK          3.2 s  
+p4c_lazo_externo                     OK          3.3 s  
+p4d0_validar_tablas_huffman          OK          3.4 s  
+p4d1_conteo_bits_huffman             OK          3.0 s  
+p4d_huffman_entropia                 OK          3.2 s  
+p4e_scfsi                            OK         22.8 s  
+p4f_reserva_bits                     OK          3.2 s  
+p4g_interfaz_granulo                 OK          2.4 s  
+p5a_formato_flujo                    OK         50.3 s  
+p5b_decodificador                    OK         14.5 s  
+p5c_interoperabilidad                OK         31.8 s  
+p5d_errores_bit                      OK         12.4 s  
+p6a_tasas                            OK         84.0 s  
+p6b_metricas                         OK          3.7 s  
+p6c_espectrogramas                   OK          4.9 s  
+p6e_comparacion_lame                 OK         51.8 s  
 p6d_escucha_preparar                 OK          1.1 s  
-p6d_escucha_analisis                 OK          0.9 s  
-p6f_perfilado                        OK          8.0 s  
-40 scripts, 0 con error, 6.0 min en total
+p6d_escucha_analisis                 OK          0.0 s  
+p6d_nmr_estimulos                    OK          2.1 s  
+p6f_perfilado                        OK          6.9 s  
+41 scripts, 0 con error, 7.1 min en total

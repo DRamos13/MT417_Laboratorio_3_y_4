@@ -1,4 +1,17 @@
-% 200 a 250 palabras, con los resultados cuantitativos principales. Se escribe al final.
+% 200 a 250 palabras, con los resultados cuantitativos principales.
 \begin{abstract}
-\pendiente{Resumen de 200--250 palabras. Se redacta al final con los números de las Partes I, II y del Problema 13.}
+Se implementó en MATLAB un codificador MPEG-1 Layer III completo: banco polifásico, modelo psicoacústico
+II, MDCT con conmutación de ventanas, lazos de cuantificación, Huffman y formateo. Cada bloque coincide con
+dist10, y el flujo se decodifica sin errores con el decodificador propio y con ffmpeg. La NMR es negativa
+desde \SI{96}{kbit/s} aunque la SNR de las castañuelas no llega a \SI{20}{dB}: la SNR no mide la calidad de
+un códec perceptual. En una prueba de escucha indicativa, cinco oyentes no distinguieron el códec a 64 y
+\SI{128}{kbit/s} de la referencia (82.2 y 84.8 frente a 85.0 puntos MUSHRA), pero sí el ancla
+(17.0). Sobre un ESP32 con micrófono INMP441 y amplificador MAX98357A se construyó un sistema que graba en
+WAV e IMA ADPCM, ecualiza con tres biquads y reproduce MP3. El ecualizador usa el 1.07\,\% de un núcleo y
+difiere de la respuesta teórica en menos de \SI{0.07}{dB}. ADPCM comprime 3.945:1 con 84 ciclos por muestra.
+El decodificador MP3 de punto fijo ocupa como máximo el 24\,\% de cada trama, sin subdesbordes. La latencia
+micrófono-parlante es de \SI{12.9}{ms}, y una prueba de \SI{30}{min} terminó sin reinicios. La DWT db2 por
+lifting cuesta el 4.5\,\% de un núcleo. En una curva tasa-distorsión común sobre voz, el MP3 a
+\SI{128}{kbit/s} iguala la NMR de ADPCM a \SI{179}{kbit/s}, LC3 es el mejor desde \SI{96}{kbit/s} y el
+compresor wavelet tiene la mayor SNR con la peor NMR.
 \end{abstract}

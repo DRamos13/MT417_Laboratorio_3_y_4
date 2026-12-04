@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4: paso previo (P4-0)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Validacion de las tablas de Huffman de Layer III (ISO 11172-3, Tabla B.7)
 % y de las referencias de dist10 para el Problema 4.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.

@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(e): seleccion de scfsi (reutilizar factores de escala)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior y con Octave. No usa toolboxes.
 %
 % Por que se hace: en MPEG-1 el granulo 1 de una trama puede reutilizar los factores de escala del

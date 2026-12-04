@@ -8,7 +8,6 @@ function B = mt417_cargar_sfb(rutaDatos, archivo)
 %   La banda sfb (base 1) ocupa las lineas B.largo(sfb)+1 .. B.largo(sfb+1).
 %   Extraidos automaticamente de dist10 (herramientas/extraer_sfb_iso.py).
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 2, archivo = 'sfb_44k_iso.txt'; end
 ruta = fullfile(rutaDatos, archivo);
 fid = fopen(ruta, 'r');

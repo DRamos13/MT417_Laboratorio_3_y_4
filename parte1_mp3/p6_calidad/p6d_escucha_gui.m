@@ -1,17 +1,23 @@
-function p6d_escucha_gui(oyente)
+function p6d_escucha_gui(oyente, modo)
 % P6D_ESCUCHA_GUI  Prueba de escucha MUSHRA simplificada con ventana (Problema 6(d)), para UN oyente.
 % Autor: Daniel Ramos
-%   p6d_escucha_gui('Ana')         (antes: p6d_escucha_preparar, una sola vez)
+%   p6d_escucha_gui('Ana')            prueba corta (por defecto): musica densa, 4 estimulos, ~3 min
+%   p6d_escucha_gui('Ana', 'completa') 2 fragmentos x 6 estimulos (incluye LAME), ~10 min
+%   (antes, una sola vez: p6d_escucha_preparar)
 %
-% Misma prueba que p6d_escucha_prueba (version por consola) y el mismo archivo de salida:
-% datos/resultados/P6_calidad/escucha/resultados/<oyente>.csv, que lee p6d_escucha_analisis.
+% Corta:    fragmento musica_densa (5 s); referencia oculta, ancla de 3.5 kHz, propio_64 y propio_128.
+%           Resultados en datos/resultados/P6_calidad/escucha/resultados_corta/<oyente>.csv
+% Completa: los 2 fragmentos y las 6 condiciones; resultados en escucha/resultados/<oyente>.csv
+% Los dos usan el formato que lee p6d_escucha_analisis (oyente,fragmento,condicion,puntaje).
 %
-% Por fragmento: un boton "Referencia" (la original) y 6 estimulos A-F en orden aleatorio. Uno de ellos es la
-% misma referencia (oculta) y otro un ancla de 3.5 kHz; el oyente no sabe cual es cual.
+% Por fragmento: un boton "Referencia" (la original) y los estimulos A, B, ... en orden aleatorio. Uno de
+% ellos es la misma referencia (oculta); el oyente no sabe cual es cual.
 % Escala: 0-20 mala, 20-40 pobre, 40-60 regular, 60-80 buena, 80-100 excelente.
-% El boton "Siguiente" se habilita cuando se escucharon y puntuaron los 6.
+% El boton "Siguiente" se habilita cuando se escucharon y puntuaron todos.
 % Requiere MATLAB R2021a o superior (uifigure, audioplayer). Usar audifonos y un lugar silencioso.
 
+if nargin < 2 || isempty(modo), modo = 'corta'; end
+modo = validatestring(modo, {'corta', 'completa'});
 if nargin < 1 || isempty(oyente)
     a = inputdlg('Nombre u identificador del oyente:', 'Prueba de escucha', 1);
     if isempty(a) || isempty(strtrim(a{1})), return; end
@@ -25,34 +31,45 @@ while ~exist(fullfile(raiz, 'datos'), 'dir')
     if strcmp(padre, raiz), error('No se encontro la carpeta datos/'); end
     raiz = padre;
 end
-rutaE = fullfile(raiz, 'datos', 'resultados', 'P6_calidad', 'escucha');  rutaR = fullfile(rutaE, 'resultados');
+rutaE = fullfile(raiz, 'datos', 'resultados', 'P6_calidad', 'escucha');
 if ~exist(fullfile(rutaE, 'estimulos.mat'), 'file'), error('Falta estimulos.mat: ejecutar antes p6d_escucha_preparar.'); end
-if ~exist(rutaR, 'dir'), mkdir(rutaR); end
 S = load(fullfile(rutaE, 'estimulos.mat'));  E = S.E;  cond = S.condiciones;  FS = S.FS;
+if strcmp(modo, 'corta')
+    E = E(strcmp({E.fragmento}, 'musica_densa'));
+    selC = find(ismember(cond, {'ref_oculta', 'ancla_3k5', 'propio_64', 'propio_128'}));
+    rutaR = fullfile(rutaE, 'resultados_corta');
+else
+    selC = 1:numel(cond);
+    rutaR = fullfile(rutaE, 'resultados');
+end
+nC = numel(selC);
+if ~exist(rutaR, 'dir'), mkdir(rutaR); end
 rng('shuffle');  orden = randperm(numel(E));
 archivo = fullfile(rutaR, [regexprep(oyente, '[^A-Za-z0-9_-]', '_') '.csv']);
 filas = {};                       % se escribe el CSV al terminar todos los fragmentos
 
 %% Estado
-iFrag = 0;  perm = [];  escuchado = false(1, 6);  tocado = false(1, 6);  reprod = [];
-letras = 'ABCDEF';
+iFrag = 0;  perm = [];  escuchado = false(1, nC);  tocado = false(1, nC);  reprod = [];
+letras = 'ABCDEFGH';  letras = letras(1:nC);
 
 %% Ventana
-fig = uifigure('Name', sprintf('Prueba de escucha - %s', oyente), 'Position', [100 100 760 520], ...
+alto = 230 + 50*nC;
+fig = uifigure('Name', sprintf('Prueba de escucha - %s', oyente), 'Position', [100 100 760 alto], ...
                'CloseRequestFcn', @cerrar);
-lblTitulo = uilabel(fig, 'Position', [20 480 720 28], 'FontSize', 16, 'FontWeight', 'bold');
-uilabel(fig, 'Position', [20 425 720 50], 'WordWrap', 'on', 'Text', ...
-    ['Escuche la Referencia y luego cada estimulo A-F. Puntue cuanto se parece cada uno a la Referencia ' ...
+lblTitulo = uilabel(fig, 'Position', [20 alto-40 720 28], 'FontSize', 16, 'FontWeight', 'bold');
+uilabel(fig, 'Position', [20 alto-95 720 50], 'WordWrap', 'on', 'Text', ...
+    ['Escuche la Referencia y luego cada estimulo completo. Puntue cuanto se parece cada uno a la Referencia ' ...
      '(100 = igual, no se nota diferencia). Uno de los estimulos ES la referencia y deberia recibir 100. ' ...
      'Puede escucharlos todas las veces que quiera.']);
-uibutton(fig, 'Text', '▶ Referencia', 'Position', [20 385 140 32], 'FontWeight', 'bold', ...
+yRef = alto - 135;
+uibutton(fig, 'Text', '▶ Referencia', 'Position', [20 yRef 140 32], 'FontWeight', 'bold', ...
          'ButtonPushedFcn', @(~,~) tocar(0));
-uibutton(fig, 'Text', '■ Detener', 'Position', [170 385 100 32], 'ButtonPushedFcn', @(~,~) detener());
-uilabel(fig, 'Position', [300 390 440 22], 'FontColor', [0.4 0.4 0.4], ...
+uibutton(fig, 'Text', '■ Detener', 'Position', [170 yRef 100 32], 'ButtonPushedFcn', @(~,~) detener());
+uilabel(fig, 'Position', [300 yRef+5 440 22], 'FontColor', [0.4 0.4 0.4], ...
         'Text', '0-20 mala | 20-40 pobre | 40-60 regular | 60-80 buena | 80-100 excelente');
-btn = gobjects(1, 6);  sld = gobjects(1, 6);  val = gobjects(1, 6);
-for k = 1:6
-    y = 385 - 50*k;
+btn = gobjects(1, nC);  sld = gobjects(1, nC);  val = gobjects(1, nC);
+for k = 1:nC
+    y = yRef - 50*k;
     btn(k) = uibutton(fig, 'Text', sprintf('▶ %s', letras(k)), 'Position', [20 y 80 32], ...
                       'ButtonPushedFcn', @(~,~) tocar(k));
     sld(k) = uislider(fig, 'Position', [130 y+16 520 3], 'Limits', [0 100], 'Value', 50, ...
@@ -68,15 +85,15 @@ siguiente();   % muestra el primer fragmento
 
 %% Funciones anidadas
     function mostrar()
-        perm = randperm(6);  escuchado(:) = false;  tocado(:) = false;
+        perm = randperm(nC);  escuchado(:) = false;  tocado(:) = false;
         lblTitulo.Text = sprintf('Fragmento %d de %d', iFrag, numel(orden));
-        for j = 1:6, sld(j).Value = 50; val(j).Text = '—'; end
+        for j = 1:nC, sld(j).Value = 50; val(j).Text = '—'; end
         actualizar();
     end
     function tocar(k)
         detener();
         X = E(orden(iFrag)).x;
-        if k == 0, y = X(:, 1); else, y = X(:, perm(k)); escuchado(k) = true; end
+        if k == 0, y = X(:, 1); else, y = X(:, selC(perm(k))); escuchado(k) = true; end
         reprod = audioplayer(y, FS);  play(reprod);
         actualizar();
     end
@@ -95,7 +112,7 @@ siguiente();   % muestra el primer fragmento
         if ~all(escuchado), falta{end+1} = sprintf('escuchar %s', letras(~escuchado)); end
         if ~all(tocado),    falta{end+1} = sprintf('puntuar %s', letras(~tocado)); end
         if isempty(falta)
-            lblEstado.Text = 'Listo: puede pasar al siguiente fragmento.';  btnSig.Enable = 'on';
+            lblEstado.Text = 'Listo: puede continuar.';  btnSig.Enable = 'on';
         else
             lblEstado.Text = ['Falta: ' strjoin(falta, '; ')];  btnSig.Enable = 'off';
         end
@@ -104,8 +121,8 @@ siguiente();   % muestra el primer fragmento
         detener();
         if iFrag > 0                                  % guarda las respuestas del fragmento actual
             f = orden(iFrag);
-            for j = 1:6
-                filas(end+1, :) = {oyente, E(f).fragmento, cond{perm(j)}, round(sld(j).Value)}; %#ok<AGROW>
+            for j = 1:nC
+                filas(end+1, :) = {oyente, E(f).fragmento, cond{selC(perm(j))}, round(sld(j).Value)}; %#ok<AGROW>
             end
         end
         if iFrag == numel(orden)
@@ -123,7 +140,7 @@ siguiente();   % muestra el primer fragmento
     end
     function cerrar(~, ~)
         detener();
-        if iFrag <= numel(orden) && isvalid(fig)
+        if isvalid(fig)
             r = uiconfirm(fig, 'La prueba no termino y no se guardara nada. ¿Cerrar de todos modos?', ...
                           'Cerrar', 'Options', {'Cerrar', 'Seguir'}, 'DefaultOption', 2);
             if strcmp(r, 'Seguir'), return; end

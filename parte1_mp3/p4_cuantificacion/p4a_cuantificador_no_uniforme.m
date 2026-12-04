@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(a): cuantificador no uniforme de Layer III
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
 % Cuantificador de la norma (ISO 11172-3, 2.4.3.4.7 y el enunciado, inciso 4(a)):

@@ -3,19 +3,162 @@
 % Solo lo que se usa despues. Las derivaciones propias de cada problema van en su seccion de resultados.
 
 \subsection{Psicoacústica}
-\pendiente{Bandas críticas (Bark), umbral absoluto, dispersión del enmascaramiento, asimetría tono/ruido, entropía perceptual.}
+\label{sec:teo_psico}
+Un códec perceptual no intenta reproducir la forma de onda, sino que el error de cuantificación quede
+\emph{inaudible}. Para eso se apoya en tres propiedades del oído.
+
+\paragraph{Bandas críticas.} La cóclea se comporta como un banco de filtros pasa banda solapados cuyo ancho,
+la \emph{banda crítica}, es de unos \SI{100}{Hz} por debajo de \SI{500}{Hz} y crece aproximadamente como el
+20\,\% de la frecuencia central por encima \cite{fletcher1940}. La escala Bark asigna una unidad a cada banda
+crítica \cite{zwicker1980}:
+\begin{equation}
+z(f)=13\arctan(0.00076f)+3.5\arctan\!\big((f/7500)^2\big)\quad[\text{Bark}],
+\label{eq:bark}
+\end{equation}
+de modo que \SIrange{0}{20}{kHz} abarcan unos 25~Bark.
+
+\paragraph{Umbral absoluto.} Un tono aislado solo se oye si supera el umbral en silencio \cite{terhardt1979}
+\begin{equation}
+T_q(f)=3.64\Big(\tfrac{f}{1000}\Big)^{-0.8}-6.5\,e^{-0.6(f/1000-3.3)^2}+10^{-3}\Big(\tfrac{f}{1000}\Big)^{4}
+\quad[\text{dB SPL}],
+\label{eq:tq}
+\end{equation}
+mínimo cerca de \SIrange{3}{4}{kHz} y muy alto en los extremos del espectro.
+
+\paragraph{Enmascaramiento simultáneo.} Una componente intensa eleva el umbral en su entorno. La elevación se
+extiende a lo largo de la membrana basilar con una \emph{función de dispersión} $s(\Delta z)$, asimétrica y de
+pendiente más suave hacia las frecuencias altas \cite{schroeder1979}. Su magnitud depende de la naturaleza
+del enmascarador: el ruido enmascara mucho más que un tono, de modo que el ruido de cuantificación debe quedar
+unos \SI{29}{dB} por debajo de un tono enmascarador pero solo unos \SI{6}{dB} por debajo de un ruido
+\cite{hellman1972}. El modelo II de la norma estima la \emph{tonalidad} de cada región espectral a partir de lo
+predecible que es su magnitud y su fase de un bloque al siguiente.
+
+\paragraph{SMR, NMR y entropía perceptual.} Con la energía $e_b$ de una banda y su umbral de enmascaramiento
+$\text{thr}_b$ se definen la relación señal a máscara $\text{SMR}_b=e_b/\text{thr}_b$ y, una vez cuantificada la
+señal con ruido $n_b$, la relación ruido a máscara $\text{NMR}_b=n_b/\text{thr}_b$: el ruido es inaudible si
+$\text{NMR}_b<\SI{0}{dB}$ \cite{brandenburg1987eval}. La entropía perceptual \cite{johnston1988pe} estima los
+bits por muestra necesarios para codificar la señal con ese ruido; sus picos señalan los transitorios.
 
 \subsection{Bancos de filtros y MDCT}
-\pendiente{Banco pseudo-QMF por modulación coseno; MDCT y TDAC (Princen--Bradley); conmutación de ventanas.}
+\label{sec:teo_bancos}
+
+\paragraph{Codificación en subbandas.} Dividir la señal en $M$ subbandas y diezmar cada una por $M$ mantiene el
+número de muestras y permite cuantificar cada banda según su propia máscara. En un banco de
+\emph{modulación coseno}, los $M$ filtros se obtienen desplazando en frecuencia un único prototipo paso bajo
+$h[n]$:
+\begin{equation}
+h_m[n]=h[n]\cos\!\Big(\tfrac{(2m+1)(n-n_0)\pi}{2M}\Big),\qquad m=0,\dots,M-1,
+\label{eq:cosmod}
+\end{equation}
+y su forma \emph{polifásica} calcula solo las salidas que sobreviven al diezmado \cite{rothweiler1983,nussbaumer1984qmf}.
+Como cada filtro tiene transición finita, las bandas vecinas se solapan y el diezmado produce alias. Con la
+fase adecuada, el alias entre bandas adyacentes se cancela en la síntesis, de forma aproximada en un banco
+\emph{pseudo-QMF} y exacta en uno de reconstrucción perfecta \cite{vaidyanathan1993}.
+
+\paragraph{MDCT.} La transformada coseno discreta modificada es un banco con solapamiento del 50\,\%: a partir de
+$2N$ muestras enventanadas produce $N$ coeficientes reales \cite{princen1986,malvar1990},
+\begin{equation}
+X[k]=\sum_{n=0}^{2N-1}w[n]\,z[n]\cos\!\Big(\tfrac{\pi}{4N}(2n+1+N)(2k+1)\Big),\qquad k=0,\dots,N-1.
+\label{eq:mdct}
+\end{equation}
+Al ser una transformada crítica (tantos coeficientes como muestras nuevas), la inversa de un solo bloque
+contiene \emph{alias en el tiempo}; ese alias se cancela al solapar y sumar bloques consecutivos si la ventana
+cumple la condición de Princen--Bradley (TDAC; la demostración está en la \S\ref{sec:p3}).
+
+\paragraph{Resolución tiempo--frecuencia y pre-eco.} Un bloque largo da buena resolución en frecuencia, pero
+reparte el ruido de cuantificación en toda su duración: antes de un ataque brusco, donde la señal es casi
+nula, ese ruido no está enmascarado y se oye como \emph{pre-eco}. El enmascaramiento hacia atrás en el tiempo
+solo dura unos milisegundos. Por eso el Layer III conmuta a bloques cortos ante los transitorios, con
+ventanas de transición que preservan la cancelación del alias \cite{edler1989}. La arquitectura híbrida del
+MP3 (banco polifásico de 32 bandas seguido de una MDCT de 18 o 6 líneas) se describe en
+\cite{brandenburg1994iso,pan1995tutorial}.
 
 \subsection{Cuantificación y codificación entrópica}
-\pendiente{Cuantificador no uniforme con potencia 3/4; lazos de tasa y distorsión; Huffman y entropía.}
+\label{sec:teo_cuant}
+
+\paragraph{Cuantificación con control de ruido.} Cuantificar con paso $\Delta$ introduce un ruido de potencia
+del orden de $\Delta^2/12$; cada factor $2$ en $\Delta$ cambia el ruido en \SI{6}{dB} y ahorra
+aproximadamente un bit por coeficiente. Un codificador perceptual elige los pasos para que el ruido de cada
+banda quede bajo su máscara con el menor número de bits. En el Layer III esa elección no es explícita: dos
+lazos anidados \emph{prueban} la cuantificación y la recuentan (análisis por síntesis). El interno ajusta un
+paso global hasta cumplir el presupuesto de bits; el externo reduce el paso, mediante factores de escala, en
+las bandas donde la NMR es positiva \cite{brandenburg1994iso}. El cuantificador es no uniforme, con una
+compresión de potencia $3/4$ que hace crecer el paso con la amplitud.
+
+\paragraph{Entropía y códigos de Huffman.} Para una fuente discreta con probabilidades $p_i$, la entropía
+\begin{equation}
+H=-\sum_i p_i\log_2 p_i\quad[\text{bit/símbolo}]
+\label{eq:entropia}
+\end{equation}
+es la longitud media mínima de cualquier código sin pérdida \cite{shannon1948}. El código de Huffman es el
+código de prefijo de longitud media mínima para una distribución conocida, y cumple
+$H\le\bar L<H+1$ \cite{huffman1952}. Codificar los valores cuantificados en pares o cuádruplas, en lugar de uno
+por uno, reduce la redundancia por valor.
+
+\paragraph{Tasa constante y reserva de bits.} En un flujo de tasa constante cada trama ocupa un número fijo de
+bytes, pero la dificultad de la señal varía. La \emph{reserva de bits} permite que una trama use espacio que
+dejaron libre las anteriores, de modo que los transitorios reciben más bits sin cambiar la tasa media.
 
 \subsection{Filtros IIR y ecualización}
-\pendiente{Transformación bilineal con predistorsión; secciones de segundo orden; fórmulas de Bristow-Johnson.}
+\label{sec:teo_iir}
+Un filtro IIR digital se obtiene de un prototipo analógico $H_a(s)$ con la transformación bilineal
+\begin{equation}
+  s=\frac{2}{T}\,\frac{1-z^{-1}}{1+z^{-1}},\qquad
+  \Omega=\frac{2}{T}\tan\frac{\omega}{2},
+  \label{eq:bilineal}
+\end{equation}
+que lleva todo el eje $j\Omega$ a la circunferencia unidad sin aliasing, pero comprime el eje de frecuencias de
+forma no lineal. Para que una frecuencia crítica $f_c$ caiga en su lugar se \emph{predistorsiona}: se diseña
+el prototipo en $\Omega_c=(2/T)\tan(\pi f_c/f_s)$. Un filtro de orden alto se implementa como cascada de
+secciones de segundo orden (\emph{biquads})
+\begin{equation}
+  H(z)=\prod_{k}\frac{b_{0k}+b_{1k}z^{-1}+b_{2k}z^{-2}}{1+a_{1k}z^{-1}+a_{2k}z^{-2}},
+  \label{eq:sos}
+\end{equation}
+porque la sensibilidad de las raíces de un polinomio a errores en sus coeficientes crece con el orden y con
+la cercanía entre raíces. Con secciones de segundo orden, cada par de polos solo depende de dos coeficientes. El ecualizador de tres bandas usa
+las fórmulas de Bristow-Johnson \cite{rbj_cookbook}: con $A=10^{G/40}$, $\omega_0=2\pi f_0/f_s$ y
+$\alpha=\sin\omega_0/(2Q)$, el \emph{peaking} es
+\begin{equation}
+  H_{PK}(z)=\frac{(1+\alpha A)-2\cos\omega_0\,z^{-1}+(1-\alpha A)z^{-2}}
+                 {(1+\alpha/A)-2\cos\omega_0\,z^{-1}+(1-\alpha/A)z^{-2}},
+  \label{eq:peaking}
+\end{equation}
+y los \emph{shelving} se obtienen análogamente de $H(s)=A\,(s^2+(\sqrt A/Q)s+A)/(As^2+(\sqrt A/Q)s+1)$ y su
+inverso.
 
 \subsection{ADPCM}
-\pendiente{Predicción de primer orden, ganancia de predicción, paso adaptativo de IMA ADPCM.}
+\label{sec:teo_adpcm}
+La codificación diferencial cuantifica el error de predicción $d[n]=x[n]-\hat x[n]$ en lugar de la muestra.
+Con un predictor de primer orden $\hat x[n]=a\,x[n-1]$ y autocorrelación normalizada $\rho_1$, la varianza del
+error es $\sigma_d^2=\sigma_x^2(1-2a\rho_1+a^2)$, de modo que la ganancia de predicción es
+\begin{equation}
+  G_p=\frac{\sigma_x^2}{\sigma_d^2}=\frac{1}{1-2a\rho_1+a^2}
+  \;\Rightarrow\;
+  G_p^{\text{ópt}}=\frac{1}{1-\rho_1^2}\ (a=\rho_1),\qquad
+  G_p^{(a=1)}=\frac{1}{2(1-\rho_1)}.
+  \label{eq:gp}
+\end{equation}
+El predictor fijo $a=1$ de IMA ADPCM \cite{ima1992} aporta ganancia ($G_p>1$) solo si $\rho_1>1/2$, y se
+acerca al óptimo cuando $\rho_1\to1$. El paso del cuantificador de 4 bits se adapta muestra a muestra con
+una tabla de 89 valores aproximadamente geométrica: los códigos grandes lo agrandan y los pequeños lo
+achican, de modo que el paso sigue la envolvente de $|d[n]|$, que es la idea de la cuantificación adaptativa
+de Jayant \cite{cummiskey1973,jayant1974}. Así se aproxima, sin transmitir parámetros, un cuantificador de
+Lloyd-Max ajustado a la varianza local del error.
 
 \subsection{Wavelets}
-\pendiente{Análisis multirresolución, banco de dos canales con reconstrucción perfecta, lifting.}
+\label{sec:teo_wav}
+El análisis multirresolución \cite{mallat1989} descompone la señal con un banco de dos canales, paso bajo
+$h$ y paso alto $g[n]=(-1)^n h[L-1-n]$, seguidos de diezmado por 2, y repite la división sobre la rama paso
+bajo. Tras $J$ niveles quedan los detalles $d_1,\dots,d_J$, uno por octava, y una aproximación $a_J$. Para
+un banco ortogonal, la reconstrucción perfecta exige
+\begin{equation}
+  \sum_n h[n]=\sqrt2,\qquad \sum_n h[n]\,h[n-2k]=\delta[k],
+  \label{eq:rp}
+\end{equation}
+y la misma $h$ define la función de escala y la wavelet. Las Daubechies de soporte $2N$ \cite{daubechies1988}
+tienen $N$ momentos nulos: db2 (4 coeficientes) anula polinomios de grado 1 y Haar solo las constantes. El
+\emph{lifting} factoriza el banco en pasos de predicción y actualización que operan en el lugar y reducen las
+operaciones por par de muestras. El umbralado suave de Donoho y Johnstone \cite{donoho1994,donoho1995}
+reemplaza cada detalle $c$ por $\operatorname{sgn}(c)\max(|c|-\lambda,0)$ con
+$\lambda=\hat\sigma\sqrt{2\ln N}$ y $\hat\sigma=\operatorname{MAD}(d_1)/0.6745$.

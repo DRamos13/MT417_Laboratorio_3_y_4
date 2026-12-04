@@ -7,7 +7,6 @@ function [bitsPorTrama, mean_bits, padding] = mt417_longitud_trama(kbps, fs, nTr
 %     por trama: si lag > frac - 1 -> sin padding, lag -= frac; si no -> padding, lag += 1 - frac
 %   bitsPorTrama = 8 (whole + padding);  mean_bits = (bitsPorTrama - 168) / 2, con 168 = 32 bits de
 %   cabecera + 136 de informacion lateral en mono. Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 avg = 1152 / fs * (kbps * 1000 / 8);
 whole = floor(avg); frac = avg - whole; lag = -frac;
 bitsPorTrama = zeros(nTramas, 1); padding = zeros(nTramas, 1);

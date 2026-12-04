@@ -8,7 +8,7 @@
 %   3) Genera las senales sinteticas de prueba (WAV PCM 16 bits, mono).
 %   4) Comprueba la lectura del audio y el entramado en tramas de 1152.
 %
-% Ubicacion: parte1_mp3/  (tambien funciona desde la raiz del proyecto).
+% Ubicacion: parte1_mp3/p0_preparacion/ (funciona desde cualquier carpeta).
 % Los scripts posteriores solo LEEN datos/; este es el unico que los crea.
 clc; clear; close all;
 
@@ -21,12 +21,12 @@ end
 %% 1. Raiz del proyecto y carpetas (estructura exigida por el enunciado)
 rutaScript = fileparts(mfilename('fullpath'));
 if isempty(rutaScript), rutaScript = pwd; end
-[padre, nombre] = fileparts(rutaScript);
-if strcmpi(nombre,'parte1_mp3')
-    raiz = padre;
-else
-    raiz = rutaScript;
+% Sube desde parte1_mp3/p0_preparacion/ hasta la carpeta que contiene parte1_mp3/
+raiz = rutaScript;
+while ~exist(fullfile(raiz,'parte1_mp3'),'dir') && ~strcmp(raiz, fileparts(raiz))
+    raiz = fileparts(raiz);
 end
+if ~exist(fullfile(raiz,'parte1_mp3'),'dir'), raiz = pwd; end
 
 carpetas = {'parte1_mp3','parte2_firmware','hardware','datos','informe'};
 for k = 1:numel(carpetas)

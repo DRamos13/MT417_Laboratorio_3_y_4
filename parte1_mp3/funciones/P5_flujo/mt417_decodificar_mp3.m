@@ -15,7 +15,6 @@ function [pcm, info] = mt417_decodificar_mp3(bytes, H, B, D, opt)
 %   sintesis polifasica (mt417_polyphase_synthesis): la parte final es la de la cadena de Daniel (P1, P3).
 %   Si faltan datos (main_data_begin apunta antes del principio) o el codigo de Huffman no es valido, el granulo
 %   se silencia (xr = 0) y se cuenta en info.errores. Compatible con MATLAB R2021a.
-% Origen: P5 del grupo (W. G. Taipe), validado contra dist10; adaptado por Daniel Ramos a su cadena (P1-P3).
 if nargin < 5, opt = struct(); end
 if ~isfield(opt, 'verbose'), opt.verbose = false; end
 if ~isfield(opt, 'etapas'), opt.etapas = false; end

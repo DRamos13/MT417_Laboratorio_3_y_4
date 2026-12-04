@@ -14,7 +14,6 @@ function varargout = mt417_calc_scfsi(accion, varargin)
 %   ninguno corto (2), |En_tot0 - En_tot1| < 10 (1) y sum_sfb |en0 - en1| < 100 (1). Si se cumplen, cada banda
 %   scfsi se activa si sum |en0 - en1| < 10 y sum |xm0 - xm1| < 10 en esa banda (en: energia, xm: xmin).
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 switch accion
     case 'features'
         [xr, xm, bt] = deal(varargin{:});

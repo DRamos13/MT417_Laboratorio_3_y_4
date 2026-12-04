@@ -1,25 +1,524 @@
 \section{Parte II: sistema embebido}
 \label{sec:parte2}
 % Requisitos, arquitectura de hardware, arquitectura de firmware, resultados de P7 a P12 y discusion.
-% Fuente de los resultados: datos/resultados/LEEME_evidencias_parte2.md y carpetas P07..P12.
+% Fuente: datos/resultados/P07..P12 (registros de la consola serie del ESP32 y salidas de MATLAB) y
+% datos/resultados/LEEME_evidencias_parte2.md.
 
 \subsection{Requisitos y arquitectura de hardware}
-\pendiente{Cadena de conversión exigida (INMP441 -> ESP32 -> MAX98357A), pines, alimentación.}
+\label{sec:p2_hw}
+El sistema debe grabar, ecualizar y reproducir audio con los modos Grabar, Reproducir y Monitorear, y
+permitir activar el ecualizador y el filtro seleccionado. La cadena de conversión es la exigida por el
+enunciado (Tabla~\ref{tab:hw}). En la \emph{adquisición}, la presión acústica la convierte el transductor MEMS del INMP441, cuyo
+modulador $\Sigma\Delta$ y filtro de diezmado entregan palabras de 24 bits en ranuras I2S de 32 bits
+\cite{inmp441}. En la \emph{reproducción}, el ESP32 envía PCM de 16 bits por I2S al MAX98357A, que integra el
+convertidor y un amplificador clase D \cite{max98357}, hacia un parlante de \SI{4}{\ohm} y \SI{3}{W}. Los
+dos controladores I2S del ESP32 trabajan por separado: I2S0 recibe y I2S1 transmite. Los potenciómetros
+usan el ADC1, porque el ADC2 no está disponible con la radio activa \cite{esp32trm}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hardware y asignación de pines (montaje propio, primero en protoboard y al final en PCB; pines de referencia del enunciado).}
+  \label{tab:hw}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    Bloque & Componente & Pines del ESP32 / notas \\
+    \midrule
+    Procesador & ESP32-WROOM-32 (38 pines), \SI{240}{MHz}, sin PSRAM & 520 kB de SRAM \\
+    Micrófono & INMP441 (I2S0, maestro receptor) & SCK 32, WS 33, SD 35; L/R a GND \\
+    Salida & MAX98357A (I2S1) + parlante \SI{4}{\ohm}, \SI{3}{W} & BCLK 27, LRC 26, DIN 13; VIN \SI{5}{V} \\
+    Almacenamiento & microSD SDHC de 16 GB (SPI, \SI{10}{MHz}) & SCK 18, MISO 19, MOSI 23, CS 5 \\
+    Controles & 3 potenciómetros de \SI{10}{k\ohm} (ADC1, \SI{12}{dB}) & 34, 36, 39 \\
+              & pulsadores MODO, ACCIÓN, SELECCIÓN & 4, 14, 0 (BOOT); pull-up interno \\
+    Pantalla & OLED SSD1306 $128\times64$ (I2C, extensión) & SDA 21, SCL 22 \\
+    Desacoplo & \SI{1000}{\micro F} + \SI{100}{nF} en el MAX98357A y en la microSD; \SI{100}{nF} en el INMP441 y en cada potenciómetro & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsection{Arquitectura de firmware}
-\pendiente{Tareas de FreeRTOS, núcleos, colas, conmutación de bancos de coeficientes.}
+\label{sec:p2_fw}
+El firmware (ESP-IDF 5.5, Apéndice~\ref{ap:firmware}) parte del código base de otro grupo, que se reutilizó
+con autorización del docente. Sobre ese código hicimos cuatro cambios: una ganancia de grabación de
+\SI{+20}{dB}, la liberación de la memoria de la grabación en RAM antes de reproducir MP3 (P12(d)), un banco
+de prueba de LC3 reducido a 20 tramas por la falta de PSRAM y el promedio con \texttt{omitnan} en el análisis
+de P13(c). Todas las mediciones de esta sección se hicieron con nuestro montaje. El firmware sigue el
+Código~2 del enunciado y tiene tres tareas de FreeRTOS:
+\begin{itemize}
+  \item \texttt{audio} (núcleo 1, prioridad máxima $-2$): lee el I2S0 en bloques de 256 muestras
+        (\SI{5.8}{ms} a \SI{44.1}{kHz}) y aplica la cadena HPF $\to$ fuente $\to$ filtro $\to$ EQ
+        $\to g_c\to$ limitador $\to$ rampa antes de escribir en el I2S1. No se bloquea en nada que no sea
+        el I2S.
+  \item \texttt{sd\_io} (núcleo 0, prioridad 6): microSD, decodificadores (WAV, IMA, MP3) y codificador.
+        Se comunica con la tarea de audio por dos \emph{stream buffers}: el anillo de reproducción
+        (\SI{16}{kB}) y el de grabación (\SI{64}{kB}).
+  \item \texttt{ui} (núcleo 0, prioridad 5): consola serie, pulsadores, potenciómetros y mediciones.
+\end{itemize}
+Los coeficientes del EQ se cambian con dos bancos \texttt{eq\_bank\_t}. La tarea de UI calcula el banco
+inactivo y levanta una bandera; la tarea de audio, al empezar el bloque siguiente, copia los estados $w$ y
+conmuta el índice. Así nunca se filtra con una mezcla de coeficientes viejos y nuevos.
 
+% =====================================================================================================
 \subsection{Problema 7: adquisición}
-\pendiente{}
+\label{sec:p7}
+\paragraph{(a) INMP441 y frecuencia de muestreo.}
+Según la hoja de datos \cite{inmp441}, la sensibilidad es \SI{-26}{dBFS} a \SI{94}{dB} SPL, la SNR de
+\SI{61}{dBA}, el ruido equivalente de entrada de \SI{33}{dBA} SPL y el punto de sobrecarga de
+\SI{120}{dB} SPL. La respuesta es plana entre unos \SI{60}{Hz} y \SI{15}{kHz}, y el reloj SCK debe valer
+$64f_s$. Como la banda útil llega a \SI{15}{kHz}, Nyquist pide $f_s>\SI{30}{kHz}$: con \SI{16}{kHz} se
+pierde la mitad de la banda del micrófono. Por eso todo el sistema trabaja a $f_s=\SI{44.1}{kHz}$, que es
+también la de los MP3. Usar una sola frecuencia evita remuestrear y deja el high-shelf de \SI{8}{kHz}
+lejos de Nyquist (P9(b)). La frecuencia de \SI{16}{kHz} queda disponible por consola (P11(d)).
+
+\paragraph{(b) Formato y paso-alto.}
+El I2S0 funciona como maestro receptor en formato Philips, con ranuras de 32 bits. La muestra de 24 bits
+llega justificada a la izquierda: se desplaza 8 bits a la derecha con signo y se divide por $2^{23}$ para
+llevarla a $[-1,1)$. La continua se elimina con un paso-alto de primer orden
+$H(z)=g\,(1-z^{-1})/(1-a\,z^{-1})$ con $f_c=\SI{20}{Hz}$ ($a=0.99715$, $g=0.99858$). Se eligió \SI{20}{Hz}
+porque queda fuera de la banda audible: atenúa \SI{-0.17}{dB} a \SI{100}{Hz} y \SI{-0.002}{dB} a
+\SI{1}{kHz}, y su constante de tiempo, $1/(2\pi f_c)=\SI{8}{ms}$, elimina rápido el transitorio de
+arranque. La respuesta simulada coincide con la teórica en los cuatro puntos de control.
+
+\paragraph{(c) Respuesta medida.}
+Se reprodujeron tonos de \SI{100}{Hz} a \SI{8}{kHz} con el parlante de una laptop a distancia fija y se
+capturaron con el INMP441 (Fig.~\ref{fig:p7}a). No se dispuso de sonómetro, así que se reporta la respuesta
+relativa a \SI{1}{kHz} y no la absoluta en dBFS frente al SPL. La respuesta varía de \SI{-8.0}{dB}
+(\SI{8}{kHz}) a \SI{+12.2}{dB} (\SI{2}{kHz}), y el tono de \SI{100}{Hz} no se detectó (cota
+$\le\SI{-32}{dB}$). Esas variaciones superan con mucho la tolerancia del micrófono, por lo que las atribuimos
+al parlante de la laptop, que no reproduce graves, y a las reflexiones del recinto. La THD medida a
+\SI{1}{kHz} es de 0.67\,\%, lo que indica que la cadena de captura no distorsiona.
+
+\paragraph{(d) Ruido propio.}
+Se grabaron \SI{10}{s} en silencio y se estimó la PSD por Welch (189 segmentos; la PSD integrada coincide con
+el RMS temporal en \SI{0.05}{dB}). Entre \SI{20}{Hz} y \SI{20}{kHz} con ponderación A, el ruido es
+\SI{-77.5}{dBFS} con la misma referencia que la hoja de datos, \SI{9.5}{dB} por encima de los
+\SI{-87}{dBFS} especificados. Equivale a una SNR de \SI{51.5}{dBA} frente a \SI{61}{dBA}, y a un ruido
+equivalente de entrada de \SI{42.5}{dBA} SPL frente a \SI{33}{dBA}. La componente dominante está en
+\SI{118}{Hz} y durante la medición había un ventilador encendido en el recinto (Fig.~\ref{fig:p7}b). Por
+eso medimos ruido acústico del recinto, no el ruido eléctrico del micrófono, y el resultado es una cota
+superior del ruido propio.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{P07_microfono/p7c_respuesta_relativa.png}\caption{}\end{subfigure}
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{P07_microfono/p7d_ruido_welch.png}\caption{}\end{subfigure}
+  \caption{P7: (a) respuesta relativa a \SI{1}{kHz} (parlante + recinto + INMP441); (b) PSD del ruido en silencio
+           (Welch) con ponderación A.}
+  \label{fig:p7}
+\end{figure}
+
+% =====================================================================================================
 \subsection{Problema 8: filtros}
-\pendiente{}
-\subsection{Problema 9: ecualizador}
-\pendiente{}
-\subsection{Problema 10: grabación y códecs}
-\pendiente{}
+\label{sec:p8}
+\paragraph{(a) Filtros fundamentales.}
+Se diseñaron por bilineal con predistorsión (ec.~\ref{eq:bilineal}), a \SI{44.1}{kHz}, seis filtros: paso bajo
+Butterworth de orden 4 a \SI{4}{kHz}, paso alto Chebyshev I de orden 4 (\SI{1}{dB}) a \SI{100}{Hz}, paso banda
+a \SI{1}{kHz} ($Q=2$), notch a \SI{60}{Hz} ($Q=10$), peaking a \SI{1}{kHz} (\SI{+6}{dB}) y low-shelf a
+\SI{200}{Hz}, cada uno con su ecuación en diferencias por sección. Por ejemplo, el peaking queda
+$y[n]=1.0476x[n]-1.8850x[n-1]+0.8567x[n-2]+1.8850y[n-1]-0.9043y[n-2]$. La predistorsión se justifica con un
+Butterworth pedido a \SI{8}{kHz}: sin ella, el punto de \SI{-3}{dB} cae en \SI{7271}{Hz} (error de
+$-9.1$\,\%, igual al valor teórico $(f_s/\pi)\arctan(\pi f_c/f_s)$); con ella, cae exactamente en \SI{8000}{Hz}.
+
+\paragraph{(b) Forma de realización.}
+Las cuatro formas (directas I y II y sus transpuestas) necesitan 5 multiplicaciones y 4 sumas por sección.
+DF-I y TDF-I guardan 4 estados, y DF-II y TDF-II solo 2. La diferencia está en el comportamiento numérico.
+En DF-II los polos actúan primero y el nodo interno tiene ganancia $1/A(z)$: con un paso alto de
+\SI{20}{Hz} ese nodo llega a 2292 para una entrada de 0.25 RMS, mientras que en TDF-II llega a 0.05. En
+precisión simple, la SNR del error es parecida en las cuatro formas (\SIrange{67}{71}{dB} para ese paso alto),
+así que en coma flotante el rango dinámico no es crítico. Por memoria y por el tamaño de los nodos internos,
+la forma recomendada es TDF-II en cascada de secciones de segundo orden. La cascada es imprescindible: un
+Butterworth de orden 8 a \SI{200}{Hz} en forma directa con coeficientes de precisión simple tiene un polo de
+radio 1.19, es decir, es \emph{inestable}, mientras que las 4 secciones redondeadas conservan el radio
+exacto de 0.9945. En el código fuente de esp-dsp \cite{espdsp}, \texttt{dsps\_biquad\_f32\_ae32} implementa
+DF-II, no transpuesta: calcula $d=x-a_1w_1-a_2w_2$ y $y=b_0d+b_1w_1+b_2w_2$. Como $a_1$ y $a_2$ se restan,
+el denominador es $1+a_1z^{-1}+a_2z^{-2}$, la misma convención que \texttt{[b,a]} de MATLAB.
+
+\paragraph{(c) Low-shelf y precisión.}
+Para un low-shelf de \SI{200}{Hz} y \SI{+12}{dB}, el radio de los polos pasa de $r=0.9614$ a \SI{16}{kHz} a
+$r=0.9858$ a \SI{44.1}{kHz}. La desviación máxima de $|H|$ al redondear a precisión simple sube de
+$3.8\times10^{-5}$ a $1.8\times10^{-4}$~dB, y en general crece con $f_s$ hasta $2.5\times10^{-2}$~dB a
+\SI{176.4}{kHz}. La causa es que, con $f_0$ fijo, al subir $f_s$ el ángulo $\omega_0$ se achica, $a_1\to-2$,
+$a_2\to1$ y la respuesta en graves depende de la diferencia $1+a_1+a_2$, cada vez más pequeña, que el
+redondeo altera. A \SI{44.1}{kHz} el efecto es despreciable.
+
+\paragraph{(d)--(e) FIR frente a biquad.}
+Se compararon un FIR de orden 64 con ventana de Hamming y un biquad Butterworth, ambos de corte
+$f_c=\SI{4}{kHz}$ a $f_s=\SI{16}{kHz}$. El FIR atenúa \SI{57.5}{dB} desde \SI{5}{kHz} con fase lineal y un
+retardo de \SI{2}{ms}. El biquad atenúa solo \SI{7.8}{dB} en \SI{5}{kHz}, pero su retardo es de
+\SI{0.04}{ms} y necesita 5 multiplicaciones por muestra frente a 65 (Tabla~\ref{tab:p8e}). Los coeficientes
+se exportaron a una cabecera de C en precisión simple. En el ESP32, ambos filtros se ejecutaron con
+\texttt{dsps\_fir\_f32} y \texttt{dsps\_biquad\_f32} sobre un barrido digital; la respuesta medida coincide
+con la de MATLAB con un error de \SI{0.088}{dB} en el FIR y \SI{0.025}{dB} en el biquad
+(Fig.~\ref{fig:p8p9}a). Las versiones en ensamblador (ae32) y en C genérico (ansi) producen resultados
+idénticos, pero el biquad ae32 es 1.7 veces más rápido.
+
+\begin{table}[htbp]
+  \centering
+  \caption{P8(e) y P9(b): ciclos por muestra en el ESP32 a \SI{240}{MHz} (bloques de 256, 50 repeticiones).}
+  \label{tab:p8e}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Rutina & ciclos/muestra & CPU a \SI{44.1}{kHz} \\
+    \midrule
+    FIR 65 coeficientes, esp-dsp ae32 (ensamblador) & 289.6 & 5.31\,\% \\
+    FIR 65 coeficientes, esp-dsp ansi (C genérico)  & 366.7 & 6.73\,\% \\
+    Biquad, esp-dsp ae32 & 17.4 & 0.32\,\% \\
+    Biquad, esp-dsp ansi & 29.4 & 0.53\,\% \\
+    Biquad TDF-II en C propio & 30.3 & 0.55\,\% \\
+    EQ de 3 biquads ae32 + ganancia compensada & 58.5 & 1.07\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================================================
+\subsection{Problema 9: ecualizador paramétrico}
+\label{sec:p9}
+\paragraph{(a) Derivación y cascada.}
+Los coeficientes se obtuvieron de los prototipos analógicos con la ec.~\ref{eq:bilineal}, y coinciden con las
+fórmulas de \cite{rbj_cookbook} en 75 casos con un error menor que $4.4\times10^{-16}$. Como el producto de
+transferencias racionales es la transferencia de la cascada, $H=H_{LS}H_{PK}H_{HS}$, y entonces
+$20\log|H|=\sum_k20\log|H_k|$ exactamente. Numéricamente, la diferencia es menor que $3\times10^{-9}$~dB. Sin
+embargo, la ganancia en cada $f_0$ no es la configurada, por dos razones (Tabla~\ref{tab:p9a}):
+\begin{itemize}
+  \item Un shelving de $G$ dB vale exactamente $G/2$ dB en su $f_0$.
+  \item Las colas de las otras secciones suman en cada $f_0$. Con $[+12,+12,+12]$, por ejemplo, en
+        \SI{200}{Hz} se obtienen \SI{7.19}{dB} y no \SI{6}{dB}.
+\end{itemize}
+Para el usuario, la perilla fija la ganancia de la meseta, no la ganancia en $f_0$. Para los shelving, $Q=1/\sqrt2$
+equivale a la pendiente $S=1$: con $S=1$, $\alpha=\tfrac{\sin\omega_0}{2}\sqrt{(A+1/A)(1/S-1)+2}=\sin\omega_0/\sqrt2$,
+que es $\sin\omega_0/(2Q)$ con $Q=1/\sqrt2$. Los coeficientes coinciden con diferencia nula.
+
+\begin{table}[htbp]
+  \centering
+  \caption{P9(a): ganancia real en cada $f_0$ frente a la configurada ($Q=0.707$, $f_s=\SI{44.1}{kHz}$).}
+  \label{tab:p9a}
+  \small
+  \begin{tabular}{ccc}
+    \toprule
+    Configurada [dB] (200 Hz / 1 kHz / 8 kHz) & Real en cada $f_0$ [dB] & $\max|H|$ [dB] \\
+    \midrule
+    $+12$ / $0$ / $0$     & 6.00 / 0.03 / 0.00   & 12.00 \\
+    $0$ / $+12$ / $0$     & 1.19 / 12.00 / 0.39  & 12.00 \\
+    $+12$ / $+12$ / $+12$ & 7.19 / 12.03 / 6.39  & 12.03 \\
+    $+12$ / $-12$ / $+12$ & 4.81 / $-11.97$ / 5.61 & 12.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{(b) Implementación y Nyquist.}
+El EQ son tres secciones \texttt{dsps\_biquad\_f32}. Se eligió IIR porque cuesta 58.5 ciclos por muestra
+(1.07\,\% de CPU). Un FIR de fase lineal con resolución suficiente en \SI{200}{Hz} a \SI{44.1}{kHz}
+necesitaría cientos de coeficientes, a unos 4.5 ciclos por coeficiente según la Tabla~\ref{tab:p8e}. Los
+coeficientes se recalculan cada vez que cambia $f_s$. Con $f_s=\SI{16}{kHz}$, el high-shelf de \SI{8}{kHz}
+tiene $\omega_0=\pi$, $\sin\omega_0=0$ y $\alpha=0$, y queda $b=a=[1,2,1]$: polos y ceros dobles en $z=-1$
+que se cancelan, de modo que $H=1$ y la banda de agudos desaparece. Lo resolvimos de dos maneras: el sistema
+trabaja a \SI{44.1}{kHz} (P7(a)), donde $\omega_0=1.14$~rad, y cuando se cambia a \SI{16}{kHz} el
+firmware desplaza la banda a $0.45f_s=\SI{7.2}{kHz}$ y lo avisa por consola.
+
+\paragraph{(c) Margen.}
+Con una señal sintética de graves y ruido rosa a \SI{-11.6}{dBFS} RMS, un EQ $[+12,0,0]$ sin margen
+recorta el 31\,\% de las muestras. Se compararon tres estrategias:
+\begin{itemize}
+  \item \emph{Preatenuación fija} de \SI{-12}{dB}: nunca recorta, pero baja \SI{12}{dB} aunque el EQ
+        esté plano.
+  \item \emph{Limitador}: comprime la señal.
+  \item \emph{Ganancia compensada} $g_c=1/\max|H|$, calculada junto con el banco: no recorta y no atenúa
+        si el EQ es plano o solo corta.
+\end{itemize}
+Se adoptó la ganancia compensada más un limitador a \SI{-1}{dBFS} como seguro, porque $\max|H|$ no acota el
+pico en el tiempo, ya que la fase puede sumar componentes.
+
+\paragraph{(d) Respuesta medida.}
+Se inyectó ruido blanco digital en la entrada del EQ del ESP32 y se capturó la salida. La respuesta
+estimada con $\hat H=\hat S_{xy}/\hat S_{xx}$ coincide con la teórica para refuerzo de graves, recorte de
+medios y realce de agudos de \SI{9}{dB}, con errores máximos de 0.063, 0.018 y \SI{0.004}{dB} entre
+\SI{20}{Hz} y \SI{20}{kHz} (Fig.~\ref{fig:p8p9}b). Antes de medir, el estimador se validó en MATLAB, con
+un error menor que \SI{0.04}{dB} y una coherencia mayor que 0.998.
+
+\paragraph{(e) Potenciómetros.}
+El ADC1 se caracterizó con un multímetro en 7 puntos. La recta de ajuste en \SIrange{0.5}{2.6}{V} es
+$\text{raw}=1.256\,\text{mV}-138.6$, pero en los extremos el ADC no es lineal: lee \SI{143}{mV} con
+\SI{0}{V} (zona muerta) y satura en 4095 por encima de unos \SI{3.1}{V}. Por eso se usan la calibración
+por ajuste lineal de ESP-IDF y solo el tramo de \SIrange{150}{2950}{mV}. La lectura se filtra en cuatro etapas:
+\begin{itemize}
+  \item se lee a \SI{50}{Hz} y se promedian 8 conversiones;
+  \item se aplica un filtro exponencial con $\alpha=0.25$;
+  \item la ganancia se cuantiza en pasos de \SI{0.5}{dB};
+  \item una histéresis de \SI{0.35}{dB} evita que salte entre dos pasos.
+\end{itemize}
+Con el potenciómetro quieto durante \SI{15}{s} no hubo ningún recálculo. Girándolo lento y rápido con un tono
+de \SI{1}{kHz} no se oyeron clics, gracias a la conmutación de bancos al inicio del bloque. Lo que sí se oye
+es el cambio de volumen que introduce $g_c$, porque es su función.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{P08_filtros/p8e_prueba_filtros.png}\caption{}\end{subfigure}
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{P09_ecualizador/p9d_eq_medido.png}\caption{}\end{subfigure}
+  \caption{(a) P8(e): FIR y biquad ejecutados en el ESP32 (puntos) frente al diseño (línea). (b) P9(d): EQ medido
+           en el ESP32 con $\hat S_{xy}/\hat S_{xx}$ en tres configuraciones de $\pm\SI{9}{dB}$.}
+  \label{fig:p8p9}
+\end{figure}
+
+% =====================================================================================================
+\subsection{Problema 10: grabación y compresión}
+\label{sec:p10}
+\paragraph{(a) WAV y latencia de la microSD.}
+El escritor arma la cabecera RIFF/WAV, escribe en bloques de \SI{4096}{B} (múltiplo de 512) y, al cerrar,
+actualiza los tamaños de \texttt{RIFF} y \texttt{data}. En las grabaciones registradas, la escritura de
+\SI{4096}{B} tardó \SI{7.4}{ms} en promedio y \SI{17.3}{ms} en el peor caso. Se grabó también un archivo de
+\SI{60}{s} sin pérdidas (GRAB0005), pero las evidencias no conservan su histograma de latencias. El búfer
+se dimensionó para el peor caso: en \SI{17.3}{ms} llegan \SI{1525}{B} a \SI{88.2}{kB/s}. Con margen $\times2$
+más un bloque de escritura bastan \SI{8}{kB}; el anillo reservado es de \SI{64}{kB} (\SI{743}{ms}) y nunca
+pasó de \SI{1.5}{kB}. En ninguna grabación se perdieron muestras.
+
+\paragraph{(b) Ganancia de predicción.}
+De la ec.~\ref{eq:gp}, el predictor de IMA aporta ganancia si $\rho_1>1/2$. En la voz grabada con el sistema
+(GRAB0006) se midió $\rho_1=0.927$: la ganancia sería $G_p=\SI{8.54}{dB}$ con el coeficiente óptimo y es
+\SI{8.38}{dB} con $a=1$. En la música densa de la Parte I, $\rho_1=0.975$ y los valores son 13.02 y
+\SI{12.96}{dB}. Con $\rho_1$ cercano a 1, el predictor fijo pierde menos de \SI{0.2}{dB} frente al óptimo.
+
+\paragraph{(c) Codificador IMA ADPCM.}
+El codificador y el decodificador están escritos en C sin bibliotecas (\texttt{ima\_adpcm.c}), con una
+referencia en MATLAB (\texttt{mt417\_adpcm\_cod}). Con \texttt{nBlockAlign}$=256$~B en mono, cada bloque
+tiene una cabecera de 4 bytes (la muestra inicial exacta y el índice) y 252 bytes de códigos de 4 bits.
+Eso da $1+2\cdot252=505$ muestras por bloque y una razón de compresión exacta de
+$505\cdot2/256=3.945{:}1$, es decir, \SI{178.8}{kbit/s} a \SI{44.1}{kHz}. El flujo que produce el ESP32 es
+idéntico bit a bit al de la PC (Adler-32 \texttt{0xFB661277} en ambos).
+
+\paragraph{(d) WAV frente a ADPCM.}
+Sobre la voz GRAB0006, ADPCM ocupa 223\,744 bytes frente a 882\,000 (3.94:1) y da una SNR de
+\SI{27.2}{dB} y una SNR segmentada de \SI{29.5}{dB}. En el ESP32 cuesta 83.9 ciclos por muestra al codificar
+y 43.5 al decodificar (1.5 y 0.8\,\% de CPU a \SI{44.1}{kHz}), mientras que WAV es una copia. Frente al MP3
+propio aplicado a la misma voz (\S\ref{sec:discusion}), ADPCM necesita \SI{179}{kbit/s} para la NMR que el
+MP3 alcanza con unos \SI{128}{kbit/s}. ADPCM codifica la \emph{forma de onda}: su ruido sigue a la
+envolvente pero es blanco dentro de cada tramo. El MP3 codifica de forma \emph{perceptual} y moldea el ruido
+por banda bajo la máscara.
+
+\paragraph{(e) Grabación en RAM.}
+\SI{5}{s} a \SI{16}{kHz} son 80\,000 muestras: \SI{160}{kB} en \texttt{int16}, \SI{320}{kB} en
+\texttt{float} y \SI{40.7}{kB} en IMA ADPCM. Nuestro ESP32-WROOM-32 no tiene PSRAM y su mayor bloque
+contiguo de SRAM es de \SI{86}{kB}, así que la grabación se guarda en ADPCM en la SRAM interna. A
+\SI{44.1}{kHz}, los 5 s necesitan \SI{112}{kB} y no caben, y el firmware lo informa. El ciclo
+grabar $\to$ EQ $\to$ reproducir funcionó con el EQ $[+12,0,-12]$, sin subdesbordes.
+
+\paragraph{(f) LC3 (optativo).}
+Se integró LC3 a \SI{44.1}{kHz}, con tramas de 480 muestras (\SI{10.9}{ms}), y se aplicó a la voz
+GRAB0006. A 128, 96 y \SI{64}{kbit/s} la SNR es de 28.9, 24.0 y \SI{16.8}{dB}, frente a \SI{27.2}{dB} de
+ADPCM a \SI{179}{kbit/s}. El costo es alto: codificar lleva unos 4100 ciclos por muestra (76\,\% de un núcleo)
+y decodificar unos 1550 (28\,\%), con \SI{9}{kB} y \SI{10}{kB} de memoria. La MDCT del LC3 es la misma
+transformada con solapamiento del 50\,\% del Problema 3, con ventanas de bajo retardo y tramas más
+cortas: el retardo total es de 120 muestras (\SI{2.7}{ms}), frente a 1057 del MP3.
+
+% =====================================================================================================
 \subsection{Problema 11: reproductor}
-\pendiente{}
-\subsection{Problema 12: integración}
-\pendiente{}
+\label{sec:p11}
+\paragraph{(a) Decodificador de punto fijo.}
+Se integró Helix \cite{helix}. Sus módulos siguen los bloques del decodificador del Problema 5:
+\begin{itemize}
+  \item \texttt{bitstream.c}: cabecera e información lateral;
+  \item \texttt{scalfact.c}: factores de escala, incluido \texttt{scfsi};
+  \item \texttt{huffman.c}: pares y cuádruplas;
+  \item \texttt{dequant.c} y \texttt{dqchan.c}: recuantificación $|x|^{4/3}2^{\dots}$;
+  \item \texttt{stproc.c}: estéreo;
+  \item \texttt{imdct.c}: mariposas de anti-alias, IMDCT, ventana y solapamiento;
+  \item \texttt{dct32.c}, \texttt{polyphase.c} y \texttt{subband.c}: banco de síntesis.
+\end{itemize}
+Tres decisiones de punto fijo lo hacen viable en tiempo real:
+\begin{itemize}
+  \item enteros de 32 bits con la coma en una posición fija por etapa, por ejemplo 25 bits fraccionarios
+        tras recuantificar;
+  \item productos con \texttt{MULSHIFT32}, que se queda con la mitad alta de $32\times32$ bits;
+  \item tablas precalculadas para $x^{4/3}$ y los cosenos, y una DCT rápida de 32 puntos en lugar de la matriz
+        de síntesis.
+\end{itemize}
+
+\paragraph{(b) Procesamiento.}
+La salida de los tres decodificadores pasa por el filtro seleccionado, el EQ y el limitador antes del I2S1.
+Se cambiaron el filtro y el EQ durante la reproducción y los cambios se oyen de inmediato. Como el MAX98357A es
+mono, los archivos estéreo se \emph{mezclan a mono antes de procesar}: cuesta la mitad y el resultado es
+idéntico al de procesar cada canal y mezclar después, porque la cadena es lineal salvo el limitador.
+
+\paragraph{(c) Tiempo real.}
+Se reprodujo completa una canción de \SI{4}{min} con el EQ activo (Tabla~\ref{tab:p11c}). Decodificar una
+trama de \SI{26.12}{ms} toma \SI{3.9}{ms} en promedio a \SI{128}{kbit/s} y \SI{4.1}{ms} a
+\SI{320}{kbit/s}; el peor caso es el 24\,\% de la trama. La DMA usa 6 descriptores de 256 tramas por
+sentido (\SI{12}{kB} de entrada y \SI{6}{kB} de salida), es decir, \SI{34.8}{ms} por cola. La latencia
+de salida es la de esa cola más el anillo de reproducción, y absorbe el peor caso de lectura de la microSD
+(\SI{9.3}{ms}). En ninguna de las dos tasas hubo subdesbordes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{P11(c): reproducción completa (\SI{240.67}{s}, 9213 tramas) con EQ $[+6,0,-6]$.}
+  \label{tab:p11c}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    & \SI{128}{kbit/s} & \SI{320}{kbit/s} \\
+    \midrule
+    Decodificación por trama, media / peor [ms] & 3.88 / 5.92 & 4.11 / 6.30 \\
+    Lectura de la microSD, media / peor [ms] & 1.01 / 9.23 & 2.51 / 9.27 \\
+    CPU núcleo 0 (\texttt{sd\_io}) / núcleo 1 (\texttt{audio}) & 18.2 / 15.5\,\% & 22.8 / 15.4\,\% \\
+    Subdesbordes del I2S / errores de decodificación & 0 / 0 & 0 / 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{(d) Cambio de frecuencia de muestreo.}
+Al pasar de un MP3 a \SI{44.1}{kHz} a un WAV a \SI{16}{kHz}, y de vuelta, la tarea de audio sigue tres
+pasos: lleva la salida a cero con una rampa de un bloque, vacía la DMA y reconfigura el I2S, y luego
+recalcula el HPF, el filtro y el EQ. No se oyeron clics en ninguno de los dos sentidos.
+
+\paragraph{(e) Distorsión.}
+La SNR teórica de un convertidor ideal de $b$ bits es $6.02b+1.76$~dB: \SI{98.1}{dB} con 16 bits hacia el
+MAX98357A y \SI{49.9}{dB} con el DAC interno de 8 bits. El DAC interno no se midió, porque no se tenía
+entrada de línea ni amplificador para él. El tono de \SI{1}{kHz} por el MAX98357A, medido con el INMP441 a
+\SI{10}{cm}, dio una THD acústica del 17 al 44\,\% según el nivel, dominada por los armónicos impares, en
+especial el tercero. Para ubicar la distorsión se hicieron cuatro comprobaciones:
+\begin{itemize}
+  \item La salida digital del ESP32, capturada antes del I2S, tiene una THD menor que $10^{-5}$\,\% (armónicos a
+        \SI{-140}{dBc}).
+  \item El micrófono de la laptop sobre el mismo parlante mide una THD del 21\,\%.
+  \item El INMP441 con el parlante de la laptop mide 0.67\,\% (P7(c)).
+  \item Revisar las conexiones y sujetar el parlante no cambió el resultado.
+\end{itemize}
+La distorsión está, por tanto, en el amplificador o en el parlante, no en la cadena digital ni en el micrófono.
+Como el MAX98357A especifica una THD+N del orden de 0.02\,\% \cite{max98357}, lo más probable es el
+parlante pequeño sin caja. Para confirmarlo haría falta otro parlante o un osciloscopio.
+
+% =====================================================================================================
+\subsection{Problema 12: integración y validación}
+\label{sec:p12}
+\paragraph{(a) Interfaz y tareas.}
+La máquina de estados tiene tres modos que se recorren en ciclo con el pulsador MODO:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+  \toprule
+  Modo & ACCIÓN & SELECCIÓN \\
+  \midrule
+  \textsc{Monitorear} & activa o desactiva el EQ & cicla el filtro (ninguno, paso bajo, paso alto, notch, paso banda) \\
+  \textsc{Reproducir} & reproduce o para la pista & pasa a la pista siguiente \\
+  \textsc{Grabar} & graba o para & cambia el formato (WAV o IMA) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+Una pulsación larga de MODO detiene todo. En la prueba con los tres pulsadores, cada pulsación produjo un
+único evento, sin rebotes. Las tareas, núcleos, prioridades y mecanismos de sincronización son los de
+\S\ref{sec:p2_fw}.
+
+\paragraph{(b) Latencia.}
+Se emitió una ráfaga de \SI{2}{kHz} por el parlante, se capturó con el micrófono a \SI{10}{cm} y se midió
+el retardo por correlación. La mediana de tres medidas es \SI{13.20}{ms}. Restando el camino acústico
+(\SI{0.29}{ms}), la latencia del sistema es de \SI{12.91}{ms}. Se reparte en cuatro aportes:
+\begin{itemize}
+  \item el bloque de entrada: \SI{5.8}{ms} (256 muestras);
+  \item el procesamiento: \SI{0.06}{ms};
+  \item la cola de salida: hasta \SI{29}{ms} ($5\times256$ muestras) en el peor caso, menos en la medición
+        porque la cola no está llena;
+  \item el diezmado y la interpolación de los convertidores: menos de \SI{1}{ms}.
+\end{itemize}
+En el modo Monitorear, el micrófono escucha al parlante con ese retardo, y si la ganancia del lazo supera
+\SI{0}{dB} en alguna frecuencia el sistema se acopla. Para mitigarlo se puede bajar la ganancia de monitor,
+aplicar un notch en la frecuencia del acople, alejar y orientar el micrófono, o usar audífonos.
+
+\paragraph{(c) Presupuesto de recursos.}
+La Tabla~\ref{tab:p12c} resume la memoria y la CPU de cada modo.
+\begin{itemize}
+  \item \emph{Memoria fija:} \SI{64}{kB} para el anillo de captura y grabación, \SI{16}{kB} para el de
+        reproducción y \SI{11}{kB} estáticos.
+  \item \emph{Memoria bajo demanda:} unos \SI{28}{kB} de Helix con su entrada, y \SI{14}{kB} para la wavelet.
+  \item \emph{Pilas:} \SI{6}{kB} para \texttt{audio} y \SI{8}{kB} para \texttt{ui} y \texttt{sd\_io}; quedan
+        libres como mínimo 3.3, 4.6 y \SI{4.9}{kB}.
+  \item \emph{PSRAM:} no hay; todo cabe en la SRAM interna.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{P12(c): CPU por núcleo y memoria libre en cada modo (\SI{44.1}{kHz}, ventana de \SI{5}{s}).}
+  \label{tab:p12c}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Modo & CPU núcleo 0 & CPU núcleo 1 & heap libre / mínimo \\
+    \midrule
+    Monitorear (EQ activo) & $<0.5$\,\% & 15.2\,\% & 162 / 141 kB \\
+    Grabar (IMA a microSD) & 4.2\,\% & 12.4\,\% & 161 / 158 kB \\
+    Reproducir WAV \SI{705}{kbit/s} & 13.4\,\% & 14.7\,\% & 162 / 158 kB \\
+    Reproducir MP3 \SI{128}{kbit/s} + EQ & 18.2\,\% & 15.5\,\% & 133 / 133 kB \\
+    Reproducir MP3 \SI{320}{kbit/s} + EQ & 22.8\,\% & 15.4\,\% & 133 / 132 kB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{(d) Prueba de resistencia.}
+Se corrieron \SI{30}{min} en ciclos de 8 etapas de \SI{20}{s}: monitor con EQ al azar, tono a \SI{16}{kHz},
+ruido con paso bajo, reproducción de MP3, grabación IMA, grabación en RAM, RAM con EQ y wavelet, y silencio.
+En la primera corrida no hubo reinicios, subdesbordes ni muestras perdidas, pero en una etapa de
+reproducción hubo un \emph{fallo de memoria}: Helix no pudo reservar sus \SI{24}{kB} porque la grabación en
+RAM de la etapa anterior seguía ocupando \SI{67}{kB}, y la memoria libre mínima bajó a \SI{4.9}{kB}. Lo
+corregimos liberando esa grabación antes de reproducir. En la repetición de 90 etapas no hubo errores,
+reinicios, subdesbordes ni pérdidas, y la memoria libre mínima fue de \SI{9.6}{kB}.
+
+\subsection{Montaje final en PCB y pantalla OLED}
+\label{sec:pcb}
+Las mediciones de P7 a P12 se hicieron sobre protoboard (17 al 29/11). La versión final se montó en una PCB
+de dos caras (revisión D), diseñada y soldada por el grupo, con el DevKit del ESP32, el INMP441, el
+MAX98357A, el lector microSD, tres potenciómetros, tres pulsadores, la OLED y los condensadores de
+desacoplo junto a cada módulo (Apéndice~\ref{ap:planos}, Fig.~\ref{fig:pcb}). Antes de energizarla se
+revisó la continuidad VIN--GND del amplificador y la orientación de los módulos. Luego se repitieron las
+pruebas principales con el mismo firmware (Tabla~\ref{tab:pcb}). Los registros del monitor serie y las
+fotos están en \texttt{datos/resultados/PCB\_validacion/}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Validación sobre la PCB (03--04/12/2026) frente a la protoboard.}
+  \label{tab:pcb}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXl@{}}
+    \toprule
+    Prueba & PCB & Protoboard \\
+    \midrule
+    Arranque, microSD, I2S & sin errores; 17 archivos listados & --- \\
+    MP3 \SI{128}{kbit/s} & 0 subdesbordes, peor trama 21.2\,\% & 0 subdesbordes \\
+    Grabación WAV \SI{5}{s} & 0 muestras perdidas & 0 \\
+    Potenciómetros & $-11.5$ a $+12$~dB; MP3 de \SI{86.6}{s} sin subdesbordes & $-11.5$~dB mín. \\
+    Pulsadores MODO, ACCIÓN, SELECCIÓN & los tres responden & los tres \\
+    Estrés & \SI{5}{min} (15 etapas): 0 subdesbordes, pérdidas ni reinicios & \SI{30}{min}: 0 \\
+    Heap mínimo en el estrés & 13\,368~B (\SI{5}{min}) & 9600~B (\SI{30}{min}) \\
+    Peor escritura en la microSD & \SI{25.9}{ms} & \SI{20.4}{ms} \\
+    MP3 con la OLED activa & 0 subdesbordes, peor trama 19.2\,\% & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Hubo tres observaciones. La resistencia R1 quedó de \SI{1}{k\ohm} en lugar de los \SI{100}{k\ohm} del
+diseño, sin efecto observado: el micrófono transmite y las grabaciones funcionan. En la PCB falla la carga
+automática del firmware (``Wrong boot mode detected'') y hay que entrar a mano al modo de descarga con BOOT
+y EN; probablemente alguna pista carga GPIO0 o EN. Y las pruebas de estrés no son equivalentes, porque
+duran 5 y \SI{30}{min}.
+
+\paragraph{Pantalla OLED (extensión).}
+Se escribió un controlador mínimo para la OLED SSD1306 de $128\times64$ por I2C (GPIO21 y 22), con una
+fuente propia de $5\times7$, y una tarea de prioridad 2 en el núcleo 0 que lee el estado del sistema y lo
+muestra 5 veces por segundo: modo, $f_s$, filtro, ganancias del EQ, archivo en curso y barras de nivel. Si
+la pantalla no responde, la tarea termina y el sistema sigue sin ella. Con la pantalla activa, el MP3 a
+\SI{128}{kbit/s} se reprodujo sin subdesbordes y su peor trama ocupó el 19.2\,\% del tiempo disponible.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.32\linewidth}\includegraphics[width=\linewidth]{figuras/pcb_soldada.jpg}\caption{PCB soldada.}\end{subfigure}\hspace{1cm}
+  \begin{subfigure}{0.32\linewidth}\includegraphics[width=\linewidth]{figuras/pcb_oled.jpg}\caption{En funcionamiento, con la OLED.}\end{subfigure}
+  \caption{Montaje final en la PCB revisión D.}
+  \label{fig:pcb}
+\end{figure}
+
 \subsection{Discusión de la Parte II}
-\pendiente{}
+\label{sec:p2_disc}
+Las tres tareas ocupan poco del ESP32: el núcleo de audio no pasa del 16\,\% en ningún modo, y decodificar
+MP3, el trabajo más pesado del núcleo 0, usa como máximo una cuarta parte de cada trama. El recurso escaso es la
+memoria. Sin PSRAM, el bloque contiguo más grande es de \SI{86}{kB}, lo que impide grabar en RAM a
+\SI{44.1}{kHz} en PCM y obliga a no tener en memoria a la vez la grabación en RAM y Helix (P12(d)). La cadena
+digital se verificó cuantitativamente contra MATLAB, con errores menores que \SI{0.1}{dB} en filtros y EQ y
+el flujo ADPCM idéntico bit a bit. Los dos puntos débiles del montaje son analógicos y acústicos: el ruido
+del recinto (P7(d)) y la distorsión del parlante (P11(e)). Ninguno se debe al procesamiento.

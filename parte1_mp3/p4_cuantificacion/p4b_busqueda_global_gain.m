@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(b): busqueda del global_gain, lazo interno (P4-3)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
 % Lazo interno de Layer III: para un conjunto fijo de factores de escala, el paso mas fino

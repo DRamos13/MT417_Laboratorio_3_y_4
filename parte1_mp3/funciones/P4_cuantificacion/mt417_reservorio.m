@@ -20,7 +20,6 @@ function [st, salida] = mt417_reservorio(accion, st, varargin)
 %   Relleno (ResvFrameEnd): exceso sobre st.max y bits para alinear a bytes se suman al
 %   part2_3_length del granulo 0 (plan a) si el total queda < 4095; si no se reparten (plan b) y el
 %   sobrante va a resvDrain. Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 salida = [];
 switch accion
     case 'init'

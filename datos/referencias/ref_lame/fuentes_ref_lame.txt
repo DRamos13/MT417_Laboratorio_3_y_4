@@ -1,5 +1,5 @@
 Referencias LAME para el Problema 6(e) (codificador maduro a igual tasa).
-Generadas por Claude el 13/11/2026 en su contenedor con el paquete de Python lameenc 1.9.0 (envoltura de libmp3lame),
+Generadas el 13/11/2026 con el paquete de Python lameenc 1.9.0 (envoltura de libmp3lame),
 a partir de datos/audio/{tono_1k,transitorios,musica_densa}.wav de Daniel Ramos:
   CBR 64, 96, 128 y 192 kbit/s, mono, 44.1 kHz, calidad 2 (set_quality(2): algoritmo de alta calidad, como -q 2).
 Se decodifican con mt417_decodificar_mp3 (decodificador propio, P5). El retardo de LAME se mide por correlacion.

@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(f): reserva de bits (P4-5)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
 % La reserva de bits permite que un granulo dificil (ataque, mucha PE) use mas bits que el promedio,

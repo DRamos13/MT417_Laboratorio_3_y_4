@@ -18,7 +18,6 @@ function [bytes, info] = mt417_escribir_mp3(E, H, B, cfg)
 %   Orden de bits dentro de un granulo: scalefac (slen1 / slen2 segun scalefac_compress), pares de big_values
 %   (codigo, linbits, signo), cuadruplas de count1 (codigo, signos) y relleno de unos hasta part2_3_length.
 %   Compatible con MATLAB R2021a.
-% Origen: P5 del grupo (W. G. Taipe), validado contra dist10; adaptado por Daniel Ramos a su cadena (P1-P3).
 if nargin < 4, cfg = struct(); end
 if ~isfield(cfg, 'orden_count1'), cfg.orden_count1 = 'iso'; end
 if ~isfield(cfg, 'fs'), cfg.fs = 44100; end

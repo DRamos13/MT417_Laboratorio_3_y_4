@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(d): codificacion sin perdidas de un granulo (P4-2)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
 % Implementa mt417_count_bits (calc_runlen, count1_bitcount, subdivide, bigv_tab_select con

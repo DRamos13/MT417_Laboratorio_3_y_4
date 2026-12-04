@@ -1,4 +1,91 @@
 \section{Wavelets en el ESP32}
 \label{sec:wavelets}
 % Viabilidad, implementacion y resultados del Problema 13. Fuente: datos/resultados/P13_wavelets.
-\pendiente{P13(a)--(e).}
+
+\paragraph{(a) Multirresolución y plano tiempo-frecuencia.}
+La DWT es el banco de dos canales de la \S\ref{sec:teo_wav} aplicado en cascada sobre la rama paso bajo. El
+filtro $h$ define la función de escala y $g[n]=(-1)^nh[L-1-n]$ define la wavelet, y la reconstrucción
+perfecta exige la ec.~\ref{eq:rp}. Ambas condiciones se verificaron para Haar y db2: la suma de $h$ es
+$\sqrt2$ y las correlaciones pares son menores que $10^{-16}$. Se compararon las tres particiones del plano
+tiempo-frecuencia sobre un bloque de 1152 muestras a \SI{44.1}{kHz} (Fig.~\ref{fig:p13}a):
+\begin{itemize}
+  \item el banco polifásico (P1): 32 bandas uniformes;
+  \item la MDCT larga (576 líneas) y la corta ($3\times192$) del P3;
+  \item la DWT con $J=5$: octavas, con buena resolución temporal en agudos y buena resolución frecuencial en
+        graves.
+\end{itemize}
+Las tres tienen 1152 celdas y la misma área media $\Delta t\,\Delta f=0.5$ (muestras por ciclos/muestra),
+porque todas tienen muestreo crítico. Lo que cambia entre ellas es la forma de las celdas.
+
+\paragraph{(b) Implementación por lifting.}
+La DWT directa e inversa para Haar y db2 se escribió en C por lifting (\texttt{mt417\_wavelet/dwt.c}), con
+$J=5$, tramas de 1024 muestras y extensión periódica, más una versión de referencia en MATLAB. En MATLAB, el
+lifting coincide con la convolución con un error de $4\times10^{-15}$ y reconstruye con un error de
+$7\times10^{-16}$ en 344 tramas. db2 anula una rampa salvo un coeficiente de borde, porque tiene dos momentos
+nulos; Haar no la anula. En el ESP32, el error de reconstrucción es de $1.2\times10^{-7}$, que es la
+precisión de \texttt{float}. Ida y vuelta, la transformada cuesta 175 ciclos por muestra con Haar y 243 con
+db2: el 3.2 y el 4.5\,\% de un núcleo a \SI{44.1}{kHz}, y como máximo \SI{14}{kB} de memoria. Por
+operaciones, el lifting debería ahorrar 1.2 veces (Haar) y 1.56 veces (db2) frente a la convolución, pero en
+ciclos medidos la convolución/lifting dio 0.91 y 1.09. Con tan pocas operaciones por par, el costo lo
+dominan los accesos a memoria y el control de los lazos (Haar gasta unos 17 ciclos por flop), y no las
+multiplicaciones. La DWT, por tanto, es viable en tiempo real con amplio margen.
+
+\paragraph{(c) Bandas y energía en tiempo real.}
+Con $J=5$ a $f_s=\SI{16}{kHz}$, las bandas son: $d_1$ de 4 a \SI{8}{kHz}, $d_2$ de 2 a 4, $d_3$ de 1 a 2,
+$d_4$ de 0.5 a 1, $d_5$ de 0.25 a \SI{0.5}{kHz} y $a_5$ de 0 a \SI{250}{Hz}. A \SI{44.1}{kHz}, la frecuencia
+del sistema, $a_5$ va de 0 a \SI{689}{Hz}, $d_5$ de 689 a \SI{1378}{Hz} y así sucesivamente hasta $d_1$,
+de 11.0 a \SI{22.05}{kHz}. Con la canción a \SI{128}{kbit/s} sonando, el ESP32 imprime cada \SI{23.2}{ms}
+la energía relativa de cada nivel (modo \texttt{wavelet on}). En la mayoría de las tramas, $a_5$, $d_5$ y
+$d_4$ suman más del 90\,\% de la energía, por ejemplo $a_5=17.5$, $d_5=46.6$ y $d_4=30.8$\,\%, y $d_1$ casi
+nunca pasa del 1\,\%. La relación con el EQ a \SI{44.1}{kHz} es esta:
+\begin{itemize}
+  \item el low-shelf de \SI{200}{Hz} actúa en $a_5$;
+  \item el peaking de \SI{1}{kHz} actúa en $d_5$;
+  \item el high-shelf de \SI{8}{kHz} actúa en $d_2$.
+\end{itemize}
+Las dos particiones son de ancho relativo constante, pero las octavas de la DWT están fijadas en
+$f_s/2^{k+1}$ y las bandas del EQ están donde las ubica el usuario.
+
+\paragraph{(d) Eliminación de ruido.}
+Se aplicó el umbralado suave de Donoho (db2, $J=5$, $N=1024$) a la música y a las castañuelas con ruido
+blanco y con el ruido real del INMP441 capturado en el P7(d), con SNR de entrada de 10 y \SI{20}{dB}
+(Fig.~\ref{fig:p13}b). Con el umbral universal, la SNR de salida \emph{no mejora}: con \SI{10}{dB} de
+entrada se obtienen 8.8 dB con ruido blanco y \SI{9.2}{dB} con ruido real. Hay dos motivos:
+\begin{itemize}
+  \item El umbral universal es conservador para audio, porque anula el 82\,\% de los detalles, también los de
+        la señal. Con $\lambda=0.3\lambda_u$ y ruido blanco, la música sube de 10 a \SI{14.1}{dB}, y el mejor $\alpha$ va de
+        0.5 con \SI{0}{dB} de entrada a 0.2 con \SI{20}{dB}.
+  \item El 83\,\% de la energía del ruido real está en $a_5$ (0 a \SI{689}{Hz}), que Donoho no umbraliza.
+        Con $J=8$ y $\hat\sigma$ estimado por nivel, la SNR sube a \SI{11.3}{dB}.
+\end{itemize}
+Los bordes se trataron de tres maneras, comparando el error en las 32 muestras de cada borde con el del
+centro de la trama: la extensión periódica deja 1.13 veces el error del centro, la simétrica 1.01 y el
+solapamiento con suma 1.00. Se eligió la extensión \emph{simétrica}, porque elimina el error de borde sin
+duplicar el cómputo, como haría el solapamiento. El paso bajo de \SI{4}{kHz} del P8, en cambio, \emph{baja}
+la SNR a valores entre \SI{-0.7}{dB} y \SI{3.6}{dB}, porque quita el contenido de la música por encima de \SI{4}{kHz} junto con el
+ruido. No se hizo una prueba de escucha. La comparación se apoya en las métricas
+(Apéndice~\ref{ap:tablas}) y los audios quedan en \texttt{datos/resultados/P13\_wavelets/p13d\_audios/}.
+Con ruido blanco, $0.3\lambda_u$ es la mejor variante en los dos niveles: gana \SI{4.1}{dB} con
+\SI{10}{dB} de entrada y \SI{1.7}{dB} con \SI{20}{dB}. Con el ruido real del INMP441, la mejora máxima es de
+apenas \SI{0.2}{dB} con \SI{10}{dB} de entrada, porque ese ruido cae casi todo en $a_5$. El paso bajo es la
+única variante que queda muy por debajo de la entrada en todos los casos. Su error está dominado por la
+señal que quita, no por el ruido que deja, así que se espera un sonido opaco más que ruidoso.
+
+\paragraph{(e) Compresor wavelet.}
+El compresor combina la DWT db2 o Haar, una cuantificación uniforme de paso $\delta$ con zona muerta (que
+actúa como umbral duro) y un código de Rice por subbanda. El flujo de bits se decodifica exactamente. En la
+música densa, a \SI{127}{kbit/s} da una SNR de \SI{26.8}{dB} pero una NMR de \SI{+6.7}{dB}, mientras que
+el MP3 propio a \SI{128}{kbit/s} da \SI{29.7}{dB} y \SI{-9.2}{dB}. A la tasa de ADPCM (\SI{179}{kbit/s}) da
+\SI{34.4}{dB} de SNR y \SI{+1.3}{dB} de NMR, frente a \SI{30.4}{dB} y \SI{-1.1}{dB} de ADPCM. El compresor
+es eficiente en forma de onda, porque concentra los bits en las pocas subbandas con energía. Su debilidad es
+que usa un solo $\delta$ para toda la trama y todas las subbandas, de modo que el ruido no sigue a la
+máscara. La comparación con los demás códecs sobre una misma señal está en la \S\ref{sec:discusion}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.43\linewidth}\includegraphics[width=\linewidth]{P13_wavelets/p13a_plano_tf.png}\caption{}\end{subfigure}
+  \begin{subfigure}{0.56\linewidth}\includegraphics[width=\linewidth]{P13_wavelets/p13d_resumen.png}\caption{}\end{subfigure}
+  \caption{P13: (a) partición del plano tiempo-frecuencia del banco polifásico, la MDCT y la DWT; (b) SNR de salida
+           de Donoho con \SI{10}{dB} de entrada y barrido de $\alpha$ en $\lambda=\alpha\lambda_u$.}
+  \label{fig:p13}
+\end{figure}

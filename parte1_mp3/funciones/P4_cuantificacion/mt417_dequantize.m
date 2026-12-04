@@ -6,7 +6,6 @@ function xr = mt417_dequantize(is, global_gain, scalefac_l, scalefac_s, preflag,
 %   Corto:  xr = sgn(is) |is|^(4/3) 2^((global_gain-210-8 sbg(w))/4) 2^(-sfm scalefac_s(sfb,w))
 %   is: 576 x 1 con signo, orden de dist10 (corto: 3*k + w). sfm = 0.5 (scalefac_scale = 0) o 1.
 %   Las lineas de la ultima banda no llevan factor de escala. Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 9 || isempty(subblock_gain), subblock_gain = [0 0 0]; end
 sfm = 0.5 * (1 + scalefac_scale);
 is = is(:);

@@ -1,7 +1,7 @@
 function p10_grabar_voz(nombre, segundos)
 %P10_GRABAR_VOZ Graba voz con el microfono de la LAPTOP para el P10(b) (rho1 de la voz). No usa el ESP32.
 %   p10_grabar_voz                     graba 8 s y guarda datos/voz_laptop.wav (44.1 kHz, mono, 16 bits)
-%   p10_grabar_voz('voz_gianpiero', 10)  otro nombre (debe empezar con "voz") y otra duracion
+%   p10_grabar_voz('voz_ejemplo', 10)    otro nombre (debe empezar con "voz") y otra duracion
 %   Luego correr p10b_ganancia_prediccion: toma todos los datos/voz*.wav.
 %   Usa audiorecorder (MATLAB base, sin toolboxes). Hablar normal a ~30 cm, en un cuarto silencioso.
 %   Mas adelante se puede repetir con el INMP441 (comando captura del firmware) para comparar microfonos.

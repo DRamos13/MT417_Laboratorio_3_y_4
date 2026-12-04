@@ -1,0 +1,36 @@
+Validacion PCB - 04/12/2026 - reproduccion con la pantalla OLED activa (firmware con tarea_oled)
+Objetivo: comprobar que la tarea de la OLED (nucleo 0, prioridad 2) no afecta la lectura/decodificacion.
+
+> parar
+Parado
+#REP_FIN ADPC0004.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 34.38 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1568 us, peor 2919 us (11.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.0 % en promedio | tramas 1323, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 87.0, peor 194.8 ciclos/muestra = 1.6 % de CPU (peor bloque 3.6 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> reproducir 3
+#REP ADPC0004.WAV | WAV IMA ADPCM 44100 Hz mono, 178 kbit/s, 36.79 s
+> reproducir 3
+#REP_FIN ADPC0004.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 15.23 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1570 us, peor 2935 us (11.2 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.0 % en promedio | tramas 589, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 87.1, peor 195.9 ciclos/muestra = 1.6 % de CPU (peor bloque 3.6 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+#REP ADPC0004.WAV | WAV IMA ADPCM 44100 Hz mono, 178 kbit/s, 36.79 s
+> parar
+Parado
+#REP_FIN ADPC0004.WAV | WAV IMA ADPCM 44100 Hz 1 canal(es) | 178 kbit/s | 4.30 s sonados
+  por trama de 1152 muestras (26.12 ms): lectura+decodificacion media 1563 us, peor 2882 us (11.0 % de la trama)
+  CPU del nucleo 0 para leer y decodificar: 6.0 % en promedio | tramas 172, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 86.7, peor 194.8 ciclos/muestra = 1.6 % de CPU (peor bloque 3.6 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0
+> reproducir CANC128.mp3
+MP3: etiqueta ID3v2 de 34 B saltada
+#REP CANC128.mp3 | MP3 MPEG-1 capa 3, 128 kbit/s, 44100 Hz, estereo | Helix reservo 24872 B
+> parar
+Parado
+#REP_FIN CANC128.mp3 | MP3 44100 Hz 2 canal(es) (mezclado a mono antes del filtro y el EQ) | 128 kbit/s | 16.19 s sonados
+  por trama de 1152 muestras (26.12 ms): decodificacion media 4136 us, peor 5021 us (19.2 % de la trama) | lectura microSD media 1217 us, peor 10997 us
+  CPU del nucleo 0 para decodificar: 20.5 % en promedio | tramas 627, errores de decodificacion 0
+  tarea de audio (nucleo 1): media 87.0, peor 194.8 ciclos/muestra = 1.6 % de CPU (peor bloque 3.6 %)
+  subdesbordes del I2S: 0 bloques (0 muestras de silencio) | errores de lectura I2S: 0

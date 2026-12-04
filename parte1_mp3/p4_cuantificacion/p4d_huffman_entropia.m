@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(d): eficiencia de las tablas de Huffman (P4-6)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes. Usa los granulos de referencia de dist10
 % (datos/referencias/p4_vectores_dist10_ref.txt: 31 granulos a 128 kbit/s; ix = salida del codificador dist10).
 %

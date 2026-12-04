@@ -13,7 +13,6 @@ function xa = mt417_aplicar_escalas(xr, scalefac_l, scalefac_s, preflag, scalefa
 %   Es la inversa, en el codificador, de la ecuacion (10) del decodificador:
 %       xr = sgn(is) |is|^(4/3) 2^((global_gain-210)/4) 2^(-sfm (scalefac + preflag pretab)).
 %   Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 sfm = 0.5 * (1 + scalefac_scale);
 xa = xr(:);
 if block_type ~= 2

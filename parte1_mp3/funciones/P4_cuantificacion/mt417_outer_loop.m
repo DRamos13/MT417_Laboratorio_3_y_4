@@ -34,7 +34,6 @@ function S = mt417_outer_loop(xr, xmin_l, xmin_s, max_bits, block_type, H, B, cf
 %     iteracion: paso, bits, part2_length, over, xfsf_max_ratio, nmr_l (21), nmr_s (12 x 3)).
 %   Si xr es todo cero: global_gain = 210, ix = 0, sin iteraciones (como dist10).
 %   scfsi no se usa (en mono dist10 nunca lo activa, hallazgo S). Compatible con MATLAB R2021a.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 8, cfg = struct(); end
 if ~isfield(cfg, 'orden_count1'), cfg.orden_count1 = 'iso'; end
 if ~isfield(cfg, 'busqueda'),     cfg.busqueda = 'binaria'; end

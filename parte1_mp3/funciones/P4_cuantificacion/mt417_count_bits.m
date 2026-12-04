@@ -20,7 +20,6 @@ function gi = mt417_count_bits(ix, block_type, H, B, cfg)
 %   corto: 12 lineas y resto, por banda y ventana, con table_select(1:2).
 %   Si big_values = 0 no hay regiones ni tablas (dist10 deja alli valores previos).
 %   Compatible con MATLAB R2021a. Las funciones locales estan comentadas con su origen.
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 if nargin < 5, cfg = struct(); end
 if ~isfield(cfg, 'orden_count1'), cfg.orden_count1 = 'iso'; end
 assert(any(strcmp(cfg.orden_count1, {'iso', 'dist10'})), 'orden_count1 invalido');

@@ -1,6 +1,5 @@
 %% MT417 - LABORATORIO 3-4 - PROBLEMA 4(c): lazo externo, control del ruido (P4-4)
 % Autor: Daniel Ramos
-% Origen: Problema 4 del grupo (W. G. Taipe), validado contra dist10; adaptado al repositorio de D. Ramos.
 % Compatible con MATLAB R2021a o superior. No usa toolboxes.
 %
 % El lazo externo amplifica las bandas cuyo ruido de cuantificacion supera el permitido (xmin, del

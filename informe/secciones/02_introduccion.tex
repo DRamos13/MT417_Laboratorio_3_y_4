@@ -1,8 +1,38 @@
 \section{Introducción}
 \label{sec:intro}
-% Contexto de la codificacion de audio y del procesamiento embebido, objetivos y contribuciones.
-\pendiente{Contexto: codificación perceptual (Johnston, Brandenburg, ASPEC, MPEG-1 Layer III) y audio embebido en el ESP32.}
+La codificación perceptual de audio quita lo que el oído no percibe, en lugar de reproducir la forma de
+onda. A fines de los años ochenta, los trabajos de Johnston sobre criterios perceptuales de ruido y entropía
+perceptual \cite{johnston1988transform,johnston1988pe} y los códecs OCF y ASPEC de Brandenburg
+\cite{brandenburg1987ocf,brandenburg1991aspec} llevaron a la norma MPEG-1 Audio \cite{iso11172,brandenburg1994iso}.
+Su capa III, el MP3, combina un banco polifásico, una MDCT con conmutación de ventanas, un modelo
+psicoacústico, un cuantificador no uniforme con lazos de control y códigos de Huffman, y logra calidad
+cercana a la del CD con una décima parte de la tasa \cite{pan1995tutorial,brandenburg1999mp3aac}. Hoy el
+audio también se procesa en microcontroladores de bajo costo como el ESP32: dos núcleos a \SI{240}{MHz},
+coma flotante de precisión simple y unos \SI{520}{kB} de SRAM. En ellos conviven filtros, ecualizadores y
+códecs de muy distinto costo, desde ADPCM hasta LC3.
 
-\pendiente{Objetivos (a)--(e) del enunciado, en una lista corta.}
+Este laboratorio tiene dos partes. En la primera se implementa el codificador MP3 desde cero en MATLAB y
+se mide su calidad. En la segunda se construye un sistema embebido que graba, ecualiza y reproduce audio, y
+el trabajo se cierra con una sección de investigación sobre wavelets en el mismo hardware.
 
-\pendiente{Contribuciones: códec MP3 propio validado contra dist10 e interoperable con ffmpeg; sistema embebido con EQ de tres bandas, ADPCM y LC3; DWT por lifting en el ESP32.}
+\paragraph{Objetivos.}
+\begin{enumerate}
+  \item Implementar y validar cada bloque del codificador MPEG-1 Layer III (P1--P5) y medir su tasa,
+        distorsión, calidad y complejidad (P6).
+  \item Construir un sistema basado en el ESP32 con INMP441 y MAX98357A que adquiera, filtre, ecualice,
+        grabe (WAV e IMA ADPCM) y reproduzca (MP3, WAV y ADPCM) en tiempo real (P7--P12).
+  \item Evaluar la viabilidad de la DWT en el ESP32 para análisis, eliminación de ruido y compresión (P13).
+  \item Comparar MP3, ADPCM, LC3 y compresión wavelet en una misma curva tasa-distorsión y en costo.
+\end{enumerate}
+
+\paragraph{Contribuciones.}
+\begin{itemize}
+  \item Un códec MP3 propio, validado bloque a bloque contra dist10, cuyo flujo decodifica ffmpeg sin
+        errores, con un decodificador propio y una prueba de escucha MUSHRA simplificada.
+  \item Un sistema embebido con tres tareas de FreeRTOS en dos núcleos, ecualizador de tres bandas sin clics
+        por conmutación de bancos, IMA ADPCM idéntico bit a bit a su referencia, reproducción MP3 de punto
+        fijo sin subdesbordes, LC3 como extensión optativa y una prueba de resistencia de \SI{30}{min}.
+  \item Una DWT por lifting en el ESP32 con medición de energía por octava en tiempo real, un estudio del
+        umbral de Donoho con el ruido real del micrófono y un compresor wavelet comparado con los demás
+        códecs sobre la misma señal y con las mismas métricas.
+\end{itemize}

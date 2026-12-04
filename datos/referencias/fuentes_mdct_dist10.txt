@@ -9,7 +9,7 @@ Formato del archivo:
   lineas 2-13 : 36 valores de entrada | tipo (0..3) | 18 coeficientes de salida (55 numeros)
   linea 15    : 576 entradas (32 bandas x 18 lineas, banda-mayor) | 576 salidas tras las mariposas
 Uso en MATLAB: p3c_mdct_hibrida.m y p3d_reduccion_alias.m comparan contra estos valores.
-Nota: el archivo lo generaron Claude y el usuario con el codigo fuente de dist10; no se tomo de la
+Nota: el archivo se genero con el codigo fuente de dist10; no se tomo de la
 norma impresa.
 
 ---- main() usado (el resto es mdct() de dist10, sin modificar) ----

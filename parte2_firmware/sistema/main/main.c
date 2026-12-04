@@ -73,6 +73,7 @@
 #include "reproductor.h"
 #include "mediciones.h"
 #include "lc3_prueba.h"
+#include "oled.h"
 
 static const char *TAG = "sistema";
 
@@ -1389,6 +1390,55 @@ static void tarea_ui(void *arg)
     }
 }
 
+/* ======================= Pantalla OLED (extension; I2C en GPIO21/22) =======================
+ * Tarea de baja prioridad en el nucleo 0: solo LEE el estado (modo, fs, filtro, EQ, niveles) y lo muestra.
+ * Si la pantalla no responde, la tarea termina y el resto del sistema sigue igual. */
+static void tarea_oled(void *arg)
+{
+    (void)arg;
+    if (oled_iniciar(PIN_OLED_SDA, PIN_OLED_SCL, OLED_COL_OFFSET, OLED_ROTAR_180) != 0) {
+        printf("OLED: no responde en 0x3C ni 0x3D (SDA=%d, SCL=%d); se sigue sin pantalla\n", PIN_OLED_SDA, PIN_OLED_SCL);
+        vTaskDelete(NULL);
+    }
+    printf("OLED: pantalla 128x64 iniciada (SDA=%d, SCL=%d)\n", PIN_OLED_SDA, PIN_OLED_SCL);
+    char t[24], nombre[16];
+    for (;;) {
+        nivel_t ni, no;
+        portENTER_CRITICAL(&s_mux);
+        ni = s_nivel_entrada; no = s_nivel_salida;
+        portEXIT_CRITICAL(&s_mux);
+
+        oled_limpiar();
+        oled_texto(0, 0, "MT417 Lab 3-4 | PDS");
+        snprintf(t, sizeof t, "Modo: %s", NOMBRE_MODO[s_modo]);
+        oled_texto(0, 1, t);
+        snprintf(t, sizeof t, "fs %d %s", s_fs, NOMBRE_FILTRO[s_filtro]);
+        oled_texto(0, 2, t);
+        if (s_eq_activo) snprintf(t, sizeof t, "EQ%+4.0f%+4.0f%+4.0f %s", s_g_db[0], s_g_db[1], s_g_db[2], s_pots_activos ? "pot" : "dB");
+        else             snprintf(t, sizeof t, "EQ off%s", s_pots_activos ? "  pots on" : "");
+        oled_texto(0, 3, t);
+        if (g_grab.activa) {
+            oled_texto(0, 4, "Grabando...");
+        } else if (g_rep.estado == REP_SONANDO) {
+            memcpy(nombre, g_rep.nombre, sizeof nombre - 1);
+            nombre[sizeof nombre - 1] = '\0';
+            snprintf(t, sizeof t, "> %s", nombre);
+            oled_texto(0, 4, t);
+        } else {
+            oled_texto(0, 4, "E/S libre");
+        }
+        const float ri = fmaxf(ni.rms_dbfs, -99.9f), ro = fmaxf(no.rms_dbfs, -99.9f);
+        oled_texto(0, 5, "In");
+        oled_barra(5, 20, 127, (ri + 80.0f) / 80.0f);     /* escala de -80 a 0 dBFS */
+        oled_texto(0, 6, "Out");
+        oled_barra(6, 20, 127, (ro + 80.0f) / 80.0f);
+        snprintf(t, sizeof t, "%5.1f %5.1f dBFS", ri, ro);
+        oled_texto(0, 7, t);
+        oled_actualizar();
+        vTaskDelay(pdMS_TO_TICKS(OLED_PERIODO_MS));
+    }
+}
+
 /* ======================= Arranque ======================= */
 
 void app_main(void)
@@ -1436,4 +1486,5 @@ void app_main(void)
     xTaskCreatePinnedToCore(tarea_audio, "audio", PILA_AUDIO, NULL, configMAX_PRIORITIES - 2, &s_h_audio, 1);
     vTaskDelay(pdMS_TO_TICKS(600));
     xTaskCreatePinnedToCore(tarea_ui, "ui", PILA_UI, NULL, PRIORIDAD_UI, &s_h_ui, 0);
+    xTaskCreatePinnedToCore(tarea_oled, "oled", PILA_OLED, NULL, PRIORIDAD_OLED, NULL, 0);   /* extension */
 }
