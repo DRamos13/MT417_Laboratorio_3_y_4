@@ -1,0 +1,61 @@
+% MT417 - Laboratorio 3-4 (2026-II)
+% Codificacion del MP3 y sistema embebido de grabacion, ecualizacion y reproduccion de audio
+% Compilar: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+% Entrega: renombrar el PDF a MT417_L34_GRUPO.pdf
+% Estructura: Seccion 7 del enunciado. Cuerpo (sin apendices) <= 30 paginas.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}, group-separator={\,}}
+\usepackage{caption,subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pdfpages}
+
+% Las figuras se toman directamente de datos/resultados (las genera main_parte1.m)
+\graphicspath{{../datos/resultados/}}
+
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single,
+        numbers=left, numberstyle=\tiny, keywordstyle=\color{blue!60!black},
+        commentstyle=\color{green!40!black}, showstringspaces=false,
+        literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+% Marca visible para lo que falta (buscar "PENDIENTE" antes de entregar)
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[PENDIENTE: #1]}}}
+
+\title{Codificación del MP3 y sistema embebido de grabación,\\ ecualización y reproducción de audio\\[4pt]
+       \large MT417 -- Laboratorio 3-4 de Procesamiento Digital de Señales (2026-II)}
+\author{\pendiente{integrantes del grupo}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{secciones/01_resumen}
+\tableofcontents
+\clearpage
+
+\input{secciones/02_introduccion}
+\input{secciones/03_marco_teorico}
+\input{secciones/04_parte1_mp3}
+\input{secciones/05_parte2_embebido}
+\input{secciones/06_wavelets}
+\input{secciones/07_discusion}
+\input{secciones/08_conclusiones}
+
+\bibliographystyle{ieeetr}
+\bibliography{referencias}
+
+\appendix
+\input{secciones/10_apendices}
+
+\end{document}

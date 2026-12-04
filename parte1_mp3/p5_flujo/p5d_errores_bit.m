@@ -72,6 +72,8 @@ for q = 1:numel(bers)
     end
     [yE, iE] = mt417_decodificar_mp3(bE, H, B, D);
     eG(q, :) = errGran(yE);
+    YE{q} = yE;                                                                                 %#ok<SAGROW>
+    alterados{q} = find(eG(q, :) > 1e-9);                                                       %#ok<SAGROW>
     % V2: trama de la ranura frente a trama del granulo duenno del bit
     sBit = cambia - 1;                 % las ranuras concatenadas SON el flujo de datos principales (sin CRC)
     otra = 0; enDatos = 0;
@@ -93,6 +95,31 @@ for q = 1:numel(bers)
         max(-1, min(1, yE(retardo+1:end))), 44100);
 end
 
+%% V4. Como es cada perturbacion (para describir el efecto audible a partir de mediciones)
+% Evento = granulos alterados consecutivos. Por evento: duracion, relacion senal/error local (energia de la
+% salida limpia frente a la del error en esos granulos) y centroide espectral del error.
+% Lectura (criterio aproximado, no un modelo de audicion): SER local < 10 dB -> el error compite con la musica
+% y se oye como un chasquido o rafaga; SER > 30 dB -> el error queda muy por debajo y probablemente se enmascara.
+fprintf('\nV4  Perturbaciones (evento = granulos alterados consecutivos; SER = senal/error local):\n');
+fprintf('    BER     eventos  dur. media  dur. max   SER<10 dB  10-30 dB  >30 dB   SER mediana  centroide del error (mediana)\n');
+ev = cell(1, numel(bers));
+for q = 1:numel(bers)
+    a = alterados{q};  if isempty(a), continue; end
+    corte = [0, find(diff(a) > 1), numel(a)];
+    nE = numel(corte) - 1;  E4 = zeros(nE, 4);          % duracion (ms), SER (dB), centroide (Hz), granulo inicial
+    for k = 1:nE
+        gg = a(corte(k)+1 : corte(k+1));
+        m = (gg(1)-1)*576 + 1 : min(gg(end)*576, numel(y0));
+        s = y0(m);  e = YE{q}(m) - s;
+        Ef = abs(fft(e)).^2;  f = (0:numel(e)-1)'*44100/numel(e);  h = f <= 22050;
+        E4(k, :) = [numel(gg)*576/44.1, 10*log10(sum(s.^2)/max(sum(e.^2), eps)), sum(f(h).*Ef(h))/sum(Ef(h)), gg(1)];
+    end
+    ev{q} = E4;
+    fprintf('    %.0e  %7d  %8.1f ms %7.1f ms  %9d  %8d  %6d   %8.1f dB  %8.0f Hz\n', bers(q), nE, mean(E4(:,1)), ...
+        max(E4(:,1)), sum(E4(:,2) < 10), sum(E4(:,2) >= 10 & E4(:,2) <= 30), sum(E4(:,2) > 30), median(E4(:,2)), median(E4(:,3)));
+end
+fprintf('    (un granulo = 13.06 ms; un error en un granulo afecta 2 granulos de salida por el solapamiento de la IMDCT)\n');
+
 %% V3. Una ranura completa danada
 [~, t0] = max(i0.main_data_begin(2:end));        % la trama t0 + 1 empieza muy atras: se danna la ranura de t0
 bE = bytes;  idx = T(t0).iniDatos : T(t0).finDatos;
@@ -112,7 +139,7 @@ for q = 1:numel(bers)
     title(sprintf('BER = %.0e en los datos principales: error de cada granulo frente a la salida limpia', bers(q)));
 end
 saveas(fig, fullfile(rutaRes, 'p5d_errores_bit.png'));
-save(fullfile(rutaRes, 'p5d_resultados.mat'), 'res', 'bers', 'eG', 't0', 'alt');
+save(fullfile(rutaRes, 'p5d_resultados.mat'), 'res', 'bers', 'eG', 't0', 'alt', 'ev');
 fprintf('\nGuardado en datos/resultados/P5_flujo/: p5d_resultados.mat, p5d_errores_bit.png, musica_densa_128_BER*.wav\n');
 fprintf('P5(d) COMPLETADO\n');
 

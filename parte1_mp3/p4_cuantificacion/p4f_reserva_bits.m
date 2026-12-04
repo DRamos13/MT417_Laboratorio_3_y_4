@@ -99,12 +99,13 @@ fprintf('V3  Invariantes (reserva <= maximo, multiplo de 8, conservacion de bits
 assert(mal.invariantes == 0, 'V3');
 
 %% V4-V5. Uso de la reserva
-fprintf('V4  Por flujo: %% de granulos con part2_3_length > mean_bits | reserva media y maxima al empezar un granulo (bits) | max_bits maximo | tramas con relleno | drain\n');
+fprintf('V4  Por flujo: %% de granulos con part2_3_length > mean_bits | reserva media y maxima al empezar una trama (bits) | max_bits maximo | tramas con relleno | drain\n');
 tab = zeros(nFlujos, 6);
 for e = 1:nFlujos
     X = E(e); mbG = repelem(X.mean, 2);
     pasa = X.p23 > mbG;
-    tab(e,:) = [100*mean(pasa), mean(X.resv_antes), max(X.resv_antes), max(X.max_bits), sum(X.relleno > 0), sum(X.drain)];
+    rIni = X.resv_antes(1:2:end);                         % al empezar cada trama (granulo 0); ver nota de las figuras
+    tab(e,:) = [100*mean(pasa), mean(rIni), max(rIni), max(X.max_bits), sum(X.relleno > 0), sum(X.drain)];
     fprintf('    %-13s %3d kbit/s: %5.1f %% | %6.0f  %5d | %4d | %3d de %3d | %d\n', nombreSenal{X.senal}, X.tasa, tab(e,1), ...
         tab(e,2), tab(e,3), tab(e,4), tab(e,5), numel(X.relleno), tab(e,6));
 end
@@ -113,17 +114,32 @@ fprintf('V5  Sin reserva (max_bits = mean_bits) %.1f %% de los granulos necesita
 fprintf('    (aproximacion: part2_3_length > mean_bits en el lazo CON reserva)\n');
 
 %% Figuras
+% Figura 1 (lo que pide 4(f)): ocupacion de la reserva TRAMA A TRAMA junto con la PE.
+% Se grafica la reserva al empezar cada trama (granulo 0), que es la que limita main_data_begin (<= 511 bytes).
+% Dentro de una trama la reserva puede superar ese maximo de forma transitoria: despues del granulo 0 ya se
+% sumo su mean_bits (si gasto poco, p. ej. en silencio) y el relleno de fin de trama la recorta a resv_max.
+% Por eso aqui NO se grafica el valor por granulo junto al maximo: mezclaria un valor interno con un limite de trama.
 c = [0 0.447 0.741; 0.85 0.325 0.098; 0.466 0.674 0.188];
 fig1 = figure('Name', 'P4f reserva', 'Position', [60 60 1150 780]);
 idx128 = find([E.tasa] == 128);
 for k = 1:3
-    X = E(idx128(k)); n = numel(X.pe);
+    X = E(idx128(k)); nT = numel(X.resv_max);
+    peTrama = max(reshape(X.pe, 2, nT), [], 1);          % PE de la trama = la mayor de sus dos granulos
     subplot(3,1,k);
-    plot(0:n-1, X.resv_antes, '-', 'Color', c(1,:)); hold on;
-    plot(0:n-1, repelem(X.resv_max, 2), '--', 'Color', c(2,:));
-    grid on; ylabel('Reserva (bits)'); title(sprintf('%s, 128 kbit/s', strrep(nombreSenal{X.senal}, '_', '\_')));
-    if k == 1, legend('reserva al empezar el granulo', 'maximo permitido', 'Location', 'northeast'); end
-    if k == 3, xlabel('Granulo'); end
+    yyaxis left;
+    plot(0:nT-1, X.resv_antes(1:2:end), '-', 'Color', c(1,:)); hold on;
+    plot(0:nT-1, X.resv_max, '--', 'Color', c(1,:));
+    ylabel('Reserva (bits)'); ylim([0 4500]);
+    yyaxis right;
+    plot(0:nT-1, peTrama, '-', 'Color', c(2,:));
+    plot([0 nT-1], [1800 1800], ':', 'Color', c(2,:));
+    ylabel('PE');
+    grid on; title(sprintf('%s, 128 kbit/s', strrep(nombreSenal{X.senal}, '_', '\_')));
+    if k == 1
+        legend('reserva al empezar la trama', 'maximo permitido (main\_data\_begin)', 'PE de la trama', ...
+               'PE = 1800 (umbral de bloque corto)', 'Location', 'northeast');
+    end
+    if k == 3, xlabel('Trama'); end
 end
 mt417_p4_sgtitle(fig1, 'P4(f): estado de la reserva de bits en el tiempo');
 saveas(fig1, fullfile(rutaRes, 'p4f_reserva_tiempo.png'));

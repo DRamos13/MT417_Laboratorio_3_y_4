@@ -1,0 +1,500 @@
+\section{Parte I: codificador MPEG-1 Layer III}
+\label{sec:parte1}
+% Metodologia por bloque, resultados de P1 a P6 y discusion. Presupuesto: ~9-10 paginas.
+% Todos los numeros salen de main_parte1.m (parte1_mp3/), corrido en MATLAB R2023b el 04/12/2026.
+% Bitacora de la corrida: datos/resultados/main_parte1_log.txt (se cita como "bitacora").
+
+\subsection{Metodología}
+\label{sec:p1_metodo}
+El codificador sigue la Figura~1 del enunciado. Cada bloque es una función propia en
+\texttt{parte1\_mp3/funciones/} (Apéndice~\ref{ap:codigo}) y el script \texttt{main\_parte1.m} regenera
+todas las figuras y tablas a partir de \texttt{/datos} (40 scripts, \SI{5.2}{min}). La validación se apoya en
+tres niveles:
+\begin{enumerate}
+  \item \textbf{Tablas normativas.} La ventana $C[i]$, las particiones del modelo II, las bandas de factores
+        de escala y las 34 tablas de Huffman de \cite{iso11172} se transcribieron a archivos de texto y se
+        cotejaron con implementaciones independientes (dist10, shine y PDMP3; p.\,ej.\ $|C-C_{\text{shine}}|\le
+        5\times10^{-7}$, el redondeo de la tabla impresa).
+  \item \textbf{Bloque a bloque contra dist10}, el codificador de referencia de la ISO: MDCT, mariposas,
+        cuantificador, lazos y elección de tablas coinciden en 31 de 31 gránulos de prueba.
+  \item \textbf{De extremo a extremo}: el decodificador propio reproduce bit a bit la reconstrucción local
+        del codificador, y el flujo se valida con un decodificador externo (\S\ref{sec:p5}).
+\end{enumerate}
+Señales de prueba (mono, \SI{44.1}{kHz}, PCM de 16 bits): tono de \SI{1}{kHz} con ruido de fondo a
+\SI{-77}{dB} (\SI{2}{s}), fragmento musical denso (\SI{15}{s}) y castañuelas (\SI{10}{s}, 15 golpes).
+
+% =====================================================================================================
+\subsection{Problema 1: banco polifásico de análisis y síntesis}
+\label{sec:p1}
+
+\paragraph{(a) Equivalencia con filtrado y diezmado.}
+Con $X[i]=x[n-i]$ (la FIFO guarda la muestra más reciente en $X[0]$) e $i=k+64j$, la ecuación~(1) del
+enunciado da
+\begin{equation}
+S[m]=\sum_{k=0}^{63}\sum_{j=0}^{7}\cos\!\Big(\tfrac{(2m+1)(k-16)\pi}{64}\Big)\,C[k+64j]\,X[k+64j].
+\label{eq:p1a1}
+\end{equation}
+Como $2m+1$ es impar, $\cos\!\big(\tfrac{(2m+1)(i-16)\pi}{64}-(2m+1)j\pi\big)=(-1)^{j}\cos\!\big(\tfrac{(2m+1)(i-16)\pi}{64}\big)$, y
+\begin{equation}
+S[m]=\sum_{i=0}^{511}h_m[i]\,x[n-i],\qquad h_m[i]=h[i]\cos\!\Big(\tfrac{(2m+1)(i-16)\pi}{64}\Big),\qquad
+h[i]=(-1)^{\lfloor i/64\rfloor}C[i].
+\label{eq:p1a2}
+\end{equation}
+$S[m]$ es la salida del filtro $h_m$ evaluada una vez cada 32 muestras: filtrar y diezmar por 32. La
+relación entre $h$ y $C$ es una alternancia de signo cada 64 coeficientes. El filtrado directo cuesta
+$32\times512$ multiplicaciones cada 32 muestras (512 por muestra de entrada); la forma polifásica,
+$512+32\times64$ cada 32 muestras (80 por muestra): \textbf{6.4 veces menos} (84.4\,\%). El ahorro tiene
+dos causas: solo se calculan las salidas que sobreviven al diezmado, y las 64 sumas parciales $Y[k]$ se
+comparten entre las 32 subbandas. La identidad~\eqref{eq:p1a2} se verificó con una ventana aleatoria (no
+depende de $C$): error relativo $4.4\times10^{-14}$.
+
+\paragraph{(b) Entramado.}
+La implementación produce $18\times32$ muestras de subbanda por gránulo y coincide con el filtrado directo
+de~\eqref{eq:p1a2} con error máximo $4.6\times10^{-15}$.
+
+\paragraph{(c) Respuesta del banco.}
+La Figura~\ref{fig:p1c} muestra el prototipo y las 32 subbandas. El prototipo tiene el corte de
+\SI{-3.01}{dB} en $f_s/128=\SI{344.5}{Hz}$, borde de paso (\SI{-1}{dB}) en \SI{284.6}{Hz} y alcanza
+\SI{-90}{dB} en \SI{684.4}{Hz}: ancho de transición \SI{399.7}{Hz} ($0.58B$, con $B=f_s/64=\SI{689.06}{Hz}$).
+La atenuación en banda de rechazo es de \SIrange{95.4}{95.5}{dB} en las 32 subbandas; cada subbanda solo se
+solapa con sus vecinas (cruce a \SI{-3.01}{dB}, solape por encima de \SI{-90}{dB} de \SI{678}{Hz}), y el peor
+solape no adyacente queda en \SI{-95.4}{dB}. La suma de potencias se desvía como máximo \SI{0.0007}{dB}.
+El banco es \emph{pseudo-QMF} \cite{vaidyanathan1993}: la modulación coseno con fase $(i-16)$ hace que el
+alias entre subbandas \emph{adyacentes} se cancele en la síntesis, pero solo de forma aproximada (el
+prototipo no es exactamente complementario en potencia), y el alias entre bandas no adyacentes no se
+cancela sino que queda bajo el piso de rechazo. Por eso la reconstrucción es casi perfecta y no perfecta.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{P1_banco_polifasico/p1c_32subbandas.png}
+  \caption{P1(c): respuesta en magnitud del prototipo $h[n]$ y de las 32 subbandas del banco ISO.}
+  \label{fig:p1c}
+\end{figure}
+
+\paragraph{(d) Energía por subbanda.}
+Los tonos de 1, 5 y \SI{10.5}{kHz} concentran su energía en las subbandas 1, 7 y 15, las esperadas
+($\lfloor f_0/B\rfloor$). La fuga hacia las adyacentes es de \SI{-64.6}{dB} para \SI{1}{kHz}, pero de
+\SI{-22.0}{dB} y \SI{-19.8}{dB} para 5 y \SI{10.5}{kHz}: estos tonos están a 177 y \SI{164}{Hz} de una
+frontera $kB$, dentro de la zona de transición del prototipo, mientras que el de \SI{1}{kHz} está a
+\SI{311}{Hz}. La medición coincide con la predicha a partir de la respuesta del inciso (c) dentro de
+\SI{0.003}{dB}.
+
+\paragraph{(e) Síntesis y reconstrucción.}
+El retardo análisis--síntesis, medido por correlación cruzada, es de \textbf{481 muestras}
+(\SI{10.9}{ms}) en las cuatro señales probadas, con ganancia $1.00000\pm10^{-5}$. Tras compensarlo, la
+relación señal a error de reconstrucción es de \SI{96.0}{dB} (tono), \SI{91.9}{dB} (tres tonos),
+\SI{84.4}{dB} (ruido blanco) y \SI{84.5}{dB} (barrido de 20~Hz a 20~kHz), con error máximo de 1 a 3~LSB:
+finita, como corresponde a un banco pseudo-QMF.
+
+% =====================================================================================================
+\subsection{Problema 2: modelo psicoacústico II}
+\label{sec:p2}
+
+\paragraph{(a) Escalas.}
+Con~(2) y~(3) del enunciado, $z(\SI{1}{kHz})=8.5$~Bark y $T_q$ tiene su mínimo de \SI{-4.6}{dB~SPL} cerca de
+\SI{3}{kHz}. Las 32 subbandas tienen \SI{689}{Hz} de ancho fijo, mientras que la banda crítica mide unos
+\SI{100}{Hz} por debajo de \SI{500}{Hz}: la primera subbanda abarca casi 5~Bark. Si el umbral se
+calculara por subbanda, un tono grave enmascararía (en el modelo) regiones donde el oído sí distingue el
+ruido. Por eso la norma usa 63 particiones largas de unos 0.375~Bark (mediana medida), del orden de un
+tercio de banda crítica, más finas que cualquier banda donde el enmascaramiento cambia apreciablemente.
+
+\paragraph{(b) Impredictibilidad.}
+Para una sinusoide estacionaria, $r_t$ es constante y la fase avanza linealmente, de modo que
+$\hat r=2r_{t-1}-r_{t-2}=r_t$ y $\hat\varphi=2\varphi_{t-1}-\varphi_{t-2}=\varphi_t$: el numerador de~(4) es
+cero y $c=0$. Si la fase es aleatoria y $\hat r\approx r$, con $\theta=\varphi-\hat\varphi$ uniforme,
+$c=|1-e^{j\theta}|/2=|\sin(\theta/2)|$, de media $2/\pi\approx0.64$: valores del orden de 0.5 o mayores. En
+la implementación, las líneas 0--5 (\SIrange{0}{215}{Hz}) usan la FFT larga, las 6--205
+(\SIrange{258}{8829}{Hz}) las FFT cortas, y desde la línea 206 (\SI{8.87}{kHz}) se fija $c=0.4$, que da
+$t_b=0.095$, casi ruido. La justificación es doble: por encima de \SI{9}{kHz} la resolución del oído es
+gruesa y el contenido musical es mayoritariamente ruidoso, y se ahorra el cálculo de fase en más de la
+mitad del espectro. Con ruido blanco, la mediana de $c$ es 0.72 y el 72\,\% de las líneas supera 0.5.
+\emph{Hallazgo}: con las FFT cortas que usa la norma (desplazadas 192 muestras), un tono estacionario de
+\SI{1}{kHz} da $c=0.795$, igual a la predicción $|\sin(3\pi f\cdot128/f_s)|$, porque la fase de una
+sinusoide que no cae en el centro de una línea no se predice bien con ese salto; con tres FFT largas
+consecutivas, el mismo tono da $c=10^{-4}$. Así, el modelo de la norma clasifica ese tono como ruido.
+
+\paragraph{(c) Tonalidad y SNR exigida.}
+Al agrupar por partición y dispersar, $c_{tb}/e_{cb}=\sum_k s(b,k)\,e_k c_k\big/\sum_k s(b,k)\,e_k$: un
+promedio de $c$ con pesos $s(b,k)e_k$, es decir, una impredictibilidad media ponderada por la energía que
+llega a la partición $b$. Con $t_b=1$ la SNR exigida es \SI{29}{dB} y con $t_b=0$, \SI{6}{dB}: un tono es mal
+enmascarador del ruido (el ruido debe estar \SI{29}{dB} por debajo), mientras que el ruido enmascara
+eficazmente a un tono (basta \SI{6}{dB}). Es la asimetría medida por Hellman \cite{hellman1972}. Por el
+hallazgo anterior, en el tono de \SI{1}{kHz} la partición 20 recibe $t_b=0$ y SNR de \SI{6}{dB} con la
+impredictibilidad de la norma, frente a $t_b=1$ y \SI{29}{dB} con la temporal.
+
+\paragraph{(d)--(e) Umbral, SMR, PE y conmutación.}
+El umbral se calcula con la renormalización de la energía dispersada, el control de pre-eco
+($\text{thr}\le2\,\text{nb}_{t-1}$) y $T_q$, y se transfiere a las 21 bandas de factores de escala para
+obtener la SMR y $x_{\min}$. En un ataque sintético, el número de particiones con umbral limitado por el
+gránulo previo pasa de 8--11 a 63. La máquina de estados (larga, inicio, corta, parada) con $\text{PE}>1800$
+produce la secuencia legal inicio--corta--parada ante cada ataque.
+
+\paragraph{(f) Tres señales.}
+La Figura~\ref{fig:p2f} muestra el espectro, el umbral y el umbral en silencio en un gránulo de cada
+señal. La PE media es 776 (tono), 688 (música) y 926 (castañuelas), y supera 1800 en el 0, 2.1 y 5.3\,\% de
+los gránulos: las castañuelas producen 15 bloques de inicio, uno por golpe, y el tono ninguno.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{P2_modelo_psicoacustico/p2f_espectro_umbral.png}
+  \caption{P2(f): espectro (FFT de 1024), energía por partición, umbral de enmascaramiento y umbral en
+           silencio, para un gránulo de cada señal de prueba (escala interna de dist10).}
+  \label{fig:p2f}
+\end{figure}
+
+% =====================================================================================================
+\subsection{Problema 3: MDCT, conmutación de ventanas y reducción de alias}
+\label{sec:p3}
+
+\paragraph{(a) Cancelación del alias en el tiempo.}
+Sea $z=[\,\mathbf u;\mathbf v\,]$ el bloque de $2N$ muestras ya enventanado, con mitades de longitud $N$, y
+$J$ la matriz que invierte el orden. Con la MDCT~(6) del enunciado y la IMDCT
+$y[n]=\tfrac{2}{N}\sum_k X[k]\cos\!\big(\tfrac{\pi}{4N}(2n+1+N)(2k+1)\big)$,
+\begin{equation}
+\mathbf y=\big[\,\mathbf u-J\mathbf u\;;\;\mathbf v+J\mathbf v\,\big]:
+\label{eq:tdac1}
+\end{equation}
+la señal más un \emph{alias temporal}, que es la mitad reflejada, con signo menos a la izquierda y más a la
+derecha. Sea $s[n]$, $n=0,\dots,N-1$, la zona común a la mitad derecha del bloque $t$ y la izquierda del
+$t+1$. Con la ventana $w$ en análisis y síntesis, el solapamiento y suma da
+\begin{equation}
+\hat s[n]=\big(w^2[N+n]+w^2[n]\big)s[n]
++\big(w[N+n]\,w[2N-1-n]-w[n]\,w[N-1-n]\big)\,s[N-1-n].
+\label{eq:tdac2}
+\end{equation}
+El segundo término es la suma de los alias de ambos bloques, con signos opuestos por~\eqref{eq:tdac1}. Si
+$w[n]=w[2N-1-n]$, entonces $w[N+n]=w[N-1-n]$ y $w[2N-1-n]=w[n]$, y el alias se anula; si además
+$w^2[n]+w^2[n+N]=1$, $\hat s=s$: es la condición~(7) de Princen y Bradley \cite{princen1986}. Numéricamente,
+para $N=18$ y $N=6$ la reconstrucción tiene error máximo $4\times10^{-15}$ y la suma de alias en el tramo
+común, $2.2\times10^{-16}$.
+
+\paragraph{(b) Ventanas distintas en bloques consecutivos.}
+Si el bloque $t$ usa $w_a$ y el $t+1$ usa $w_b$, la misma cuenta da
+\begin{equation}
+\hat s[n]=\big(w_a^2[N+n]+w_b^2[n]\big)s[n]
++\big(w_a[N+n]\,w_a[2N-1-n]-w_b[n]\,w_b[N-1-n]\big)s[N-1-n],
+\end{equation}
+y la reconstrucción exige que el primer paréntesis valga 1 y el segundo 0: es exactamente~(8)
+\cite{edler1989}. La condición solo relaciona la mitad derecha de $w_a$ con la izquierda de $w_b$, por eso
+las ventanas pueden ser asimétricas (inicio y parada lo son: error de simetría 0.46). Las 7 transiciones
+legales de la norma cumplen~(8) con error $<10^{-12}$ y 8 de las 9 ilegales no la cumplen (error $\ge0.41$).
+La ventana de inicio es necesaria porque la cola larga de la ventana normal (seno de 18 muestras) no es
+complementaria en potencia con la cabeza de la corta, que sube en solo 6 muestras (error 0.41): la de inicio
+copia la normal en su primera mitad y su cola (1, seno corto, 0) es exactamente la complementaria de la
+cabeza corta.
+
+\paragraph{(c) MDCT híbrida.}
+La MDCT larga y corta coincide con \texttt{mdct()} de dist10 en los cuatro tipos de bloque (error
+$3.5\times10^{-14}$). Tras el diezmado por 32, el espectro de una subbanda impar queda invertido en
+frecuencia (es la imagen especular de la banda original); multiplicar las muestras impares por $-1$
+desplaza el espectro en $\pi$ y lo endereza. Comprobación: un tono de \SI{800}{Hz} (subbanda 1) cae en la
+línea 21, la esperada ($f/(f_s/1152)=20.9$), y sin la inversión cae en la 33, su espejo.
+
+\paragraph{(d) Reducción de alias.}
+Cada mariposa de~(9) es $R=\big[\begin{smallmatrix}c_s & c_a\\ -c_a & c_s\end{smallmatrix}\big]$ con
+$c_s^2+c_a^2=\tfrac{1+c_i^2}{1+c_i^2}=1$: una rotación (ángulos de 31.0° a 0.2°, $\det R=1$). Su inversa es
+$R^{\mathsf T}=\big[\begin{smallmatrix}c_s & -c_a\\ c_a & c_s\end{smallmatrix}\big]$, la reconstrucción de
+alias del decodificador: los mismos coeficientes con los términos cruzados de signo opuesto. Por ser
+ortogonal, no cambia la energía (variación relativa $2\times10^{-16}$) ni amplifica el ruido de
+cuantificación. Para un tono que barre la frontera entre las subbandas 3 y 4 (Figura~\ref{fig:p3d}), la
+energía que aparece en las primeras líneas de la subbanda vecina baja de \SI{-23.7}{dB} a \SI{-30.1}{dB}
+en promedio con las mariposas, y el peor caso de \SI{-3.6}{dB} a \SI{-17.3}{dB}.
+
+\paragraph{(e) Resolución tiempo--frecuencia.}
+El bloque largo da 576 líneas de \SI{38.3}{Hz} con ventana de \SI{26.1}{ms}; el corto, 192 líneas de
+\SI{114.8}{Hz} con ventana de \SI{8.7}{ms} (producto $\Delta f\cdot\text{salto}=0.5$ en ambos). Ninguna de
+las 63 particiones es más estrecha que una línea larga, pero 28 son más estrechas que una línea corta:
+en bloque corto la resolución espectral es menor que la del modelo en las bajas frecuencias.
+
+\paragraph{(f) Pre-eco.}
+Se codificaron las castañuelas a \SI{64}{kbit/s} con solo bloques largos (A) y con conmutación adaptativa
+(C), con el mismo presupuesto de bits por gránulo y sin reserva. La energía del error en los
+\SI{10}{ms} previos a cada uno de los 15 golpes baja una mediana de \textbf{\SI{3.1}{dB}} con la
+conmutación, con mejora en 12 de 15 golpes y hasta \SI{15.1}{dB} en el de $t=\SI{2.17}{s}$
+(Figura~\ref{fig:p3f}). Con la reserva de bits activa la mediana sube a \SI{3.6}{dB}. Aun así, el error
+previo queda \SI{22}{dB} por encima de la señal que hay en esa ventana: la ventana de inicio sigue siendo
+larga en su mitad izquierda y las cortas solo cubren los últimos \SI{4}{ms} antes del golpe.
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \includegraphics[width=\linewidth]{P3_mdct/p3d_barrido_frontera.png}
+    \caption{P3(d): tono que barre la frontera entre subbandas.}
+    \label{fig:p3d}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \includegraphics[width=\linewidth]{P3_mdct/p3f_preeco_ataque.png}
+    \caption{P3(f): error alrededor de un golpe, A frente a C.}
+    \label{fig:p3f}
+  \end{subfigure}
+  \caption{Problema 3: reducción de alias y pre-eco.}
+\end{figure}
+
+% =====================================================================================================
+\subsection{Problema 4: cuantificación, lazos y Huffman}
+\label{sec:p4}
+
+\paragraph{(a) Cuantificador no uniforme.}
+Con $is=\mathrm{nint}\big((|xr|/\Delta)^{3/4}-0.0946\big)$ y reconstrucción $\Delta\,is^{4/3}$, el paso en el
+dominio de $xr$ es $\mathrm{d}xr/\mathrm{d}is=\tfrac43\Delta\,is^{1/3}\propto|xr|^{1/4}$: crece con la
+amplitud, de modo que los valores grandes tienen más error absoluto pero menos error relativo, como en un
+compansor. Sin desplazamiento, el umbral entre $is=0$ e $is=1$ estaría en 0.5 del dominio comprimido, que
+equivale a $0.5^{4/3}=0.397$ en el reconstruido, muy por debajo del punto medio 0.5 entre los niveles 0 y 1.
+Restar $0.0946=0.5^{3/4}-0.5$ lleva el umbral a $0.5946$ comprimido, que es exactamente ese punto medio.
+Para $k\ge1$, en cambio, el umbral ISO queda entre 6.8 y 8.9\,\% del paso \emph{por encima} del punto medio
+(el desplazamiento óptimo tiende a 0). Por eso la verificación numérica con una laplaciana depende de la
+escala $b$ (en unidades de $\Delta$): el desplazamiento reduce el error cuadrático medio en \SI{0.40}{dB}
+con $b=0.5$, donde casi todo cae en el primer intervalo, pero lo aumenta entre 0.10 y \SI{0.39}{dB} con
+$b=2$ a 20. En gránulos reales a \SI{128}{kbit/s} el efecto neto es \SI{+0.19}{dB}. El término $-0.0946$
+está justificado para los coeficientes pequeños, que son la mayoría, pero no es óptimo en general. El
+cuantificador propio coincide con dist10 en las 17\,856 líneas de 31 gránulos.
+
+\paragraph{(b) Búsqueda de \texttt{global\_gain}.}
+Una búsqueda lineal desde la estimación inicial necesita en promedio 76.3 cuantificaciones y conteos de
+bits; la búsqueda binaria (con el refinamiento lineal final de dist10), 9.5. Ambas dan el mismo paso. Un
+paso de 1 en \texttt{global\_gain} equivale a $2^{1/4}$, es decir, \SI{1.5}{dB} de ruido.
+
+\paragraph{(c) Lazo externo.}
+El lazo externo (amplificación de bandas con ruido mayor que $x_{\min}$, preflag y las tres condiciones de
+parada) coincide con dist10 en los 10 campos de salida de 31 de 31 gránulos. En promedio por gránulo, las
+bandas con NMR $>0$ pasan de 2.7 en la primera iteración a 0.1 al final, y el NMR máximo de \SI{7.8}{dB} a
+\SI{-2.2}{dB} (Figura~\ref{fig:p4c}). 30 gránulos paran porque ninguna banda queda fuera de la máscara y
+1 por el límite de \texttt{scalefac}. \texttt{scalefac\_scale}\,=\,1 duplicaría el rango de ajuste, pero
+dist10 nunca lo usa (0 de 5528 gránulos), y el códec propio tampoco.
+
+\paragraph{(d) Huffman frente a la entropía.}
+El código de Huffman es óptimo entre los códigos de prefijo para una distribución dada: minimiza la longitud
+media y cumple $H\le\bar L_{\text{opt}}<H+1$ \cite{huffman1952,shannon1948}. Las tablas del Layer III son
+fijas, diseñadas con estadísticas de entrenamiento, así que su longitud media $\bar L$ es mayor que la de un
+Huffman construido con la estadística de la propia señal. La Tabla~\ref{tab:p4d} lo cuantifica para las
+tablas más usadas: la eficiencia global $H/\bar L$, ponderada por usos, es de 0.888, y un Huffman óptimo por
+tabla ahorraría el 10.5\,\% de los bits de Huffman. Los bits del gránulo se reparten en 69.7\,\% de Huffman,
+8.7\,\% de \emph{linbits} y 21.6\,\% de signos. La elección de tabla por región coincide con la búsqueda
+exhaustiva en las 65 regiones de prueba.
+
+\begin{table}[t]
+  \centering
+  \caption{P4(d): entropía empírica $H$, longitud media con la tabla fija $\bar L$ y con un Huffman óptimo
+           $\bar L_{\text{opt}}$, en bits por par (o por cuádrupla en las tablas 32--33); 31 gránulos a
+           \SI{128}{kbit/s}.}
+  \label{tab:p4d}
+  \begin{tabular}{rrrrrrr}
+    \toprule
+    Tabla & usos & $H$ & $\bar L$ & $\bar L_{\text{opt}}$ & $\bar L-H$ & $H/\bar L$\\
+    \midrule
+     3 &  940 & 2.504 & 2.602 & 2.537 & 0.098 & 0.962\\
+    13 &  558 & 3.664 & 4.116 & 3.713 & 0.452 & 0.890\\
+    15 & 2564 & 4.888 & 5.239 & 4.924 & 0.351 & 0.933\\
+    24 &  649 & 5.524 & 6.300 & 5.558 & 0.776 & 0.877\\
+    25 &  517 & 5.607 & 6.302 & 5.631 & 0.695 & 0.890\\
+    32 &  360 & 3.062 & 3.283 & 3.103 & 0.221 & 0.933\\
+    \midrule
+    \multicolumn{6}{l}{Global (16 tablas usadas, ponderado por usos)} & 0.888\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{(e) \texttt{scfsi}.}
+dist10 no activa nunca \texttt{scfsi} (0 de 5528 gránulos), porque evalúa la condición con índices
+cruzados que en mono nunca la cumplen. Se implementó la regla pretendida: si los dos gránulos de una trama
+son largos, no nulos y de energía parecida, cada grupo de bandas (0--5, 6--10, 11--15, 16--20) reutiliza los
+factores del gránulo 0 cuando las energías y los $x_{\min}$ de ese grupo difieren poco. Aplicada a cada trama
+del fragmento musical denso (\SI{15}{s}, 576 tramas), se activa en 547 tramas (1879 grupos de bandas) y
+ahorra \textbf{25\,162 bits a \SI{64}{kbit/s}} (2.6\,\% del flujo, 40\,\% de los bits de factores de escala) y
+4535 bits a \SI{128}{kbit/s} (0.24\,\% del flujo). El ahorro es mayor a baja tasa porque el lazo externo
+amplifica más bandas y los factores de escala ocupan más bits. Es una estimación: el gránulo 1 no se
+recuantificó con los factores del gránulo 0. Como referencia, LAME activa \texttt{scfsi} en el 17\,\% de las
+tramas de la música a \SI{128}{kbit/s} (\S\ref{sec:p6}).
+
+\paragraph{(f) Reserva de bits.}
+Con \texttt{main\_data\_begin}, los datos de una trama pueden empezar hasta 511 bytes (4088 bits) antes de
+su cabecera, en el espacio que dejaron libre las tramas anteriores. La Figura~\ref{fig:p4f} muestra la
+reserva al inicio de cada trama junto con la PE: la reserva se acumula en las tramas tranquilas y se
+consume en los picos de PE. En las castañuelas, durante un silencio (tramas 208--215) llega al máximo de
+4088 bits y el golpe siguiente (PE $\approx$ 11\,000) la gasta entera. Así, un gránulo con transitorio
+recibe hasta 4095 bits frente a los 1588 de la media a \SI{128}{kbit/s}, y sin reserva el 40.2\,\% de los
+gránulos necesitaría más bits de los que su trama le da. La tasa sigue siendo constante porque cada trama
+ocupa exactamente $144R/f_s$ bytes: la reserva solo desplaza en el tiempo \emph{dónde} se gastan los bits.
+(Dentro de una trama la reserva puede superar 4088 bits de forma transitoria; el relleno de fin de trama la
+recorta, y es al inicio de trama donde rige el límite.)
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \includegraphics[width=\linewidth]{P4_cuantificacion/p4c_nmr_por_banda.png}
+    \caption{P4(c): NMR por banda antes y después del lazo.}
+    \label{fig:p4c}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \includegraphics[width=\linewidth]{P4_cuantificacion/p4f_reserva_tiempo.png}
+    \caption{P4(f): reserva al inicio de cada trama y PE (\SI{128}{kbit/s}).}
+    \label{fig:p4f}
+  \end{subfigure}
+  \caption{Problema 4: lazo externo y reserva de bits.}
+\end{figure}
+
+% =====================================================================================================
+\subsection{Problema 5: flujo de bits y decodificador}
+\label{sec:p5}
+
+\paragraph{(a) Formato.}
+Cada trama lleva la cabecera de 32 bits (sincronía \texttt{0xFFF}, MPEG-1, Layer III, tasa, \SI{44.1}{kHz},
+padding, modo mono), el CRC-16 opcional ($x^{16}+x^{15}+x^2+1$, sobre la cabecera y la información
+lateral), 136 bits de información lateral y los datos principales. Una trama dura 1152 muestras, así que
+ocupa $1152R/(8f_s)=144R/f_s$ bytes: \SI{208.98}{bytes} a \SI{64}{kbit/s}. Como no es entero, se alternan
+tramas de 208 y 209 bytes (padding en el 98\,\% de ellas) para que la media sea exacta; la media medida es
+208.980. Las 384 tramas del archivo con CRC verifican el CRC.
+
+\paragraph{(b)--(c) Decodificador.}
+El decodificador sigue el orden pedido (sincronía y CRC, información lateral, factores de escala, Huffman,
+recuantificación según~(10), reordenamiento de cortos, reconstrucción de alias, IMDCT con solapamiento,
+inversión de frecuencia y síntesis polifásica) y su salida es \textbf{idéntica} a la reconstrucción local
+del codificador (diferencia 0) en los 5 archivos. La SNR frente al original es de \SI{11.7}{dB} y
+\SI{25.4}{dB} (castañuelas a 64 y \SI{128}{kbit/s}) y de \SI{14.4}{dB} y \SI{29.7}{dB} (música).
+Para validar la interoperabilidad, los 5 archivos se decodificaron con ffmpeg~9.1
+(\texttt{ffmpeg -v error -i salida.mp3 -f null -}): \textbf{0 mensajes de error}. La salida de ffmpeg coincide
+con la del decodificador propio con desfase 0 y SNR de 112.7 a \SI{122.5}{dB}; la diferencia residual se
+debe a que ffmpeg usa otra implementación numérica de la IMDCT y de la síntesis. Un decodificador
+independiente lee el flujo sin quejas y obtiene la misma señal, de modo que el formato cumple la norma.
+
+\paragraph{(d) Errores de bit.}
+Con BER de $10^{-5}$ en los datos principales (17 bits cambiados) se alteran 51 de 1152 gránulos de la
+música a \SI{128}{kbit/s} y la SNR frente a la salida limpia baja a \SI{27.7}{dB}; con $10^{-4}$ (199 bits),
+465 gránulos y \SI{17.7}{dB}. Ningún gránulo se silencia: el decodificador no detecta el error (el CRC no
+cubre los datos principales) y sigue leyendo códigos de Huffman válidos pero equivocados. Un bit cambiado
+desincroniza el Huffman desde ese punto hasta el final del gránulo, así que se corrompen todas las líneas
+espectrales posteriores, que son las de mayor frecuencia. Por eso el error se concentra en agudos
+(centroide espectral mediano de \SI{7.8}{kHz} con $10^{-5}$ y de \SI{4.3}{kHz} con $10^{-4}$), y cada
+perturbación dura entre 2 y 3 gránulos (por el solapamiento de la IMDCT).
+
+Para caracterizar el efecto audible, cada perturbación (gránulos alterados consecutivos) se midió por su
+duración y su relación señal/error local (SER). Con $10^{-5}$ hay 16 perturbaciones en \SI{15}{s}, de
+\SI{42}{ms} en promedio: 2 tienen SER $<\SI{10}{dB}$, donde el error compite con la música, y 8 tienen SER
+$>\SI{30}{dB}$, donde el error queda muy por debajo de la señal. El efecto esperado es entonces un chasquido
+agudo y breve aproximadamente una vez por segundo, del que solo unos pocos destacan claramente sobre la
+música. Con $10^{-4}$ hay 108 perturbaciones (unas 7 por segundo) de \SI{56}{ms} en promedio y hasta
+\SI{209}{ms}, 16 de ellas con SER $<\SI{10}{dB}$: el chasquido deja de ser ocasional y se convierte en una
+crepitación casi continua, con ráfagas de distorsión metálica en los agudos.
+% Criterio de SER: aproximado, no es un modelo de audicion. Confirmar escuchando
+% datos/resultados/P5_flujo/musica_densa_128_BER1e-5.wav y ..._BER1e-4.wav (1 minuto) antes de entregar. 1 y 18 de los bits cambiados afectan a gránulos de \emph{otra}
+trama: por la reserva, los datos de una trama empiezan hasta 421 bytes antes de su cabecera. Si se
+invierte la ranura entera de la trama 384, se alteran los gránulos de las tramas 385 y 386, no los de la 384.
+
+% =====================================================================================================
+\subsection{Problema 6: tasa, distorsión, calidad y complejidad}
+\label{sec:p6}
+
+\paragraph{(a) Tasa.}
+Las 12 combinaciones (3 señales $\times$ 4 tasas) se codifican y decodifican sin errores. La compresión
+respecto del PCM de 16 bits (\SI{705.6}{kbit/s}) es de 11.0:1, 7.3:1, 5.5:1 y 3.7:1 a 64, 96, 128 y
+\SI{192}{kbit/s} (algo menor en el tono, 10.8:1 a \SI{64}{kbit/s}: las tramas extra que vacían el retardo de
+1057 muestras pesan más en una señal de \SI{2}{s}), y la tasa efectiva coincide con la nominal dentro de
+0.004\,\%. Las tablas completas de
+tamaños están en el Apéndice~\ref{ap:tablas}.
+
+\paragraph{(b) Métricas.}
+La Figura~\ref{fig:p6b} muestra la SNR global, la SNR segmentada y la NMR media en función de la tasa. A
+\SI{64}{kbit/s} las castañuelas tienen NMR de \SI{+3.7}{dB} (74\,\% de las bandas con ruido audible); desde
+\SI{96}{kbit/s} la NMR es negativa en las tres señales, aunque la SNR de las castañuelas apenas llega a
+\SI{20}{dB}. El tono tiene \SI{55}{dB} de SNR a \SI{64}{kbit/s} y, sin embargo, la peor NMR (\SI{+9.1}{dB}).
+La SNR es un mal predictor de la calidad en un códec perceptual porque mide el parecido de la forma de onda,
+mientras que el códec no intenta minimizar el error sino \emph{esconderlo} bajo la máscara: el mismo error
+puede ser inaudible si está enmascarado o muy audible si cae antes de un golpe (el pre-eco tiene poca
+energía y casi no mueve la SNR).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{P6_calidad/p6b_metricas_tasa.png}
+  \caption{P6(b): SNR global, SNR segmentada y NMR media frente a la tasa, para las tres señales.}
+  \label{fig:p6b}
+\end{figure}
+
+\paragraph{(c) Artefactos.}
+En los espectrogramas a \SI{64}{kbit/s} (Figura~\ref{fig:p6c}) se identifican tres artefactos:
+\begin{itemize}
+  \item \textbf{Limitación de ancho de banda} a \SI{15.0}{kHz} (castañuelas) y \SI{15.5}{kHz} (música),
+        frente a los \SI{22.1}{kHz} del original. La produce el lazo interno: con un \texttt{global\_gain}
+        alto, las líneas altas cuantifican a cero y quedan en la región de ceros.
+  \item \textbf{Huecos espectrales} (\emph{birdies}) en el 1.2 y el 1.7\,\% de las celdas activas. Los
+        produce el cuantificador: las líneas cercanas al umbral de decisión aparecen y desaparecen de un
+        gránulo a otro.
+  \item \textbf{Pre-eco}: en el golpe más fuerte ($t=\SI{2.84}{s}$), el error de los \SI{10}{ms} previos
+        supera en \SI{21.3}{dB} a la señal que había ahí. Lo produce la ventana larga de la MDCT (P3(f)).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{P6_calidad/p6c_espectrograma_transitorios.png}
+  \caption{P6(c): espectrogramas de las castañuelas original, codificada a \SI{64}{kbit/s} y del error.}
+  \label{fig:p6c}
+\end{figure}
+
+\paragraph{(d) Prueba de escucha.}
+Se preparó una prueba MUSHRA simplificada \cite{itu1534}: dos fragmentos (castañuelas, \SI{3}{s}, con el golpe
+de $t=\SI{2.17}{s}$; música, \SI{5}{s}) y seis condiciones por fragmento: referencia oculta, ancla paso bajo de
+\SI{3.5}{kHz} (FIR de 255 coeficientes; su energía sobre \SI{4.5}{kHz} queda \SIrange{65}{68}{dB} por
+debajo de la original), códec propio y LAME a 64 y \SI{128}{kbit/s}, todas alineadas, al mismo nivel y en
+orden aleatorio por oyente. El criterio de descarte es el de la norma: se excluye al oyente que puntúa la
+referencia oculta por debajo de 90 en más del 15\,\% de los ítems.
+\textbf{Limitación:} no se obtuvieron los cinco oyentes válidos que pide el enunciado. Las cinco corridas
+registradas no superan el criterio de descarte (la referencia oculta recibió en promedio 57 y el ancla 59.5,
+cuando lo esperado es $\approx100$ y un valor bajo), de modo que no se reportan puntajes subjetivos; esas
+corridas se conservan en \texttt{datos/resultados/P6\_calidad/escucha/descartados/}. La prueba queda lista
+para repetirse (\texttt{p6d\_escucha\_gui}).
+
+Se probó además si la NMR podía anticipar el resultado (Tabla en \texttt{p6d\_nmr\_estimulos}): no puede. En
+las castañuelas la NMR media del ancla es de \SI{+3.2}{dB}, la misma que la del códec propio a
+\SI{64}{kbit/s} (\SI{+3.5}{dB}), aunque el ancla elimina por diseño todo lo que está sobre \SI{3.5}{kHz}. La
+NMR mide el ruido \emph{agregado} frente a la máscara; cuando se \emph{borra} una banda ruidosa, el ``ruido''
+de esa banda es la propia señal y su NMR es solo su SMR, unos \SI{6}{dB} para contenido ruidoso. Es otro
+argumento, junto con el de (b), de que las métricas objetivas simples no reemplazan a la escucha. PEAQ
+\cite{thiede2000peaq}, que modela también la pérdida de ancho de banda, no se implementó (es optativo).
+
+\paragraph{(e) Comparación con LAME.}
+Se codificaron las mismas señales con LAME (CBR mono, calidad 2) y se decodificaron con el decodificador
+propio. A \SI{64}{kbit/s} LAME logra más SNR (\SI{17.3}{dB} frente a \SI{11.7}{dB} en las castañuelas), pero
+desde \SI{96}{kbit/s} el códec propio tiene más SNR y menor NMR en la música (por ejemplo, a
+\SI{128}{kbit/s}: \SI{29.7}{dB} frente a \SI{22.7}{dB}). Las decisiones de LAME que explican la diferencia:
+filtra paso bajo a unos \SIrange{19}{19.6}{kHz} desde \SI{96}{kbit/s} para gastar los bits en la banda
+audible; usa \texttt{scfsi} (8--40\,\% de las tramas), \texttt{scalefac\_scale} (11--35\,\% de los gránulos)
+y preflag (21--38\,\%); y usa su propio modelo psicoacústico. La NMR se mide aquí con el modelo propio, el
+mismo que guía al códec propio, de modo que esa métrica lo favorece: la comparación justa sería la prueba de
+escucha, que no pudo completarse (inciso d). Con los datos disponibles no se puede afirmar que el códec
+propio suene mejor que LAME. Con el tono puro, la SNR de LAME queda fija en \SIrange{26}{30.5}{dB} en todas las tasas; no se
+determinó si se debe a ruido de codificación o a una diferencia de nivel o de fase.
+
+\paragraph{(f) Complejidad.}
+Con el perfilador de MATLAB, sobre \SI{5}{s} de música a \SI{128}{kbit/s}, el codificador tarda \SI{2.26}{s}
+(factor de tiempo real 0.45, es decir, 2.2 veces más rápido que el tiempo real) y el decodificador
+\SI{2.06}{s} (0.41). En el codificador, los lazos y la reserva se llevan el 67.8\,\% del tiempo y el modelo
+psicoacústico el 13.0\,\%: juntos, el 80.8\,\% (Figura~\ref{fig:p6f}). En el decodificador, la lectura de la
+información lateral, el Huffman y la recuantificación son el 90.1\,\%, porque en MATLAB se recorre bit a bit
+en código interpretado. El decodificador no ejecuta el modelo ni los lazos, y su parte pesada es lectura de
+bits, tablas y una IMDCT, todo implementable en punto fijo. Esto anticipa que decodificar en el ESP32 es
+viable y codificar no: en la Parte II, el decodificador de punto fijo tarda en el ESP32 una media de
+\SI{3.9}{ms} por trama de \SI{26.1}{ms} (peor caso 23\,\% de la trama) a 128 y \SI{320}{kbit/s} (P11(c)).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{P6_calidad/p6f_perfilado.png}
+  \caption{P6(f): tiempo por gránulo de cada bloque del codificador y del decodificador (MATLAB R2023b).}
+  \label{fig:p6f}
+\end{figure}
+
+% =====================================================================================================
+\subsection{Discusión de la Parte I}
+\label{sec:p1_discusion}
+\begin{itemize}
+  \item \textbf{Validación.} Todos los bloques del codificador coinciden con dist10 y el flujo se decodifica
+        sin diferencias con la reconstrucción local. El códec propio es, en la práctica, una
+        reimplementación verificada de dist10.
+  \item \textbf{De dónde viene la calidad.} A \SI{64}{kbit/s} la NMR es positiva en las señales difíciles:
+        la tasa no alcanza para cumplir la máscara y los artefactos (corte de banda, huecos, pre-eco) son
+        audibles. Desde \SI{96}{kbit/s} el ruido queda bajo la máscara en promedio.
+  \item \textbf{Limitaciones heredadas de dist10}: el modelo trata como ruido a tonos estacionarios con la
+        impredictibilidad de FFT cortas (P2(b)); \texttt{scfsi} y \texttt{scalefac\_scale} no se usan
+        (P4(c), P4(e)); el lazo externo devuelve la última iteración y no la mejor. Son las herramientas
+        que LAME sí explota (P6(e)).
+  \item \textbf{Costo.} El 80\,\% del codificador está en el modelo y los lazos, que el decodificador no
+        necesita: es la asimetría que permite reproducir MP3 en el ESP32.
+\end{itemize}

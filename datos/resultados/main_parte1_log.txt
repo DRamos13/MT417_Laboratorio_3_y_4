@@ -1,0 +1,882 @@
+main_parte1 | 2026-12-04 13:31 | MATLAB 23.2.0.2485118 (R2023b) Update 6
+
+==================== p1a_verificacion ====================
+Error maximo |directa - polifasica| = 2.12e-12 (relativo 4.42e-14)
+Directa: 512 mult/muestra | Polifasica: 80 mult/muestra | reduccion: 84.4 %
+
+P1(a) COMPLETADO
+
+==================== p1b0_validar_ventana_iso ====================
+===== P1: VALIDACION DE LA VENTANA ISO C[i] =====
+T1 Tamano (4 x 512 valores reales finitos) ......... OK
+T2 D[i]*2^16 entero, error max = 3.28e-05 ............ OK
+T3 C[i] = D[i]/32, error max = 5.00e-10 ............. OK
+T4 C[0]=0, C[1]=-0.000000477, max C[256]=0.035780907 ... OK
+T5 Simetria h[i] = h[512-i], error = 0.0e+00 ......... OK
+T6 |C - C_shine| max = 4.97e-07 (redondeo 5e-7) ..... OK
+T7 |H(pi/64)| = -3.010 dB; rechazo w>=pi/32 = -95.5 dB  OK
+   (ganancia en DC de h: 1.999937)
+T8 |D - D_pdmp3| max = 1.00e-09 (1 en el 9.o decimal)  OK
+
+VENTANA ISO C[i]: 8 PRUEBAS APROBADAS
+Guardado: datos/resultados/P1_banco_polifasico/mpeg_C512_validacion.mat
+Siguiente: p1b_analisis_tramas (usara la ventana ISO validada).
+
+==================== p1b_analisis_tramas ====================
+
+=========== PROBLEMA 1(b) ===========
+Muestras: 88200 | tramas: 77 | relleno: 504
+Salida por granulo: 18 x 32 | FIFO final: 512 muestras
+Error maximo vs filtrado directo: 4.64e-15
+Prueba de silencio: APROBADA
+P1(b) COMPLETADO
+
+==================== p1c_respuesta_32subbandas ====================
+===== MT417 - PROBLEMA 1(c): RESPUESTA DEL BANCO ISO =====
+Ancho de subbanda B = fs/64 = 689.0625 Hz
+
+Prototipo h[n] (normalizado a su ganancia en DC = 1.999937):
+  Borde de paso (-1 dB):         284.6 Hz
+  Corte (-3.01 dB):              344.5 Hz  (fs/128 = 344.5 Hz)
+  Borde de rechazo (-90 dB):     684.4 Hz  (fs/64  = 689.1 Hz)
+  Ancho de transicion:           399.7 Hz  (0.58 B)
+
+32 subbandas:
+  Ganancia de pico:           +0.0006 a +0.0007 dB
+  Atenuacion de rechazo:      -95.42 dB (peor) a -95.52 dB (mejor)
+  Cruce entre adyacentes:     -3.010 a -3.010 dB
+  Solape con ambas > -90 dB:  678.3 a 678.3 Hz (~0.98 B)
+  Peor solape NO adyacente:   -95.4 dB (bajo el piso de rechazo)
+  Suma de potencias:          desviacion max 0.0007 dB
+
+Interpretacion: cada subbanda solo se solapa con sus vecinas; el
+alias entre vecinas se cancela en la sintesis (pseudo-QMF) y el de
+las no adyacentes queda bajo el piso de rechazo. La cancelacion es
+aproximada, por eso el banco es de reconstruccion CASI perfecta.
+Verificacion experimental de la reconstruccion: Problema 1(e).
+
+PROBLEMA 1(c): MEDICIONES COMPLETADAS
+
+==================== p1d_energia_subbandas ====================
+===== MT417 - PROBLEMA 1(d): ENERGIA POR SUBBANDA (banco ISO) =====
+B = fs/64 = 689.0625 Hz; subbanda esperada = floor(f0/B)
+
+Tono        m esp  m med Dist. (Hz)    Fuga ady.   Fuga total   |Med-Pred|
+1000 Hz         1      1      310.9    -64.58 dB    -64.14 dB     0.000 dB
+5000 Hz         7      7      176.6    -22.02 dB    -22.02 dB     0.003 dB
+10500 Hz       15     15      164.1    -19.76 dB    -19.76 dB     0.001 dB
+Suma        subbandas dominantes: 1, 7, 15  (-4.77 / -4.80 / -4.82 dB); |Med-Pred| = 0.002 dB
+
+Piso de las subbandas lejanas (mediana): -88.9 / -108.0 / -111.1 / -102.7 dB
+(lo fija el ruido de fondo de tono_1k y la cuantizacion de 16 bits,
+ no el banco, cuyo rechazo es de unos -95 dB segun 1(c)).
+
+Interpretacion: la fuga crece cuanto mas cerca esta el tono de una
+frontera k*B, porque entra en la zona de transicion del prototipo.
+
+PROBLEMA 1(d): MEDICIONES COMPLETADAS
+
+==================== p1e_sintesis_reconstruccion ====================
+===== MT417 - PROBLEMA 1(e): ANALISIS + SINTESIS ISO SIN CUANTIFICAR =====
+Senal                   Retardo   SNR (dB)     Ganancia Error max (LSB)
+tono_1k                     481      95.96     1.000008           1.15
+tonos_3                     481      91.89     1.000006           0.90
+ruido_blanco                481      84.40     1.000000           3.12
+barrido_20Hz_20kHz          481      84.54     0.999995           1.84
+
+Retardo total analisis-sintesis: 481 muestras = 10.907 ms a 44100 Hz
+Ganancia de la cadena: 1 (la escala D = 32 C de la norma compensa el
+diezmado por 32).
+La reconstruccion NO es exacta (SNR finita): el banco es pseudo-QMF;
+la cancelacion del alias entre subbandas vecinas es aproximada.
+
+PROBLEMA 1(e): MEDICIONES COMPLETADAS
+
+==================== p2a_modelo_psicoacustico ====================
+
+===== PROBLEMA 2(a) =====
+Frecuencia de muestreo: 44100 Hz
+Ancho de subbanda MPEG: 689.0625 Hz
+
+Frecuencia | Bark | Tq (dB SPL)
+    100 Hz |  0.987 |   22.953
+   1000 Hz |  8.511 |    3.369
+   3000 Hz | 15.602 |   -4.566
+   5000 Hz | 18.539 |    0.482
+  10000 Hz | 22.424 |   10.577
+
+PROBLEMA 2(a) COMPLETADO
+
+==================== p2b0_validar_tablas_psy ====================
+Tablas del modelo psicoacustico II (dist10), fs = 44100 Hz
+
+V1  Particiones: 63 largas, 39 cortas | Bandas sfb: 21 largas, 12 cortas
+V2  Larga: 465 de 513 lineas (0 .. 19982.8 Hz); 48 lineas sin particion
+    Corta: 109 de 129 lineas (0 .. 18604.7 Hz); 20 lineas sin particion
+    (se EXCLUYEN del modelo: ver mt417_cargar_psy_data, "LINEAS NO CUBIERTAS")
+V3  Larga: bval 0.000 .. 24.442 Bark, minval 0.0 .. 24.5 dB  -> OK
+    Corta: bval 0.000 .. 24.173 Bark, SNR -8.240 .. -4.559 dB    -> OK
+    Separacion mediana entre particiones: 0.375 Bark (larga), 0.453 Bark (corta)
+V4  sfb largas: rangos y pesos OK; fronteras no compartidas: 0
+    sfb cortas: rangos y pesos OK; fronteras no compartidas: 1
+    -> sfb corta 0 termina en la particion 2 y la 1 empieza en la 3:
+       la particion 2 solo aporta w2 = 0.167. Posible errata de dist10: esta
+       igual en las tablas de 48/44.1/32 kHz, pero en las de 24/22.05/16 kHz
+       la frontera si es compartida. Se respeta la tabla tal cual.
+V5  norm * sum(s3): larga, particiones 0..60: max |error| = 0.35 %
+                    corta, particiones 0..37: max |error| = 0.25 %
+    Particiones del borde superior (no se exigen): larga 61 -> 1.134, 62 -> 1.104; corta 38 -> 0.816
+
+Las 5 pruebas pasaron. Guardado en datos/resultados/P2_modelo_psicoacustico/
+
+==================== p2b_impredictibilidad ====================
+===== MT417 - PROBLEMA 2(b): IMPREDICTIBILIDAD =====
+Separacion de lineas: FFT larga 43.07 Hz, FFT corta 172.27 Hz
+Rangos (Layer III): lineas 0-5 (0-215 Hz) FFT larga; 6-205 (258-8829 Hz) FFT corta;
+                    lineas >= 206 (>= 8872 Hz): c = 0.4
+
+Tono de 1000 Hz (linea 23): c en el pico
+   dist10   : 0.795   (teoria |sin(3 pi f 128/fs)| = 0.795)
+   temporal : 0.0001
+
+Barrido 300-3000 Hz, c en el pico:
+   dist10   : de 0.023 a 1.000; max |c - teoria| = 0.002
+   temporal : de 0.0000 a 0.0054
+
+Ruido blanco, lineas 6-205: mediana de c = 0.720 (dist10), 0.787 (temporal)
+Ruido blanco, fraccion de lineas con c >= 0.5: 72 % (dist10)
+
+Con c = 0.4 el indice de tonalidad vale tb = 0.095 (casi ruido).
+
+P2(b) COMPLETADO
+
+==================== p2c_particiones_tonalidad ====================
+===== MT417 - PROBLEMA 2(c): TONALIDAD Y SNR REQUERIDA =====
+Tono de 1 kHz en la particion 20 (base 1), centro 1012 Hz; minval = 3.0 dB
+
+En la particion 20:
+Caso                            cbb      tbb   SNR (dB)
+Tono 1 kHz, dist10           0.7950    0.000       6.00
+Tono 1 kHz, temporal         0.0100    1.000      29.00
+Ruido blanco, dist10         0.9903    0.000       6.00
+Ruido blanco, temporal       0.8880    0.000       6.00
+
+Ruido blanco: mediana de tbb en las 63 particiones = 0.000 (dist10), 0.000 (temporal)
+Valores: TMN = 29 dB (tono enmascara ruido), NMT = 6 dB (ruido enmascara tono).
+Con tb = 1 -> SNR = 29 dB; con tb = 0 -> SNR = 6 dB (si minval no es mayor).
+
+P2(c) COMPLETADO
+
+==================== p2d_umbral_smr ====================
+===== MT417 - PROBLEMA 2(d): UMBRAL Y SMR =====
+Dimensiones: 63 particiones -> 21 bandas sfb
+
+Tono de 1 kHz (particion 20, banda sfb 7):
+  SMR en la banda del tono:    5.95 dB (dist10)   28.95 dB (temporal)
+  Banda de mayor SMR:        sfb 1 (25.66 dB) en dist10; sfb 4 (29.72 dB) en temporal
+  (con tb = 0 la SNR exigida es 6 dB; con tb = 1 es 29 dB: ver 2(c))
+
+Ataque sintetico (ruido a partir del granulo 9):
+  granulo | particiones con thr < nb | max 10log10(nb/thr)
+        7 |                        8 |        6.0 dB
+        8 |                       11 |        7.3 dB
+        9 |                       63 |       40.4 dB
+       10 |                       63 |       45.3 dB
+       11 |                       42 |        8.4 dB
+El control de pre-eco (thr <= 2 nb_1) limita el umbral cuando la energia sube de golpe.
+
+P2(d) COMPLETADO (xmin pendiente de xr, Problema 3)
+
+==================== p2e_pe_conmutacion ====================
+===== MT417 - PROBLEMA 2(e): PE Y CONMUTACION =====
+Maquina de estados, PE = [0     0  3000  3000     0     0     0] -> tipos usados = [0  0  1  2  2  3  0]
+   (0 larga, 1 inicio, 2 corta, 3 parada): un ataque produce inicio, corta, ..., parada
+
+Senal                PE med   PE min   PE max |  larga  inicio  corta  parada
+Tono 1 kHz              776      760      793 |     53       0      0       0
+Ruido blanco            826      798      856 |     53       0      0       0
+Rafagas (ataques)      1342      796     5020 |     37       4      8       4
+
+Decisiones distintas entre PE con numlines largo y PE como dist10: 1 de 159
+Rafagas: 4 ataques sinteticos -> 4 bloques de inicio
+Arranque desde silencio (granulos 1-7): PE tono = 7297, ruido = 8916 en el granulo 1 (es un ataque real)
+
+P2(e) COMPLETADO
+
+==================== p2f_figuras_tres_senales ====================
+===== MT417 - PROBLEMA 2(f): TRES SENALES DE PRUEBA =====
+Senal          dur(s) granul. |  PE med  PE mdn  PE max | %>1800 | larga inicio corta parada
+Tono 1 kHz        2.0     152 |     776     776     805 |    0.0 |   145      0     0      0
+Musica densa     15.0    1148 |     688     646    3506 |    2.1 |  1079     19    24     19
+Transitorios     10.0     765 |     926     812    5519 |    5.3 |   688     15    40     15
+(estadisticas desde el granulo 8; antes de eso el banco aun arranca desde silencio)
+
+Granulos mostrados en las figuras 1 y 2: tono 76, musica 574, transitorios 119 (mayor PE)
+  Tono 1 kHz     granulo   76 (t = 0.980 s): PE = 763, tonalidad media tb = 0.05
+  Musica densa   granulo  574 (t = 7.484 s): PE = 508, tonalidad media tb = 0.02
+  Transitorios   granulo  119 (t = 1.541 s): PE = 5519, tonalidad media tb = 0.01
+
+Transitorios: 15 golpes (envolvente, referencia aproximada) vs 15 bloques de inicio
+
+q_thr (dist10) - Tq (Terhardt), particiones 5 a 55: media -16.5 dB, desv. tipica 5.9 dB
+No es un desplazamiento constante: la escala interna de dist10 no se calibra a dB SPL.
+
+P2(f) COMPLETADO
+
+==================== p3a_mdct_tdac ====================
+===== MT417 - PROBLEMA 3(a): MDCT Y TDAC =====
+  N |     err PB err simetr |    err K'K/N |    err recon  SNR (dB) |  sin PB: w=1 sin simetria
+ 18 |    4.4e-16    3.3e-16 |      1.2e-14 |      4.0e-15     289.2 |        0.731        0.265
+  6 |    2.2e-16    4.2e-16 |      4.2e-15 |      1.6e-15     297.7 |        0.731        0.276
+
+Alias en el tramo comun de dos bloques (N = 18): max|alias_1 + alias_2| = 2.2e-16
+Suma en el tramo comun frente a z[n]: error maximo 3.1e-15
+
+P3(a) COMPLETADO (falta tu demostracion escrita)
+
+==================== p3b_ventanas_transiciones ====================
+===== MT417 - PROBLEMA 3(b): CONDICION DE TRANSICION (8) =====
+Error max de (8) [w^2 + w^2 = 1  y  producto de reflejos], filas = bloque anterior
+              normal      inicio       corta      parada
+normal     4.4e-16 L   4.4e-16 L   4.1e-01     4.1e-01  
+inicio     4.1e-01     4.1e-01     4.4e-16 L   4.4e-16  
+corta      4.1e-01     4.1e-01     4.4e-16 L   4.4e-16 L
+parada     4.4e-16 L   4.4e-16 L   4.1e-01     4.1e-01  
+(L = secuencia legal de la norma)
+Las 7 transiciones legales cumplen (8) (error < 1e-12).
+De las otras 9 parejas, 8 no cumplen (error >= 0.41); cumple (8) pero la norma/dist10 no la genera: inicio -> parada 
+
+Corta -> corta (N = 6): error (8) = 2.2e-16, 4.4e-16
+Princen-Bradley (7) de la ventana normal: 4.4e-16;  simetria: 3.1e-16
+Inicio y parada NO son simetricas (error 0.46 y 0.46): por eso (7) no aplica y hace falta (8).
+
+Sin la ventana de inicio, normal -> corta: error (8) = 0.41 (no cumple)
+Con inicio:   normal -> inicio 4.4e-16,  inicio -> corta 4.4e-16 (cumplen)
+Razon: la cola larga de la ventana normal (seno de 18 muestras) no puede formar par de
+potencia con la cabeza de la ventana corta (6 muestras de subida, que empieza en 0 y llega a 1
+solo en 6 muestras); la inicio es una transicion: coincide con la normal en la primera mitad
+y su cola (1, seno corto, 0) es exactamente la complementaria de la cabeza corta.
+
+P3(b) COMPLETADO (falta tu derivacion escrita de (8))
+
+==================== p3c_mdct_hibrida ====================
+===== MT417 - PROBLEMA 3(c): MDCT HIBRIDA =====
+MDCT vs mdct() de dist10, 12 vectores (3 por tipo): error max = 3.5e-14
+   por tipo (0 normal, 1 inicio, 2 corta, 3 parada): 3.5e-14  2.3e-14  1.1e-14  3.5e-14  
+Subbanda impar (con la inversion de signo en la entrada): error max = 3.5e-14
+Mariposas (31 fronteras x 8) vs dist10: error max = 0.0e+00
+Suma directa (sin matrices): larga 3.3e-16, corta 4.4e-16
+
+Inversion de signo (linea esperada = f / (fs/1152)):
+  tono  800 Hz (subbanda 1, impar): linea esperada 20.9 | con inversion 21 | sin inversion 33
+  tono  300 Hz (subbanda 0, par):   linea esperada 7.8 | con inversion 7 | sin inversion 7
+  espejo esperado sin inversion: linea 33 (= 18 + 17 - 2)
+
+Cadena completa (secuencia [0 0 1 2 2 2 3 0 1 2 3 1] ...): retardo 1057 muestras, SNR = 84.0 dB
+
+P3(c) COMPLETADO
+
+==================== p3d_reduccion_alias ====================
+===== MT417 - PROBLEMA 3(d): REDUCCION DE ALIAS =====
+   i      c_i        cs_i       ca_i     angulo (grados)
+   0    -0.6000   0.857493  -0.514496     30.964
+   1    -0.5350   0.881742  -0.471732     28.147
+   2    -0.3300   0.949629  -0.313377     18.263
+   3    -0.1850   0.983315  -0.181913     10.481
+   4    -0.0950   0.995518  -0.094574      5.427
+   5    -0.0410   0.999161  -0.040966      2.348
+   6    -0.0142   0.999899  -0.014199      0.814
+   7    -0.0037   0.999993  -0.003700      0.212
+max |R'R - I| = 4.4e-16,  max |det R - 1| = 2.2e-16,  max |cs^2+ca^2-1| = 4.4e-16
+Codificador + decodificador (R seguida de R'): error max = 1.3e-15
+Variacion relativa de energia con las mariposas: 2.1e-16 (la rotacion conserva la energia)
+Bloque corto: sin mariposas; bloque mixto: solo cambian 2 subbandas (0 y 1)
+
+Tono dentro de la subbanda 3 (f < 2736 Hz): energia en las lineas 0..7 de la subbanda 4,
+relativa a la subbanda 3 (dB):
+   sin mariposas: media -23.7, peor caso -3.6
+   con mariposas: media -30.1, peor caso -17.3
+   mejora media: 6.4 dB, peor caso: 13.7 dB
+
+P3(d) COMPLETADO (falta tu demostracion escrita de la ortogonalidad)
+
+==================== p3e_resolucion_tiempo_frecuencia ====================
+===== MT417 - PROBLEMA 3(e): RESOLUCION TIEMPO-FRECUENCIA =====
+                     bloque largo   bloque corto
+lineas por ventana            576            192
+separacion lineas        38.28 Hz      114.84 Hz
+ventana MDCT             26.12 ms        8.71 ms
+salto entre bloques       13.06 ms        4.35 ms
+df x salto (adim.)           0.50           0.50
+(largo: 36 muestras de subbanda x 32 = 1152; corto: 12 x 32 = 384; salto largo 576, corto 192)
+Cada subbanda de 689.06 Hz da 18 lineas (largo) o 6 lineas x 3 ventanas (corto).
+
+Particiones del Problema 2 (63): ancho de 43.1 a 3143.8 Hz
+   mas estrechas que una linea larga (38.3 Hz): 0;  que una linea corta (114.8 Hz): 28
+   particion   f centro (Hz)   ancho (Hz)   lineas largas   lineas cortas
+       1             0          43.1            1.1            0.4
+       8           301          43.1            1.1            0.4
+      16           668          86.1            2.2            0.8
+      24          1357          86.1            2.2            0.8
+      32          2196         129.2            3.4            1.1
+      40          3488         215.3            5.6            1.9
+      48          5814         387.6           10.1            3.4
+      56         10013         861.3           22.5            7.5
+      63         19617         775.2           20.2            6.8
+
+Funcion base de un coeficiente (medida a traves de IMDCT + sintesis polifasica):
+               duracion 90 % (ms)      ancho 90 % (Hz)    f pico (Hz)
+bloque largo                15.58                 60.6           2277
+bloque corto                 5.26                187.1           2241
+Relacion corto/largo: duracion 0.34, ancho de banda 3.09 (teoria: 0.33 y 3.00)
+
+P3(e) COMPLETADO
+
+==================== p3f0_cadena_adaptativa ====================
+===== MT417 - CADENA COMPLETA CON CONMUTACION POR PE =====
+
+Transitorios: 763 granulos, bloques: larga 689, inicio 16, corta 42, parada 16
+  SNR sin cuantificar: solo largas 84.5 dB, adaptativa 84.5 dB (reconstruccion perfecta)
+  Cuantificacion uniforme, mismo paso ortonormal: energia total del error larga 2.53e-02, adaptativa 2.34e-02 (0.3 dB)
+  Energia del error en los 10 ms previos a 15 ataques: media 0.9 dB, mediana 1.1 dB (largas / adaptativa)
+  ataques con menos error previo en la adaptativa: 14 de 15
+
+Musica densa: 1146 granulos, bloques: larga 1080, inicio 20, corta 26, parada 20
+  SNR sin cuantificar: solo largas 83.6 dB, adaptativa 83.6 dB (reconstruccion perfecta)
+  Cuantificacion uniforme, mismo paso ortonormal: energia total del error larga 2.73e+01, adaptativa 2.73e+01 (0.0 dB)
+
+P3(f0) COMPLETADO. Recordatorio: el 3(f) real (64 kbit/s) depende de los Problemas 4 y 5.
+
+==================== p3f_preeco_real ====================
+===== MT417 - PROBLEMA 3(f): PRE-ECO CON CUANTIFICACION REAL (64 kbit/s) =====
+Senal: transitorios.wav, 10.00 s, 768 granulos
+
+Tipos de bloque (larga, inicio, corta, parada): B [694 16 42 16], C [695 16 41 16]
+V1  Sin cuantificar: SNR A 84.5 dB, B 84.5 dB, C 84.5 dB
+
+Codificando (puede tardar unos minutos)...
+V2  Bits por granulo (media): A 705, B 706, C 706, D 749 (presupuesto sin reserva 751.9); tasa 64.00 kbit/s
+    SNR global: A 11.4 dB, B 10.7 dB, C 10.9 dB, D 11.7 dB
+
+V3  Energia del error en los 10 ms previos a cada ataque (dB re 1, senal en +-1):
+      #    t (s)    senal   error A   error C      A-B      A-C      A-D
+      1    0.246    -31.0      -3.9      -7.0      2.5      3.1      3.5
+      2    0.882    -25.8       3.0      -3.8      5.0      6.8      7.2
+      3    1.539    -26.1      -4.2      -6.2      0.8      2.0      1.9
+      4    2.174    -20.5     -12.7     -27.7     15.1     15.1     17.5
+      5    2.839    -23.1      -0.2      -3.0      1.8      2.8      1.6
+      6    3.481    -32.2      -7.4      -7.0     -3.0     -0.4     -1.4
+      7    4.096    -33.4      -3.6      -6.3      4.2      2.8      5.2
+      8    4.737    -29.6      -2.3      -5.7      2.0      3.4      3.4
+      9    5.366    -12.4     -16.8     -21.5      4.9      4.7      5.3
+     10    6.019    -25.9      -2.7      -3.9      1.2      1.2      5.6
+     11    6.730    -19.8     -14.7     -23.4      9.4      8.6      9.9
+     12    7.404    -33.0      -4.8      -9.0      2.0      4.2      4.2
+     13    8.039    -25.7      -4.9      -3.0     -1.9     -1.9     -1.9
+     14    8.680    -15.6     -18.8     -22.4      3.3      3.6      3.6
+     15    9.394    -23.4      -3.3      -2.3     -0.9     -0.9      0.9
+    (diferencias en dB; > 0 = menos pre-eco que con solo largos; se cuenta mejora si es > 0.5 dB)
+    B (sin adelanto): mediana A - B =   2.0 dB, mejora en 12 de 15 ataques
+    C (con adelanto): mediana A - C =   3.1 dB, mejora en 12 de 15 ataques  <- resultado principal
+    D (C + reserva):  mediana A - D =   3.6 dB, mejora en 13 de 15 ataques
+    Error previo relativo a la energia de la senal en esa ventana (mediana): A 22.9 dB, C 22.0 dB
+
+Guardado en datos/resultados/P3_mdct/: p3f_resultados.mat, p3f_preeco_ataque.png, p3f_energia_preeco.png
+P3(f) COMPLETADO
+
+==================== p4a_cuantificador_no_uniforme ====================
+P4(a): cuantificador no uniforme de Layer III
+
+V1  Umbrales de decision (en unidades de Delta), niveles k^(4/3) y punto medio lineal
+    k->k+1   umbral ISO   punto medio   dif. relativa del paso
+    0->1       0.5000       0.5000      +0.00 %
+    1->2       1.8630       1.7599      +6.78 %
+    2->3       3.5653       3.4233      +7.86 %
+    3->4       5.5064       5.3382      +8.32 %
+    4->5       7.6384       7.4497      +8.57 %
+    5->6       9.9318       9.7263      +8.73 %
+    6->7      12.3667      12.1466      +8.85 %
+    7->8      14.9282      14.6953      +8.93 %
+V1  OK: monotono, ix(0) = 0, umbral 0 -> 1 en 0.5000 Delta, umbrales k -> k+1 en (k+0.5946)^(4/3)
+
+V2  OK: bloque corto por ventana; subblock_gain afina el paso con el signo del decodificador (-8)
+
+V3  Cotejo con dist10 (xr * escalas -> mt417_quantize vs R.V.ix): 31 de 31 granulos identicos
+    tipo 0: 11 de 11 identicos
+    tipo 1: 7 de 7 identicos
+    tipo 2: 4 de 4 identicos
+    tipo 3: 9 de 9 identicos
+    (17856 lineas comparadas, 0 diferencias)
+
+V4  OK: |xq - xa| <= paso local (k+1)^(4/3)-k^(4/3) (x Delta) en todas las lineas
+    SNR de recuantificacion por granulo: largos 18.3 a 78.0 dB (media 39.0), cortos 19.5 a 38.7 dB
+
+V5  Laplaciana (b = escala en unidades de Delta), ECM en el dominio reconstruido:
+    b      ECM(0.0946)/ECM(0)   offset que minimiza el ECM
+    0.5      -0.40 dB            0.085
+    1.0      -0.12 dB            0.060
+    2.0      +0.10 dB            0.035
+    5.0      +0.28 dB            0.015
+    20.0     +0.39 dB            0.005
+    Granulos reales (128 kbit/s, tipos 0, 1 y 3, n = 27): ECM(0.0946)/ECM(0) = +0.19 dB (media);
+    solo en las lineas con |xr| < 8 Delta (90 % de las lineas): -0.00 dB (media)
+    Lectura: 0.0946 = 0.5^0.75 - 0.5 coloca el umbral 0 -> 1 en el punto medio de los niveles 0 y 1 (0.5 Delta);
+    para k >= 1 el umbral ISO queda entre 7 y 9 % del paso por encima del punto medio, y el ECM sube.
+
+Guardado en datos/resultados/P4_cuantificacion/: p4a_resultados.mat, p4a_cuantificador.png, p4a_laplaciana.png
+
+==================== p4b_busqueda_global_gain ====================
+P4(b): busqueda del global_gain
+
+V1  quantanf_init: 31 de 31 granulos igual a dist10 (rango -170 a -96)
+V2  bin_search_StepSize: paso y numero de pruebas iguales a dist10 en 31 de 31 (pruebas: 8 a 9, media 8.1)
+V3  inner_loop (n_outer = 1, 6 granulos): paso final, n_inner e ix iguales a dist10 en 6
+    (en los demas el lazo externo da varias vueltas: se coteja entero en P4-4)
+
+V4  Monotonia local (|paso - minimo| <= 4): 0 violaciones en 248 pares de pasos consecutivos
+V5  Paso de dist10 (iteracion 1) menos el paso minimo que cabe: 0 en 24 granulos, >0 en 7 (maximo 1 pasos = 1.50 dB de SNR)
+    Pruebas (cuantificar + contar): lineal desde quantanf 76.3 (media), dist10 binaria + lineal 9.5, biseccion exacta 9.5
+    (un paso de 1 en global_gain = 1.5 dB de ruido de cuantificacion, 2^(1/4))
+
+Guardado en datos/resultados/P4_cuantificacion/: p4b_resultados.mat, p4b_bits_vs_paso.png, p4b_costo_busqueda.png
+
+==================== p4c_lazo_externo ====================
+P4(c): lazo externo
+
+V1  mt417_outer_loop vs dist10: 31 de 31 granulos con los 10 campos identicos
+    global_gain        31 de 31
+    scalefac           31 de 31
+    preflag            31 de 31
+    scalefac_compress  31 de 31
+    part2_length       31 de 31
+    part2_3_length     31 de 31
+    ix                 31 de 31
+    n_outer            31 de 31
+    n_inner            31 de 31
+    n_binaria          31 de 31
+    tipo 0: 11 de 11
+    tipo 1: 7 de 7
+    tipo 2: 4 de 4
+    tipo 3: 9 de 9
+    iteraciones externas: 1 a 16 (media 6.3); preflag = 1 en 4 granulos
+
+V2  Bandas con ruido > mascara (NMR > 0 dB): iteracion 1 = 2.7, ultima = 0.1 (media por granulo)
+    NMR maximo por granulo: iteracion 1 = 7.8 dB (media), ultima = -2.2 dB
+    granulos que terminan sin ninguna banda fuera: 30 de 31
+
+V3  Parada: (1) ninguna banda fuera 30 | (2) todas amplificadas 0 | (3) limite de scalefac 1 (de 31; puede cumplirse mas de una)
+
+V4  Hallazgo V: el resultado es el de la ultima iteracion (LAME guarda la mejor). En 0 de 31 granulos una iteracion
+    anterior habia dejado menos bandas fuera de la mascara (maximo 0). Aqui no hay degradacion porque 30 de 31 terminan
+    con 0 bandas fuera; el riesgo esta en los que paran por (2) o (3), donde se restauran los scalefac de la ultima vuelta.
+
+V5  Hallazgo T: 1 granulo(s) terminan por el limite de scalefac (condicion 3). Con scalefac_scale = 1 cada unidad de
+    scalefac valdria 6 dB en lugar de 3 dB, lo que ampliaria el rango de ajuste. dist10 nunca lo usa (0 de 5528 granulos).
+
+Guardado en datos/resultados/P4_cuantificacion/: p4c_resultados.mat, p4c_nmr_por_banda.png, p4c_iteraciones.png
+
+==================== p4d0_validar_tablas_huffman ====================
+Tablas de Huffman de Layer III (dist10, cotejadas con shine)
+
+V1  Tamanos y linbits de la norma: OK | vacias: [0 4 14] | referencias 17..23->16, 25..31->24: OK
+V2  17 tablas con codigos propios: max |Kraft - 1| = 0.0e+00; sin prefijos: OK; codigo mas largo: 19 bits
+V3  31 granulos reales (128 kbit/s; tipos de bloque [0 1 2 3]):
+    bits de Huffman contados aqui (orden dist10) = part2_3_length - part2_length de dist10: 31 de 31
+V4  Con el orden ISO de las cuadruplas cambian 8 de 31 granulos (diferencia -1 .. +2 bits)
+V5  5528 granulos y 2764 tramas (3 senales x 4 tasas); global_gain en 0..255: OK; reservorio 0..4088 y multiplo de 8 al final de cada trama: OK
+    scalefac_scale = 1 en 0 granulos; scfsi activo en 0 granulos (hallazgo S)
+
+Guardado: datos/p4d0_resultados.mat, p4d0_tablas_huffman.png, p4d0_cotejo_bits.png
+
+==================== p4d1_conteo_bits_huffman ====================
+P4(d): conteo de bits y eleccion de tablas de Huffman
+
+V1  OK: silencio = 0 bits; par (1,0) = 4 bits con la tabla 1; (100,-3) usa la tabla 21 (linbits = 8) = 20 bits
+
+V2  Orden de dist10: 31 de 31 granulos con big_values, count1, count1table_select, regiones, table_select y bits IGUALES a dist10
+    tipo 0: 11 de 11
+    tipo 1: 7 de 7
+    tipo 2: 4 de 4
+    tipo 3: 9 de 9
+
+V3  Orden ISO de las cuadruplas (k = 8v+4w+2x+y): cambian los bits en 8 de 31 granulos (-1 a +2 bits), la tabla A/B en 0
+    (con el orden ISO el decodificador de dist10 y ffmpeg leen correctamente; ver hallazgo R)
+
+V4  Regiones con tabla elegida por dist10: 65; mas bits que el minimo exhaustivo en 0 (maximo 0 bits)
+V5  Bits: big_values 94 % y count1 6 % del total (media); tres regiones ahorran 93.6 bits por granulo (media, 6.2 % de big_values)
+
+Guardado en datos/resultados/P4_cuantificacion/: p4d1_resultados.mat, p4d1_bits_por_region.png, p4d1_tablas.png
+
+==================== p4d_huffman_entropia ====================
+P4(d): eficiencia de las tablas de Huffman (31 granulos de referencia de dist10, 128 kbit/s)
+
+V1  31 granulos: bits de Huffman 35328 + linbits 4409 + signos 10975 = 50712; mt417_count_bits = 50712
+V2  Tabla   simbolos    n usos    H (bit)   L (bit)  Lopt (bit)   H/L
+        3         9        940     2.504     2.602      2.537  0.962
+       13        57        558     3.664     4.116      3.713  0.890
+       15       122       2564     4.888     5.239      4.924  0.933
+       18        42        270     3.848     4.541      3.874  0.848
+       19        16         18     3.948     7.111      4.000  0.555
+       20        40        270     3.425     3.926      3.500  0.872
+       21        36        414     3.083     4.094      3.138  0.753
+       24       106        649     5.524     6.300      5.558  0.877
+       25       114        517     5.607     6.302      5.631  0.890
+       26       126        242     6.583     7.731      6.599  0.851
+       27        46        118     4.379     5.797      4.407  0.755
+       28        39         88     3.951     6.432      4.011  0.614
+       29         7         18     1.780     5.611      1.889  0.317
+       31        33         93     3.221     5.720      3.258  0.563
+       32        16        360     3.062     3.283      3.103  0.933
+       33        16        190     3.920     4.000      3.947  0.980
+    OK: L >= H, H <= Lopt < H + 1, Lopt <= L en las 16 tablas usadas
+V3  Eficiencia global H/L (ponderada por usos): 0.888; un Huffman optimo por tabla ahorraria 3693 bits de 35328 (10.45 % de los bits de Huffman)
+    Composicion de los bits: Huffman 69.7 %, linbits 8.7 %, signos 21.6 %
+
+Guardado en datos/resultados/P4_cuantificacion/: p4d_resultados.mat, p4d_entropia_tablas.png, p4d_distribucion_ix.png
+
+==================== p4e_scfsi ====================
+P4(e): scfsi
+
+V1  dist10: 0 de 5528 granulos de referencia tienen algun scfsi activo (hallazgo S)
+    Pares de granulos de una misma trama disponibles: 8
+V2  Regla con los indices de dist10: condiciones max = 4 de 6 (nunca activa)
+
+V3  Regla pretendida (ISO), pares de referencia a 128 kbit/s:
+    senal          trama    tipos cond dist10   cond ISO   scfsi     ahorro [bit]
+    tono_1k            2    0,0            4          6   1 1 1 1           43
+    tono_1k           50    0,0            4          6   1 1 1 1           33
+    transitorios       2    3,0            4          6   1 1 1 1           33
+    transitorios       3    0,1            4          5   0 0 0 0            0
+    transitorios       4    2,3            4          4   0 0 0 0            0
+    musica_densa       2    3,0            4          6   0 1 1 1            0
+    musica_densa      17    1,2            2          4   0 0 0 0            0
+    musica_densa      27    2,3            4          4   0 0 0 0            0
+
+V4  Ahorro total en estos 8 pares: 109 bits (de ~3344 bits de datos por trama a 128 kbit/s)
+
+V5  musica_densa completa (15.0 s), regla ISO en cada trama:
+    kbit/s  tramas  con scfsi  bandas scfsi  bits ahorrados  % de part2  % del flujo
+        64     576        547          1879           25162       39.9 %       2.61 %
+       128     576        547          1879            4535       37.1 %       0.24 %
+
+Guardado en datos/resultados/P4_cuantificacion/: p4e_resultados.mat, p4e_scfsi.png
+
+==================== p4f_reserva_bits ====================
+P4(f): reserva de bits
+
+V1  2764 tramas: bitsPerFrame distinto en 0, mean_bits distinto en 0
+V2  5528 granulos: max_bits distinto en 0, resv_antes en 0, resv_max en 0, main_data_begin en 0
+    2764 tramas: part2_3_length con relleno distinto en 0, resv_despues en 0, resvDrain en 0
+V3  Invariantes (reserva <= maximo, multiplo de 8, conservacion de bits, part2_3_length <= 4095): 0 violaciones en 2764 tramas
+
+V4  Por flujo: % de granulos con part2_3_length > mean_bits | reserva media y maxima al empezar una trama (bits) | max_bits maximo | tramas con relleno | drain
+    tono_1k        64 kbit/s:  53.2 % |     89    184 |  862 |  70 de  77 | 0
+    tono_1k        96 kbit/s:  54.5 % |     55    136 | 1286 |  71 de  77 | 0
+    tono_1k       128 kbit/s:  49.4 % |    103    200 | 1711 |  72 de  77 | 0
+    tono_1k       192 kbit/s:   0.6 % |   2571   2672 | 4095 |  75 de  77 | 0
+    transitorios   64 kbit/s:  49.2 % |    146   4088 | 3656 | 269 de 307 | 0
+    transitorios   96 kbit/s:  44.5 % |    184   4088 | 4095 | 272 de 307 | 0
+    transitorios  128 kbit/s:  38.9 % |    308   4088 | 4095 | 259 de 307 | 0
+    transitorios  192 kbit/s:  22.1 % |   1143   2672 | 4095 | 261 de 307 | 0
+    musica_densa   64 kbit/s:  50.2 % |     66    192 |  867 | 263 de 307 | 0
+    musica_densa   96 kbit/s:  49.5 % |     56    224 | 1320 | 278 de 307 | 0
+    musica_densa  128 kbit/s:  51.6 % |    104    320 | 1780 | 274 de 307 | 0
+    musica_densa  192 kbit/s:  16.1 % |    934   2312 | 3832 | 274 de 307 | 0
+V5  Sin reserva (max_bits = mean_bits) 40.2 % de los granulos necesitarian mas bits de los que tendrian
+    (aproximacion: part2_3_length > mean_bits en el lazo CON reserva)
+
+Guardado en datos/resultados/P4_cuantificacion/: p4f_resultados.mat, p4f_reserva_tiempo.png, p4f_max_bits_pe.png
+
+==================== p4g_interfaz_granulo ====================
+P4: interfaz de un granulo
+
+Presupuesto 64 kbit/s, 44.1 kHz: 1671.84 bits/trama de media
+  tramas de 1664 u 1672 bits (padding en 98 de 100); - 32 cabecera - 136 side info
+  mean_bits por granulo: 748 u 752 (media 751.92) = presupuesto SIN reserva
+
+largo (tipo 0)  g=   5 128 kbit/s  max_bits 1631 | gg 159 (dist10 159) | bits part2  33 + big 1370 + count1 152 = 1555 (linbits 30) | n_outer  8 | parada [1 0 0] | SNR xr  27.4 dB | igual a dist10: true
+                  con el orden ISO de count1: gg 159, bits 1554 (dist10 usa otro orden de cuadruplas, hallazgo R)
+largo (tipo 0)  g=   5  64 kbit/s  max_bits  789 | gg 180 (dist10 180) | bits part2  74 + big  411 + count1 231 =  716 (linbits 0) | n_outer  9 | parada [0 0 1] | SNR xr  10.0 dB | igual a dist10: true
+                  con el orden ISO de count1: gg 180, bits  716 (dist10 usa otro orden de cuadruplas, hallazgo R)
+corto (tipo 2)  g=   8 128 kbit/s  max_bits 1631 | gg 165 (dist10 165) | bits part2  54 + big 1530 + count1   0 = 1584 (linbits 38) | n_outer  4 | parada [1 0 0] | SNR xr  27.7 dB | igual a dist10: true
+                  con el orden ISO de count1: gg 165, bits 1584 (dist10 usa otro orden de cuadruplas, hallazgo R)
+corto (tipo 2)  g=   8  64 kbit/s  max_bits  771 | gg 182 (dist10 182) | bits part2 108 + big  655 + count1   0 =  763 (linbits 0) | n_outer  8 | parada [0 0 1] | SNR xr  13.0 dB | igual a dist10: true
+                  con el orden ISO de count1: gg 182, bits  763 (dist10 usa otro orden de cuadruplas, hallazgo R)
+
+Parte A: los 4 casos (largo y corto, 128 y 64 kbit/s) coinciden con dist10 (con su orden de count1)
+largo (tipo 0)  64 kbit/s: bandas con NMR > 0 dB: 7 en la iteracion 1, 18 al final
+corto (tipo 2)  64 kbit/s: bandas con NMR > 0 dB: 8 en la iteracion 1, 11 al final
+
+Guardado en datos/resultados/P4_cuantificacion/: p4g_resultados.mat, p4g_nmr_interfaz.png
+
+==================== p5a_formato_flujo ====================
+===== MT417 - PROBLEMA 5(a): FORMATEO DEL FLUJO =====
+
+V1  Bytes por trama = 144 R / fs:
+     64 kbit/s: 144 R / fs = 208.9796 bytes -> tramas de 208 u 209 bytes, padding en 98.0 % (fraccion 0.9796); media medida 208.9800
+    128 kbit/s: 144 R / fs = 417.9592 bytes -> tramas de 417 u 418 bytes, padding en 96.0 % (fraccion 0.9592); media medida 417.9600
+
+V2  Las 384 tramas de cada archivo se recorren cabecera a cabecera hasta el ultimo byte; MPEG-1, Layer III, mono: OK
+V3  main_data_begin en 0..511 y coherente con la reserva en todas las tramas: OK (maximo 421 bytes)
+V4  CRC-16 escrito = CRC recalculado en las 384 tramas del archivo con CRC: OK
+
+V5  archivo                       bytes  tramas    padding  compresion tasa [kbit/s]
+    transitorios_64.mp3           80249     384        377       11.0:1        64.00
+    transitorios_128.mp3         160497     384        369        5.5:1       128.00
+    musica_densa_64.mp3          120373     576        565       11.0:1        64.00
+    musica_densa_128.mp3         240745     576        553        5.5:1       128.00
+    transitorios_128_crc.mp3     160497     384        369        5.5:1       128.00
+
+Guardado en datos/resultados/P5_flujo/: mp3/*.mp3, *_local.mat, p5a_resultados.mat  (36 s)
+P5(a) COMPLETADO
+
+==================== p5b_decodificador ====================
+===== MT417 - PROBLEMA 5(b)-(c): DECODIFICADOR =====
+
+    archivo                     tramas  errores    CRC max|dec-local|   SNR [dB] tiempo [s]
+    transitorios_64.mp3            384        0   true       0.00e+00      11.68       2.5
+    transitorios_128.mp3           384        0   true       0.00e+00      25.37       2.6
+    musica_densa_64.mp3            576        0   true       0.00e+00      14.44       2.5
+    musica_densa_128.mp3           576        0   true       0.00e+00      29.74       3.4
+    transitorios_128_crc.mp3       384        0   true       0.00e+00      25.30       2.5
+
+V1  5 archivos sin errores y con CRC correcto
+V2  Decodificador = reconstruccion local (diferencia maxima 0.0e+00): el flujo se lee como se escribio
+V3  SNR frente al original: ver tabla (64 kbit/s < 128 kbit/s)
+
+Guardado en datos/resultados/P5_flujo/: p5b_resultados.mat, p5b_decodificada.png  (15 s)
+P5(b) COMPLETADO
+
+==================== p5c_interoperabilidad ====================
+===== MT417 - PROBLEMA 5(c): INTEROPERABILIDAD =====
+
+Decodificador de referencia: ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+
+    archivo                      mensajes    desfase SNR mio vs ffmpeg
+    transitorios_64.mp3                 0          0         118.6 dB
+    transitorios_128.mp3                0          0         112.7 dB
+    musica_densa_64.mp3                 0          0         122.3 dB
+    musica_densa_128.mp3                0          0         122.5 dB
+    transitorios_128_crc.mp3            0          0         118.8 dB
+
+V1  Mensajes de ffmpeg (-v error): 0 en total
+V2  Salida de ffmpeg frente a la mia: SNR minima 112.7 dB (desfase constante: retardo propio del decodificador de ffmpeg)
+
+Guardado en datos/resultados/P5_flujo/p5c_resultados.mat
+P5(c) COMPLETADO
+
+==================== p5d_errores_bit ====================
+===== MT417 - PROBLEMA 5(d): ERRORES DE BIT (musica_densa_128.mp3) =====
+
+576 tramas, 228649 bytes de datos principales; main_data_begin medio 31 bytes (max 421)
+
+V1  BER 1e-05: 17 bits cambiados en 17 tramas; 0 granulos silenciados; 51 de 1152 granulos alterados; SNR frente a la salida limpia 27.7 dB
+V2      de los 17 bits que caen en datos de algun granulo, 1 pertenecen a un granulo de OTRA trama (reserva de bits)
+V1  BER 1e-04: 199 bits cambiados en 170 tramas; 0 granulos silenciados; 465 de 1152 granulos alterados; SNR frente a la salida limpia 17.7 dB
+V2      de los 198 bits que caen en datos de algun granulo, 18 pertenecen a un granulo de OTRA trama (reserva de bits)
+
+V4  Perturbaciones (evento = granulos alterados consecutivos; SER = senal/error local):
+    BER     eventos  dur. media  dur. max   SER<10 dB  10-30 dB  >30 dB   SER mediana  centroide del error (mediana)
+    1e-05       16      41.6 ms    78.4 ms          2         6       8       30.3 dB      7795 Hz
+    1e-04      108      56.2 ms   209.0 ms         16        53      39       23.5 dB      4284 Hz
+    (un granulo = 13.06 ms; un error en un granulo afecta 2 granulos de salida por el solapamiento de la IMDCT)
+
+V3  Ranura de la trama 384 invertida (main_data_begin de la trama 385 = 421 bytes): granulos alterados [769 770 771 772]
+    tramas de esos granulos: [385 386] (la trama danada es la 384)
+
+Guardado en datos/resultados/P5_flujo/: p5d_resultados.mat, p5d_errores_bit.png, musica_densa_128_BER*.wav
+P5(d) COMPLETADO
+
+==================== p6a_tasas ====================
+===== MT417 - PROBLEMA 6(a): TAMANO, COMPRESION Y TASA EFECTIVA =====
+
+  tono_1k_64.mp3         codificado y decodificado (78 tramas, 0 errores)
+  tono_1k_96.mp3         codificado y decodificado (78 tramas, 0 errores)
+  tono_1k_128.mp3        codificado y decodificado (78 tramas, 0 errores)
+  tono_1k_192.mp3        codificado y decodificado (78 tramas, 0 errores)
+  transitorios_64.mp3    codificado y decodificado (384 tramas, 0 errores)
+  transitorios_96.mp3    codificado y decodificado (384 tramas, 0 errores)
+  transitorios_128.mp3   codificado y decodificado (384 tramas, 0 errores)
+  transitorios_192.mp3   codificado y decodificado (384 tramas, 0 errores)
+  musica_densa_64.mp3    codificado y decodificado (576 tramas, 0 errores)
+  musica_densa_96.mp3    codificado y decodificado (576 tramas, 0 errores)
+  musica_densa_128.mp3   codificado y decodificado (576 tramas, 0 errores)
+  musica_densa_192.mp3   codificado y decodificado (576 tramas, 0 errores)
+
+V1  Errores de decodificacion en los 12 archivos: 0
+
+V2  senal          kbit/s      bytes   compresion    tasa efectiva bits / dur. original
+    tono_1k            64      16301       10.8:1      64.00 kbit/s          65.20 kbit/s
+    tono_1k            96      24451        7.2:1      96.00 kbit/s          97.80 kbit/s
+    tono_1k           128      32601        5.4:1     128.00 kbit/s         130.40 kbit/s
+    tono_1k           192      48902        3.6:1     192.00 kbit/s         195.61 kbit/s
+    transitorios       64      80249       11.0:1      64.00 kbit/s          64.20 kbit/s
+    transitorios       96     120372        7.3:1      96.00 kbit/s          96.30 kbit/s
+    transitorios      128     160497        5.5:1     128.00 kbit/s         128.40 kbit/s
+    transitorios      192     240745        3.7:1     192.00 kbit/s         192.60 kbit/s
+    musica_densa       64     120373       11.0:1      64.00 kbit/s          64.20 kbit/s
+    musica_densa       96     180558        7.3:1      96.00 kbit/s          96.30 kbit/s
+    musica_densa      128     240745        5.5:1     128.00 kbit/s         128.40 kbit/s
+    musica_densa      192     361117        3.7:1     192.00 kbit/s         192.60 kbit/s
+    (tasa efectiva = bits / duracion de las tramas; la ultima columna incluye las tramas de mas que vacian el
+     retardo de 1057 muestras y completan la ultima trama: pesan mas en el tono, que dura solo 2 s)
+
+V3  Diferencia maxima entre tasa efectiva y nominal: 0.004 %
+
+Guardado en datos/resultados/P6_calidad/: mp3/*.mp3 y p6a_resultados.mat (usado por p6b-p6e)  (66 s)
+P6(a) COMPLETADO
+
+==================== p6b_metricas ====================
+===== MT417 - PROBLEMA 6(b): METRICAS FRENTE A LA TASA =====
+
+V1  senal          kbit/s   SNR [dB]     SNRseg   NMR [dB]   bandas NMR>0
+    tono_1k            64       54.7       35.0        9.1         61.9 %
+    tono_1k            96       65.8       35.0       -2.8          4.8 %
+    tono_1k           128       73.1       35.0       -3.8          2.9 %
+    tono_1k           192       79.0       35.0       -5.7          1.4 %
+    transitorios       64       11.7       10.1        3.7         74.4 %
+    transitorios       96       19.9       18.3       -2.9          2.8 %
+    transitorios      128       25.4       23.7       -6.0          2.2 %
+    transitorios      192       34.2       31.3      -11.4          0.8 %
+    musica_densa       64       14.4       15.7       -0.3         32.5 %
+    musica_densa       96       24.0       25.1       -5.6          3.6 %
+    musica_densa      128       29.7       30.6       -9.2          0.9 %
+    musica_densa      192       37.9       34.8      -16.4          0.2 %
+
+V2  SNR crece y NMR baja al subir la tasa (tolerancia 0.5 dB): true
+
+Guardado en datos/resultados/P6_calidad/: p6b_resultados.mat, p6b_metricas_tasa.png
+P6(b) COMPLETADO
+
+==================== p6c_espectrogramas ====================
+===== MT417 - PROBLEMA 6(c): ESPECTROGRAMAS A 64 kbit/s =====
+
+V1  transitorios  ancho de banda a 64 kbit/s: 15.03 kHz (original hasta 22.1 kHz)
+V2  transitorios  huecos espectrales: 1.15 % de las celdas activas
+V1  musica_densa  ancho de banda a 64 kbit/s: 15.50 kHz (original hasta 22.1 kHz)
+V2  musica_densa  huecos espectrales: 1.71 % de las celdas activas
+V3  Ataque mas fuerte en t = 2.839 s: error 10 ms antes -1.8 dB, despues 0.1 dB; senal antes -23.1 dB
+    (pre-eco: el error antes del golpe supera a la senal que habia ahi en 21.3 dB)
+
+Guardado en datos/resultados/P6_calidad/: p6c_espectrograma_*.png, p6c_preeco.png, p6c_resultados.mat
+P6(c) COMPLETADO
+
+==================== p6e_comparacion_lame ====================
+===== MT417 - PROBLEMA 6(e): COMPARACION CON LAME =====
+
+V1  Archivos de LAME decodificados con nuestro decodificador: 12, errores: 0
+V2  Retardo de LAME medido (transitorios y musica, 4 tasas): [1105 1105 1105 1105 1105 1105 1105 1105] -> se usa 1105 muestras
+
+V3  propio / LAME (mismo decodificador, misma mascara)
+    senal         kbps          SNR [dB]      SNRseg [dB]         NMR [dB]        NMR>0 [%]         BW [kHz]
+    tono_1k         64     54.7 /   26.0    35.0 /   26.0     9.1 /   12.5    61.9 /   34.0    15.5 /   16.0
+    tono_1k         96     65.8 /   26.0    35.0 /   26.0    -2.8 /    8.9     4.8 /   26.6    22.1 /   19.6
+    tono_1k        128     73.1 /   26.0    35.0 /   26.0    -3.8 /    4.9     2.9 /   17.6    22.1 /   19.6
+    tono_1k        192     79.0 /   30.5    35.0 /   30.5    -5.7 /    6.2     1.4 /   17.2    22.1 /   19.6
+    transitorios    64     11.7 /   17.3    10.1 /   13.8     3.7 /    7.4    74.4 /   41.8    15.0 /   15.5
+    transitorios    96     19.9 /   23.0    18.3 /   18.4    -2.9 /    3.5     2.8 /   24.4    15.6 /   19.0
+    transitorios   128     25.4 /   25.2    23.7 /   21.4    -6.0 /   -0.2     2.2 /   12.8    22.1 /   19.5
+    transitorios   192     34.2 /   29.9    31.3 /   26.6   -11.4 /   -7.0     0.8 /    4.8    22.1 /   19.5
+    musica_densa    64     14.4 /   16.8    15.7 /   17.0    -0.3 /   -0.1    32.5 /   26.6    15.5 /   15.8
+    musica_densa    96     24.0 /   20.1    25.1 /   20.5    -5.6 /   -3.8     3.6 /   10.1    19.2 /   19.1
+    musica_densa   128     29.7 /   22.7    30.6 /   23.0    -9.2 /   -6.7     0.9 /    4.1    22.1 /   19.3
+    musica_densa   192     37.9 /   29.2    34.8 /   29.3   -16.4 /  -12.9     0.2 /    0.7    20.4 /   19.3
+
+V4  Informacion lateral a 128 kbit/s (LAME; el codec propio, como dist10, no usa scfsi ni scalefac_scale):
+    senal         scfsi (tramas)   scalefac_scale    preflag   bloques cortos
+    tono_1k                39.7%            25.6%      26.3%             1.3%
+    transitorios            7.8%            11.2%      38.3%             6.2%
+    musica_densa           17.0%            35.2%      20.7%             1.6%
+    propio: bloques cortos [1.9 5.3 2.2] % (tono, transitorios, musica)
+
+Guardado en datos/resultados/P6_calidad/: p6e_resultados.mat, p6e_propio_vs_lame.png  (55 s)
+P6(e) COMPLETADO
+
+==================== p6d_escucha_preparar ====================
+===== MT417 - PROBLEMA 6(d): PREPARACION DE LA PRUEBA DE ESCUCHA =====
+
+  transitorios  3.0 s; energia del ancla sobre 4.5 kHz: -68.1 dB respecto de la original
+  musica_densa  5.0 s; energia del ancla sobre 4.5 kHz: -65.2 dB respecto de la original
+
+V1  Ancla sin agudos: OK.   V2  Referencia oculta = original: OK
+Guardado en datos/resultados/P6_calidad/escucha/: estimulos.mat y 12 WAV
+Siguiente: cada oyente, con audifonos, ejecuta  p6d_escucha_prueba('Nombre');  luego p6d_escucha_analisis
+P6(d) preparacion COMPLETADA
+
+==================== p6d_escucha_analisis ====================
+P6(d): 1 oyentes, 2 fragmentos
+
+AVISO: el enunciado pide al menos 5 oyentes (hay 1).
+  Daniel       referencia oculta: [35 3]   <-- falla el criterio (< 90 en > 15 % de los items)
+
+  fragmento          ref_oculta     ancla_3k5     propio_64    propio_128       lame_64      lame_128
+  musica_densa       35.0 +- 0.0    75.0 +- 0.0    23.0 +- 0.0    34.0 +- 0.0    45.0 +- 0.0     1.0 +- 0.0
+  transitorios        3.0 +- 0.0     4.0 +- 0.0     2.0 +- 0.0     2.0 +- 0.0     4.0 +- 0.0     4.0 +- 0.0
+  global             19.0 +- 0.0    39.5 +- 0.0    12.5 +- 0.0    18.0 +- 0.0    24.5 +- 0.0     2.5 +- 0.0
+
+  Comprobaciones: ref_oculta 19.0 (esperado ~100); ancla 39.5 (esperado bajo)
+
+Guardado en datos/resultados/P6_calidad/: p6d_resultados.mat, p6d_mushra.png
+
+==================== p6f_perfilado ====================
+===== MT417 - PROBLEMA 6(f): PERFILADO (5 s de musica_densa, 128 kbit/s, 386 granulos) =====
+
+V1  Codificador: 2.01 s para 5.04 s de audio -> factor de tiempo real 0.40
+      modelo psicoacustico              0.68 ms/granulo (13.0 %)
+      banco polifasico                  0.09 ms/granulo ( 1.8 %)
+      MDCT + mariposas                  0.08 ms/granulo ( 1.5 %)
+      xmin                              0.03 ms/granulo ( 0.7 %)
+      lazos + reserva                   3.42 ms/granulo (65.8 %)
+      escritura del flujo               0.90 ms/granulo (17.3 %)
+    Decodificador: 1.79 s -> factor de tiempo real 0.35 (granulo de audio = 13.06 ms)
+      side info + Huffman + recuant.    4.16 ms/granulo (89.9 %)
+      mariposas inversas                0.12 ms/granulo ( 2.5 %)
+      IMDCT + solape                    0.14 ms/granulo ( 2.9 %)
+      sintesis polifasica               0.22 ms/granulo ( 4.7 %)
+V2  Modelo + lazos = 78.8 % del codificador; el decodificador es 1.1 veces mas rapido que el codificador
+
+Guardado en datos/resultados/P6_calidad/: p6f_resultados.mat, p6f_perfilado.png
+P6(f) COMPLETADO
+
+==================== RESUMEN ====================
+p1a_verificacion                     OK          5.7 s  
+p1b0_validar_ventana_iso             OK          3.7 s  
+p1b_analisis_tramas                  OK          1.7 s  
+p1c_respuesta_32subbandas            OK          5.6 s  
+p1d_energia_subbandas                OK          2.2 s  
+p1e_sintesis_reconstruccion          OK          3.6 s  
+p2a_modelo_psicoacustico             OK          1.1 s  
+p2b0_validar_tablas_psy              OK          1.9 s  
+p2b_impredictibilidad                OK          2.4 s  
+p2c_particiones_tonalidad            OK          1.0 s  
+p2d_umbral_smr                       OK          1.3 s  
+p2e_pe_conmutacion                   OK          1.2 s  
+p2f_figuras_tres_senales             OK          4.2 s  
+p3a_mdct_tdac                        OK          1.3 s  
+p3b_ventanas_transiciones            OK          1.2 s  
+p3c_mdct_hibrida                     OK          1.7 s  
+p3d_reduccion_alias                  OK          1.8 s  
+p3e_resolucion_tiempo_frecuencia     OK          1.2 s  
+p3f0_cadena_adaptativa               OK          5.3 s  
+p3f_preeco_real                      OK         32.7 s  
+p4a_cuantificador_no_uniforme        OK         13.8 s  
+p4b_busqueda_global_gain             OK          2.3 s  
+p4c_lazo_externo                     OK          2.2 s  
+p4d0_validar_tablas_huffman          OK          2.4 s  
+p4d1_conteo_bits_huffman             OK          1.7 s  
+p4d_huffman_entropia                 OK          2.2 s  
+p4e_scfsi                            OK         15.2 s  
+p4f_reserva_bits                     OK          2.2 s  
+p4g_interfaz_granulo                 OK          1.4 s  
+p5a_formato_flujo                    OK         36.5 s  
+p5b_decodificador                    OK         14.6 s  
+p5c_interoperabilidad                OK         31.7 s  
+p5d_errores_bit                      OK         13.8 s  
+p6a_tasas                            OK         65.9 s  
+p6b_metricas                         OK          3.1 s  
+p6c_espectrogramas                   OK          4.8 s  
+p6e_comparacion_lame                 OK         54.6 s  
+p6d_escucha_preparar                 OK          1.1 s  
+p6d_escucha_analisis                 OK          0.9 s  
+p6f_perfilado                        OK          8.0 s  
+40 scripts, 0 con error, 6.0 min en total

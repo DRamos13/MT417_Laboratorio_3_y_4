@@ -5,7 +5,7 @@
 2. `p6b_metricas`.
 3. `p6c_espectrogramas`.
 4. `p6e_comparacion_lame`.
-5. `p6d_escucha_preparar`, luego `p6d_escucha_prueba('Nombre')` (una vez por oyente) y al final `p6d_escucha_analisis`.
+5. `p6d_escucha_preparar`, luego `p6d_escucha_gui('Nombre')` (una vez por oyente; versión con ventana, mismo CSV que `p6d_escucha_prueba`) y al final `p6d_escucha_analisis`.
 6. `p6f_perfilado`.
 
 **Funciones nuevas** (`funciones/P6_calidad/`):

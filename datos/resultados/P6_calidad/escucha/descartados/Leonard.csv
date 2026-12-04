@@ -1,0 +1,13 @@
+oyente,fragmento,condicion,puntaje
+Leonard,transitorios,lame_64,56
+Leonard,transitorios,ancla_3k5,54
+Leonard,transitorios,propio_64,53
+Leonard,transitorios,ref_oculta,58
+Leonard,transitorios,propio_128,60
+Leonard,transitorios,lame_128,57
+Leonard,musica_densa,ref_oculta,67
+Leonard,musica_densa,propio_128,65
+Leonard,musica_densa,lame_64,69
+Leonard,musica_densa,lame_128,63
+Leonard,musica_densa,ancla_3k5,62
+Leonard,musica_densa,propio_64,64

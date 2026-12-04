@@ -1,0 +1,5 @@
+Corridas de la prueba de escucha (P6(d)) que NO se usan en el informe.
+Todas fallan el criterio de descarte de ITU-R BS.1534: referencia oculta < 90 en mas del 15 % de los items
+(referencia oculta media 57, ancla 59.5). Daniel.csv es del 13/11/2026; las otras cuatro se registraron el
+04/12/2026 entre las 13:42 y las 13:45. Se conservan como registro. Para una prueba valida, cada oyente corre
+p6d_escucha_gui('Nombre') y los CSV quedan en escucha/resultados/.

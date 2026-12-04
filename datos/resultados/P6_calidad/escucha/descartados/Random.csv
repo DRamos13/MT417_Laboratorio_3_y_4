@@ -1,0 +1,13 @@
+oyente,fragmento,condicion,puntaje
+Random,transitorios,propio_128,87
+Random,transitorios,lame_64,86
+Random,transitorios,ancla_3k5,87
+Random,transitorios,propio_64,90
+Random,transitorios,lame_128,92
+Random,transitorios,ref_oculta,87
+Random,musica_densa,propio_64,64
+Random,musica_densa,propio_128,68
+Random,musica_densa,lame_128,76
+Random,musica_densa,ancla_3k5,89
+Random,musica_densa,ref_oculta,90
+Random,musica_densa,lame_64,75

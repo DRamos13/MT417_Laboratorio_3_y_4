@@ -83,6 +83,45 @@ end
 fprintf('\nV4  Ahorro total en estos %d pares: %d bits (de ~%d bits de datos por trama a 128 kbit/s)\n', ...
     nP, sum(tab(:,11)), round(128000*1152/44100));
 
+%% V5. Lo que pide 4(e): ahorro en TODO el fragmento musical denso (no solo en los pares de referencia)
+% Se codifica musica_densa con la cadena propia (P1-P4) y, en cada trama, se aplica la regla ISO a sus dos
+% granulos. El ahorro es la estimacion de V4: bits de part2 del granulo 1 en las bandas con scfsi = 1, con el
+% scalefac_compress que eligio el lazo para ese granulo (el codificador no se re-ejecuta con scfsi activo).
+raiz5 = raiz;
+P5 = mt417_cargar_psy_data(rutaRef);
+V5 = load(fullfile(raiz5, 'datos', 'resultados', 'P1_banco_polifasico', 'mpeg_C512_validacion.mat'), 'C');
+[H5, B5] = mt417_p4_tablas(rutaRef);
+x5 = audioread(fullfile(raiz5, 'datos', 'audio', 'musica_densa.wav'));  x5 = x5(:);
+Z5 = mt417_codificar_cadena(x5, P5, V5.C(:), struct('G', ceil(numel(x5)/576) + 2));
+tasas5 = [64 128];
+res5 = zeros(numel(tasas5), 5);     % tramas, tramas con scfsi, bandas activas, bits ahorrados, bits de part2 totales
+for r = 1:numel(tasas5)
+    E5 = mt417_codificar_senal(Z5, tasas5(r), H5, B5, struct('reserva', true));
+    nT5 = floor(E5.G/2);  act = 0;  nb = 0;  ah5 = 0;
+    for t = 1:nT5
+        k0 = 2*t - 1;  k1 = 2*t;
+        f0 = mt417_calc_scfsi('features', Z5.xr(:, k0), Z5.xmin{k0}, Z5.tipo(k0));
+        f1 = mt417_calc_scfsi('features', Z5.xr(:, k1), Z5.xmin{k1}, Z5.tipo(k1));
+        sc = mt417_calc_scfsi('regla', f0, f1, struct('modo', 'iso'));
+        if any(sc), act = act + 1; end
+        nb = nb + sum(sc);
+        comp = E5.scalefac_compress(k1);
+        for q = 1:4
+            if sc(q)
+                sl = slen1(comp + 1); if ~usaSlen1(q), sl = slen2(comp + 1); end
+                ah5 = ah5 + nBandas(q) * sl;
+            end
+        end
+    end
+    res5(r, :) = [nT5, act, nb, ah5, sum(E5.part2_length(1:2*nT5))];
+end
+fprintf('\nV5  musica_densa completa (%.1f s), regla ISO en cada trama:\n', numel(x5)/44100);
+fprintf('    kbit/s  tramas  con scfsi  bandas scfsi  bits ahorrados  %% de part2  %% del flujo\n');
+for r = 1:numel(tasas5)
+    fprintf('    %6d  %6d  %9d  %12d  %14d  %9.1f %%  %9.2f %%\n', tasas5(r), res5(r,1), res5(r,2), res5(r,3), res5(r,4), ...
+        100*res5(r,4)/res5(r,5), 100*res5(r,4)/(tasas5(r)*1000*res5(r,1)*1152/44100));
+end
+
 %% Figura
 fig = figure('Name', 'P4e scfsi', 'Position', [60 60 900 380]);
 subplot(1,2,1);
@@ -94,7 +133,7 @@ bar(1:nP, tab(:, 11)); grid on;
 xlabel('Par de granulos (gr0, gr1)'); ylabel('Bits de part2 ahorrados [bit]'); title('Ahorro con scfsi (regla ISO)');
 mt417_p4_sgtitle(fig, 'P4(e): scfsi en los granulos de referencia de dist10');
 saveas(fig, fullfile(rutaRes, 'p4e_scfsi.png'));
-save(fullfile(rutaRes, 'p4e_resultados.mat'), 'tab', 'pares', 'nombres');
+save(fullfile(rutaRes, 'p4e_resultados.mat'), 'tab', 'pares', 'nombres', 'res5', 'tasas5');
 fprintf('\nGuardado en datos/resultados/P4_cuantificacion/: p4e_resultados.mat, p4e_scfsi.png\n');
 
 %% Para sustentar

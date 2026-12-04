@@ -71,7 +71,7 @@ El escritor y el lector parten del P5 del grupo (W. Taipe), que es idéntico byt
 |---|---|---|
 | 5(a) | Transitorios y música a 64 y 128 kbit/s, más uno con CRC | Padding: 144R/fs = 208.98 bytes a 64 kbit/s y 417.96 a 128 kbit/s. Las 384 tramas (576 en música) se recorren cabecera a cabecera hasta el último byte. El CRC coincide en las 384 tramas. main_data_begin máximo: 421 bytes. Compresión 11:1 a 64 kbit/s y 5.5:1 a 128 kbit/s |
 | 5(b) | Decodificador en el orden del enunciado | 5 archivos sin errores y con CRC correcto. SNR frente al original: transitorios 11.7 dB (64) y 25.4 dB (128); música 14.4 dB (64) y 29.7 dB (128) |
-| 5(c) | Comparación con la reconstrucción local y con ffmpeg | Decodificador = reconstrucción local (diferencia 0). `ffmpeg -v error`: 0 mensajes en los 5 archivos. ffmpeg frente al mío: SNR entre 112.7 y 122.5 dB, con desfase 0. **Lo corrió Claude con ffmpeg 6.1.1; falta repetirlo en mi laptop** |
+| 5(c) | Comparación con la reconstrucción local y con ffmpeg | Decodificador = reconstrucción local (diferencia 0). `ffmpeg -v error`: 0 mensajes en los 5 archivos. ffmpeg frente al mío: SNR entre 112.7 y 122.5 dB, con desfase 0. Repetido en mi laptop con ffmpeg 9.1 (04/12): mismos resultados |
 | 5(d) | BER de 1e-5 y 1e-4 solo en datos principales (música a 128 kbit/s); además, una ranura entera dañada | **1e-5:** 19 bits cambiados; 52 de 1152 gránulos alterados, 0 silenciados; SNR frente a la salida limpia 30.2 dB. **1e-4:** 164 bits; 397 gránulos alterados, 1 silenciado; 16.8 dB. Del total de bits cambiados, 1 y 15 caen en gránulos de **otra** trama. Ranura de la trama 384 invertida: se alteran los gránulos de las tramas **385 y 386**, porque la 385 empieza 421 bytes atrás |
 
 **Para sustentar:**
